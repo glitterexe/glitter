@@ -12,15 +12,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="GLITTER">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<h1>🦋 GLITTER.exe ✨<button id="news" aria-label="What’s new and my saves">💌</button></h1>
+<header id="top"><h1>GLITTER.exe</h1><div id="dolls"></div><button id="news" aria-label="What’s new and my saves">💌</button></header>
 <div id="banner" role="status" hidden></div>
-<div class="row" id="dolls"></div>
-<div id="stage"><canvas id="doll" width="1024" height="1606" role="img"></canvas></div>
-<div class="row" id="acts"></div>
-<div class="row" id="cats"></div>
-<div class="row" id="items"></div>
+<div id="stage"><canvas id="doll" width="1024" height="1606" role="img"></canvas><div class="side" id="acts"></div><div class="side" id="wears"></div></div>
+<section id="closet" aria-label="Closet"><div id="pull"><button id="grip" aria-label="Resize the closet"></button><nav id="cats"></nav></div>
+<div id="kinds"></div><div id="items"></div></section>
 <dialog id="panel" aria-labelledby="panel-title"></dialog>
-<script src="catalog.js"></script>
 <script src="save.js"></script>
 <script src="updates.js"></script>
 <script src="game.js"></script>
