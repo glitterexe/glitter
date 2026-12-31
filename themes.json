@@ -1,0 +1,54 @@
+{
+ "about": "A theme is only a list of the style variables at the top of style.css, so anything left out keeps its Classic look. preview = its card, bar = the phone's status bar color. Pictures live in themes/<id>/. soon = the card shown for themes players will make themselves; a custom one only has to be an object shaped like these.",
+ "soon": "Make your own",
+ "themes": [
+  {
+   "id": "classic",
+   "name": "Classic",
+   "preview": "linear-gradient(#ffc4e4,#e7c8ff)",
+   "bar": "#ffc4e4",
+   "vars": {}
+  },
+  {
+   "id": "mcbling",
+   "name": "McBling",
+   "preview": "url(themes/mcbling/logo.webp) 50% 28%/86% no-repeat,url(themes/mcbling/leopard.webp) 50%/150px",
+   "bar": "#e0117f",
+   "vars": {
+    "--ink": "#5a0636",
+    "--font": "italic 700 13px Georgia,serif",
+    "--page": "url(themes/mcbling/leopard.webp) 0 0/230px",
+    "--line": "transparent",
+    "--title": "url(themes/mcbling/logo.webp) 50%/min(100% - 124px,250px) auto no-repeat",
+    "--title-ink": "transparent",
+    "--title-width": "100%",
+    "--title-height": "52px",
+    "--title-room": "58px",
+    "--title-shade": "none",
+    "--head": "url(themes/mcbling/disco.webp) 12px 9px/auto 40px no-repeat,url(themes/mcbling/butterfly.webp) calc(100% - 9px) 6px/auto 46px no-repeat",
+    "--btn": "linear-gradient(#ffeaf4,#ffcbe1 46%,#ffb1d2 54%,#ffd2e6) padding-box,linear-gradient(155deg,#fff,#b5a3b0 28%,#fff 46%,#8d7b88 72%,#f7eff4) border-box",
+    "--on": "linear-gradient(#ff7cc0,#f0218b 44%,#cf0a70 56%,#ea2c8f) padding-box,linear-gradient(155deg,#fff,#b5a3b0 28%,#fff 46%,#8d7b88 72%,#f7eff4) border-box",
+    "--tab": "linear-gradient(#e0408f,#b80f63 46%,#8f0349 54%,#b3105f) padding-box,linear-gradient(155deg,#fff,#b5a3b0 28%,#fff 46%,#8d7b88 72%,#f7eff4) border-box",
+    "--tab-ink": "#fff",
+    "--tab-on": "linear-gradient(#ff9fd2,#ff3fa2 46%,#f0218b 54%,#ff5fb2) padding-box,linear-gradient(155deg,#fff,#b5a3b0 28%,#fff 46%,#8d7b88 72%,#f7eff4) border-box",
+    "--tab-on-shade": "0 0 0 2px #fff,0 0 12px 2px #ff9fd2",
+    "--card": "linear-gradient(#fff1f7,#ffcfe4 60%,#ffbfdb) padding-box,linear-gradient(155deg,#fff,#b5a3b0 28%,#fff 46%,#8d7b88 72%,#f7eff4) border-box",
+    "--card-on": "radial-gradient(#fff,#ffe3f0 45%,#ff9fcb) padding-box,linear-gradient(#fff,#fff) border-box",
+    "--card-on-shade": "0 0 0 2px #ff2f98,0 0 14px 3px #fff",
+    "--shade": "0 2px 5px #6a003d88,inset 0 1px 1px #ffffffcc",
+    "--gem": "url(themes/mcbling/gem.webp) 50%/24px no-repeat,linear-gradient(#ffeaf4,#ffb9d7) padding-box,linear-gradient(155deg,#fff,#b5a3b0 28%,#fff 46%,#8d7b88 72%,#f7eff4) border-box",
+    "--gem-ink": "transparent",
+    "--scene": "url(themes/mcbling/perfume.webp) 58px calc(100% - 8px)/auto min(24%,120px) no-repeat,url(themes/mcbling/butterfly.webp) calc(100% - 10px) calc(100% - 10px)/auto min(22%,110px) no-repeat,url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-15 -33 230 290'%3E%3Cdefs%3E%3Cfilter id='b' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='5'/%3E%3C/filter%3E%3C/defs%3E%3Cg fill='none'%3E%3Cpath id='h' d='M100 165C45 120 18 92 18 58c0-46 62-54 82-10 20-44 82-36 82 10 0 34-27 62-82 107z' stroke='%23fff' stroke-width='9' opacity='.75' filter='url(%23b)'/%3E%3Cpath d='M100 165C45 120 18 92 18 58c0-46 62-54 82-10 20-44 82-36 82 10 0 34-27 62-82 107z' stroke='%23fff' stroke-width='2' opacity='.9'/%3E%3C/g%3E%3C/svg%3E\") 50%/contain no-repeat,url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' fill='%23fff'%3E%3Cpath transform='translate(30 40) scale(0.9)' opacity='1' d='M0-10Q1-1 10 0 1 1 0 10-1 1-10 0-1-1 0-10z'/%3E%3Cpath transform='translate(120 20) scale(0.35)' opacity='0.9' d='M0-10Q1-1 10 0 1 1 0 10-1 1-10 0-1-1 0-10z'/%3E%3Cpath transform='translate(190 75) scale(0.7)' opacity='0.95' d='M0-10Q1-1 10 0 1 1 0 10-1 1-10 0-1-1 0-10z'/%3E%3Cpath transform='translate(75 110) scale(0.4)' opacity='0.9' d='M0-10Q1-1 10 0 1 1 0 10-1 1-10 0-1-1 0-10z'/%3E%3Cpath transform='translate(150 150) scale(0.5)' opacity='0.8' d='M0-10Q1-1 10 0 1 1 0 10-1 1-10 0-1-1 0-10z'/%3E%3Cpath transform='translate(20 185) scale(0.6)' opacity='0.95' d='M0-10Q1-1 10 0 1 1 0 10-1 1-10 0-1-1 0-10z'/%3E%3Cpath transform='translate(205 200) scale(0.35)' opacity='0.9' d='M0-10Q1-1 10 0 1 1 0 10-1 1-10 0-1-1 0-10z'/%3E%3Cpath transform='translate(98 196) scale(0.3)' opacity='0.8' d='M0-10Q1-1 10 0 1 1 0 10-1 1-10 0-1-1 0-10z'/%3E%3C/svg%3E\") 50% 0,radial-gradient(ellipse at 50% 45%,#ffe6f2 0,#ffc4dfcc 38%,#ff9ccb00 78%),url(themes/mcbling/fur.webp) 50%/300px",
+    "--frame": "0 0 0 1px #8d7b88,0 0 0 3px #f7eff4,0 0 0 4px #97828f,0 3px 12px #3a0020",
+    "--closet": "linear-gradient(#ffd3e6e6,#ffb7d6cc),url(themes/mcbling/fur.webp) 0 0/300px",
+    "--closet-frame": "0 -1px 0 #8d7b88,0 -3px 0 #f7eff4,0 -4px 0 #97828f,0 -5px 16px #3a0020",
+    "--dot": "#fff", "--dot-ring": "#ff2f98", "--grip": "#c2246f",
+    "--bar": "linear-gradient(#c21a6c,#8f0349)",
+    "--bar-ink": "#fff",
+    "--paper": "#ffd9ea",
+    "--note": "#fff3f9",
+    "--soft": "#ff9fcb"
+   }
+  }
+ ]
+}

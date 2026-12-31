@@ -2,8 +2,8 @@
 // Everything wearable comes from wardrobe.json: add an entry there and it shows up in its rack, no code change.
 // Its pictures live in shared atlases: atlas.json maps <doll>-<id> (plus -back, -tuck, -boot, -mask) to a frame and its exact spot on the 1024x1536 canvas.
 // layering.priority sets the drawing order, layering.replaces lists the racks it takes off.
-// Dolls, racks and backdrops come from game.json.
-let DOLLS={},RACK={},BG=[],ITEM={},CATS={};
+// Dolls, racks and backdrops come from game.json, themes from themes.json.
+let DOLLS={},RACK={},BG=[],THEMES=[],ITEM={},CATS={};
 // Hairstyles belong to one doll (only). A style has a layer behind her and one in front; -full also brings the long locks over her shoulders.
 const mine=(id,n=who)=>!ITEM[id].only||ITEM[id].only===n,front=i=>i.locks==='always'||(S.locks?.[i.id]??i.locks==='front');
 let S,who='bella',cat='Tops',undo=[],redo=[];
@@ -62,17 +62,35 @@ const now=new Set(pics.flatMap(p=>[p[0],p[2]]));for(const k of[...cuts.keys()]){
 // Rack pictures come from their own small atlases, so browsing never loads the full-size clothes.
 function thumb(id){if(thumbs[id])return thumbs[id];const s=SPR['thumb-'+id],c=document.createElement('canvas'),f=s?.frame;if(!s)return c;c.width=f.width;c.height=f.height;
 sheet(s.atlas).then(i=>c.getContext('2d').drawImage(i,f.x,f.y,f.width,f.height,0,0,f.width,f.height),()=>delete thumbs[id]);return thumbs[id]=c}
-// Rack order: her original first, then kind by kind. Saves keep ids, so order never matters to them.
-const shelf=c=>{const K=Object.keys(RACK[c].kinds||{}),at=id=>ITEM[id].original?-1:K.indexOf(ITEM[id].catalogGroup);return CATS[c].filter(id=>mine(id)).sort((a,b)=>at(a)-at(b))};
+// New pieces: anything this player has not tapped yet. S.met = tapped, S.peek = seen in an opened rack (its tab dot goes, the piece keeps its own).
+// Nothing to flag when adding clothes. For redrawn art, raise the item's "look" number and it counts as new again.
+const tag=id=>ITEM[id].look?id+'~'+ITEM[id].look:id,isNew=id=>!S.met.includes(tag(id)),news=c=>(CATS[c]||[]).filter(id=>mine(id)&&isNew(id));
+// Rack order: new pieces, her original, then kind by kind. Saves keep ids, so order never matters to them.
+const shelf=c=>{const K=Object.keys(RACK[c].kinds||{}),at=id=>isNew(id)?-2:ITEM[id].original?-1:K.indexOf(ITEM[id].catalogGroup);return CATS[c].filter(id=>mine(id)).sort((a,b)=>at(a)-at(b))};
 // The screen. kind = the filter chosen in this rack (each tab opens on All); where = what the grid shows now, so it only jumps to the top for something new.
-let kind='',where='';
-function icon(d){const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS(s.namespaceURI,'path');s.setAttribute('viewBox','0 0 24 24');p.setAttribute('d',d);p.setAttribute('fill-rule','evenodd');s.append(p);return s}
-function render(){Save.write(S);const fit=S.fits[who],worn=Object.values(fit),kinds=$('kinds').scrollLeft,at=$('items').scrollTop;
+// Close-up: zooms to what the open rack dresses. A rack's focus in game.json = [zoom, how far down her picture, 0 to 1].
+let close=false;function aim(){const[z,y]=close&&RACK[cat].focus||[1,.5],m=(z-1)/2;$('doll').style.transform=close?`translateY(${Math.max(-m,Math.min(m,z*(.5-y)))*100}%) scale(${z})`:''}
+let SOON='',kind='',where='',slide=false;
+const ICONS={near:'M10 2.500a7.500 7.500 0 1 0 4.600 13.400l5 5 1.900-1.900-5-5A7.500 7.500 0 0 0 10 2.500zm0 2.500a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM9 7h2v2h2v2h-2v2H9v-2H7V9h2z',far:'M10 2.500a7.500 7.500 0 1 0 4.600 13.400l5 5 1.900-1.900-5-5A7.500 7.500 0 0 0 10 2.500zm0 2.500a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM7 9h6v2H7z',
+undo:'M9 4 3 9.500 9 15v-3.700h5a3.300 3.300 0 0 1 0 6.600H8V21h6a6.400 6.400 0 0 0 0-12.800H9z',redo:'M15 4l6 5.500L15 15v-3.700h-5a3.300 3.300 0 0 0 0 6.600h6V21h-6a6.400 6.400 0 0 1 0-12.800h5z',
+clear:'M9 2.500h6l1 2h4.500V7h-17V4.500H8zM5 8.500h14L18 21.500H6zM9 11v8h1.500v-8zM13.500 11v8H15v-8z'};
+// Every girl has her own room: a theme and a backdrop. A theme is a list of style variables, so a player-made one could be applied the same way.
+const room=()=>S.rooms[who];let dressed='';
+function decorate(){const t=THEMES.find(t=>t.id===room().theme)||THEMES[0],r=document.documentElement;if(dressed===t.id)return;dressed=t.id;r.removeAttribute('style');for(const k in t.vars)r.style.setProperty(k,t.vars[k]);
+document.querySelector('meta[name=theme-color]')?.setAttribute('content',t.bar)}
+function themeCard(t,on){const b=el('items','',()=>{Object.assign(room(),{theme:t.id,bg:0});render()},on);b.classList.add('theme');b.setAttribute('aria-pressed',!!on);b.style.setProperty('--preview',t.preview);App.make('span',(on?'✓ ':'')+t.name,b);return b}
+function icon(d){const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS(s.namespaceURI,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');p.setAttribute('d',d);p.setAttribute('fill-rule','evenodd');s.append(p);return s}
+// Trying a new piece on: its dot goes and it slides to its regular spot. If she already has it on, she keeps it on.
+function tap(c,id){const first=isNew(id);if(first){S.met.push(tag(id));slide=!matchMedia('(prefers-reduced-motion:reduce)').matches}if(first&&Object.values(S.fits[who]).includes(id))render();else wear(c,id)}
+const spots=()=>new Map([...$('items').children].map(b=>[b.dataset.id,[b.offsetLeft,b.offsetTop]]));
+function render(){for(const id of news(cat))if(!S.peek.includes(tag(id)))S.peek.push(tag(id));Save.write(S);const from=slide&&spots();slide=false;
+const fit=S.fits[who],worn=Object.values(fit),kinds=$('kinds').scrollLeft,at=$('items').scrollTop;
 for(const i of['dolls','acts','wears','cats','kinds','items'])$(i).replaceChildren();
 for(const n in DOLLS)el('dolls',DOLLS[n].name,()=>{who=n;render()},n===who);
-const drawn=layers(who,fit);$('stage').style.background=BG[S.bg];
-const act=(p,t,name,f)=>{const b=el(p,t,f);b.setAttribute('aria-label',b.title=name)};
-act('acts','↶','Undo',()=>step(undo,redo));act('acts','↷','Redo',()=>step(redo,undo));act('acts','🎲','Surprise me',random);act('acts','🗑','Take everything off',()=>change({}));
+decorate();const drawn=layers(who,fit);$('stage').style.background=BG[room().bg];
+const act=(p,t,name,f)=>{const pic=ICONS[t],b=el(p,pic?'':t,f);if(pic)b.append(icon(pic));b.setAttribute('aria-label',b.title=name);return b};
+act('acts','undo','Undo',()=>step(undo,redo));act('acts','redo','Redo',()=>step(redo,undo));act('acts','🎲','Surprise me',random);act('acts','clear','Take everything off',()=>change({}));
+act('acts',close?'far':'near','Close-up',()=>{close=!close;render()}).setAttribute('aria-pressed',close);aim();
 act('wears','♡','Save this look',()=>{S.books[who].push(copy(fit));cat='Lookbook';kind='';if(size==='down')resize('mid');render()});
 const flip=(t,on,f)=>el('wears',t,()=>{f();render()},on).setAttribute('aria-pressed',on);
 flip(S.tuck?'Tucked':'Untucked',S.tuck,()=>S.tuck=!S.tuck);
@@ -80,25 +98,30 @@ flip(S.tuck?'Tucked':'Untucked',S.tuck,()=>S.tuck=!S.tuck);
 const hr=ITEM[fit.Hair];if(hr&&hr.locks!=='always')flip(front(hr)?'Hair over':'Hair under',front(hr),()=>S.locks={...S.locks,[hr.id]:!front(hr)});
 if(fit.Jeans&&ITEM[fit.Shoes]?.layering.supportsBootLayering)flip(S.boots?'Boots over':'Boots under',S.boots,()=>S.boots=!S.boots);
 if(fit.Jeans&&(fit.Legwear||fit.LegWarmers))flip(S.over?'Socks over':'Socks under',S.over,()=>S.over=!S.over);
-// Racks without art yet stay out of sight. A dot marks the racks she is wearing something from.
+// Racks without art yet stay out of sight. A dot marks the racks with something new, until they are opened.
 const tabs=Object.keys(CATS).filter(c=>!CATS[c]||CATS[c].length);$('cats').style.setProperty('--n',Math.ceil(tabs.length/2));
-for(const c of tabs){const b=el('cats',RACK[c].label||c,()=>{cat=c;kind='';if(size==='down')resize('mid');render()},c===cat);b.prepend(icon(RACK[c].icon));if(worn.some(i=>ITEM[i]?.cat===c))b.classList.add('worn')}
-if(cat==='Backdrop')BG.forEach((g,i)=>{const b=el('items',i===S.bg?'✓':'',()=>{S.bg=i;render()});b.style.background=g;b.setAttribute('aria-label','Scene '+(i+1))});
+for(const c of tabs){const b=el('cats',RACK[c].label||c,()=>{cat=c;kind='';if(size==='down')resize('mid');render()},c===cat);b.prepend(icon(RACK[c].icon));if(news(c).some(id=>!S.peek.includes(tag(id)))){b.classList.add('new');b.setAttribute('aria-label',b.textContent+', new')}}
+const filters=(K,G)=>{for(const g of G)el('kinds',g?K[g]:'All',()=>{kind=g;render()},g===kind)};
+if(cat==='Backdrop'){const K=RACK[cat].kinds;if(!K[kind])kind='themes';filters(K,Object.keys(K));
+if(kind==='themes'){for(const t of THEMES)themeCard(t,t.id===dressed);const b=themeCard({name:SOON+'\ncoming soon ✨'});b.disabled=true}
+else BG.forEach((g,i)=>{const b=el('items',i===room().bg?'✓':'',()=>{room().bg=i;render()});b.style.background=g;b.setAttribute('aria-label',i?'Backdrop '+i:'The theme’s own backdrop')})}
 else if(cat==='Lookbook'){S.books[who].forEach((f,i)=>el('items','Look '+(i+1),()=>change(copy(f))));
 if(S.books[who].length)el('items','Delete last',()=>{S.books[who].pop();render()});else note('Tap ♡ beside her to keep a look.')}
 else{const{kinds:K={},soon={}}=RACK[cat],ids=shelf(cat),of=id=>ITEM[id].catalogGroup,G=Object.keys(K).filter(g=>soon[g]||ids.some(i=>of(i)===g));if(!G.includes(kind))kind='';
 // A rack that fits on one line needs no filters.
-if(G.length>1&&ids.length>4)for(const g of['',...G])el('kinds',g?K[g]:'All',()=>{kind=g;render()},g===kind);
-for(const id of ids)if(!kind||of(id)===kind){const b=el('items','',()=>wear(cat,id),ITEM[id].original?!fit.Hair:worn.includes(id));b.setAttribute('aria-label',b.title=ITEM[id].label);b.append(thumb(id))}
+if(G.length>1&&ids.length>4)filters(K,['',...G]);
+for(const id of ids)if(!kind||of(id)===kind){const b=el('items','',()=>tap(cat,id),ITEM[id].original?!fit.Hair:worn.includes(id));b.dataset.id=id;b.setAttribute('aria-label',(b.title=ITEM[id].label)+(isNew(id)?', new':''));if(isNew(id))b.classList.add('new');b.append(thumb(id))}
 if(kind&&!ids.some(i=>of(i)===kind))note(soon[kind]);
 const w=who,t=cat;drawn.then(()=>{if(w===who&&t===cat)for(const a of new Set(CATS[t].map(i=>SPR[w+'-'+i]?.atlas)))if(a)sheet(a)});
 if(cat==='Jewelry'&&fit.Bracelet==='bangles'&&worn.some(id=>ITEM[id]?.sleeves==='long'))note('Bangles are under her long sleeves')}
-const now=cat+kind+(cat==='Hair'||cat==='Lookbook'?who:'');$('items').scrollTop=now===where?at:0;$('kinds').scrollLeft=now.startsWith(cat)&&where.startsWith(cat)?kinds:0;where=now}
+const now=cat+kind+(cat==='Hair'||cat==='Lookbook'?who:'');$('items').scrollTop=now===where?at:0;$('kinds').scrollLeft=now.startsWith(cat)&&where.startsWith(cat)?kinds:0;where=now;
+if(from){const to=spots();for(const b of $('items').children){const a=from.get(b.dataset.id),z=to.get(b.dataset.id);if(a&&(a[0]!==z[0]||a[1]!==z[1]))b.animate?.([{transform:`translate(${a[0]-z[0]}px,${a[1]-z[1]}px)`},{transform:'none'}],{duration:380,easing:'ease-in-out'})}}}
 function note(t){const p=document.createElement('p');p.textContent=t;$('items').append(p)}
 // The closet has three sizes: down (just the tabs, the most room for her), mid and up. Swipe its top part, or tap the little bar.
 let size='mid';function resize(s){document.body.dataset.closet=size=s;$('grip').setAttribute('aria-expanded',s!=='down')}
+const SIDE=matchMedia('(min-width:700px)'); // closet beside her: it has one size, nothing to swipe
 {const box=$('closet'),pull=$('pull');let y=0,h=0,t=0,live=false,moved=false;
-pull.addEventListener('pointerdown',e=>{if(e.button)return;live=true;moved=false;y=e.clientY;t=e.timeStamp;h=box.offsetHeight});
+pull.addEventListener('pointerdown',e=>{if(e.button||SIDE.matches)return;live=true;moved=false;y=e.clientY;t=e.timeStamp;h=box.offsetHeight});
 addEventListener('pointermove',e=>{if(!live)return;const d=y-e.clientY;if(!moved){if(Math.abs(d)<8)return;moved=true;box.classList.add('drag')}box.style.height=h+d+'px'});
 const end=e=>{if(!live)return;live=false;if(!moved)return;const d=y-e.clientY,fast=Math.abs(d)/(e.timeStamp-t+1)>.2,cur=box.offsetHeight,H={};
 for(const s of['down','mid','up']){box.style.height='';resize(s);H[s]=box.offsetHeight}
@@ -109,7 +132,7 @@ addEventListener('pointerup',end);addEventListener('pointercancel',end);
 pull.addEventListener('click',e=>{if(moved){moved=false;e.stopPropagation();e.preventDefault()}},true);
 $('grip').onclick=()=>resize({down:'mid',mid:'up',up:'mid'}[size])}
 const json=u=>fetch(u).then(r=>{if(!r.ok)throw u;return r.json()});
-Promise.all(['game.json','wardrobe.json','atlas.json'].map(json)).then(([g,w,a])=>{
+Promise.all(['game.json','wardrobe.json','atlas.json','themes.json'].map(json)).then(([g,w,a,t])=>{THEMES=t.themes;SOON=t.soon;
 for(const d of g.dolls)DOLLS[d.id]=d;for(const r of g.racks){RACK[r.id]=r;CATS[r.id]=[]}for(const t in g.tabs){RACK[t]=g.tabs[t];CATS[t]=null}BG=g.backdrops;
 ATLAS=a.atlases;SPR=a.sprites;for(const i of w.items){ITEM[i.id]=i;(CATS[i.cat]??=[]).push(i.id)}
-S=Save.load(Object.keys(DOLLS));resize('mid');render();App.start()}).catch(e=>{console.error(e);$('stage').textContent='The wardrobe did not load. Please reopen the game.'});
+S=Save.load(Object.keys(DOLLS));S.peek??=[];S.met??=Object.keys(ITEM).map(id=>Save.first?tag(id):id);resize('mid');render();App.start()}).catch(e=>{console.error(e);$('stage').textContent='The wardrobe did not load. Please reopen the game.'});
