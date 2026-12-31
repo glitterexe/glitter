@@ -85,7 +85,7 @@ const tag=id=>ITEM[id].look?id+'~'+ITEM[id].look:id,isNew=id=>!S.met.includes(ta
 const shelf=c=>{const K=Object.keys(RACK[c].kinds||{}),at=id=>isNew(id)?-2:ITEM[id].original?-1:K.indexOf(ITEM[id].catalogGroup);return CATS[c].filter(id=>mine(id)).sort((a,b)=>at(a)-at(b))};
 // The screen. kind = the filter chosen in this rack (each tab opens on All); where = what the grid shows now, so it only jumps to the top for something new.
 // Close-up: zooms to what the open rack dresses. A rack's focus in game.json = [zoom, how far down her picture, 0 to 1].
-let close=false;function aim(){const[z,y]=close&&!Beauty.on&&RACK[cat].focus||[1,.5],m=(z-1)/2;$('doll').style.transform=close&&!Beauty.on?`translateY(${Math.max(-m,Math.min(m,z*(.5-y)))*100}%) scale(${z})`:''}
+let close=false;function aim(){const[z,at]=close&&!Beauty.on&&RACK[cat].focus||[1,.5],m=(z-1)/2,b=$('stage'),h=Math.min(1,b.clientWidth*1606/1024/(b.clientHeight||1)),y=1-h+h*at;$('doll').style.transform=close&&!Beauty.on?`translateY(${Math.max(-m,Math.min(m,z*(.5-y)))*100}%) scale(${z})`:''}
 let SOON='',kind='',where='',slide=false;
 const ICONS={lipstick:'M9 10.500V5.500L15 2v8.500zM8 11.500h8V15H8zM6.500 16h11v6h-11z',closet:'M12 3.500a2.500 2.500 0 0 1 1 4.800V10l8.500 6.500c1.200 1 .6 3-1 3h-17c-1.600 0-2.200-2-1-3L11 10V7l1-.5a1 1 0 1 0-1-1H9.500A2.500 2.500 0 0 1 12 3.500zM12 11.700 5 17.200h14z',more:'M12 2c.9 6 3.500 8.900 10 10-6.500 1.100-9.100 4-10 10-.9-6-3.500-8.900-10-10 6.500-1.100 9.100-4 10-10z',
 tools:'M3 9.500h5v5H3zM9.500 9.500h5v5h-5zM16 9.500h5v5h-5z',hide:'M6 3.500 12 9.500l6-6L20.500 6l-6 6 6 6-2.500 2.500-6-6-6 6L3.500 18l6-6-6-6z',
