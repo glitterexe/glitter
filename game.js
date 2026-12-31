@@ -4,8 +4,9 @@
 // layering.priority sets the drawing order, layering.replaces lists the racks it takes off.
 // Dolls, racks and backdrops come from game.json, themes from themes.json.
 let DOLLS={},RACK={},BG=[],THEMES=[],ITEM={},CATS={};
-// Hairstyles belong to one doll (only). A style has a layer behind her and one in front; -full also brings the long locks over her shoulders.
-const mine=(id,n=who)=>!ITEM[id].only||ITEM[id].only===n,front=i=>i.locks==='always'||(S.locks?.[i.id]??i.locks==='front');
+// Hairstyles belong to one doll (only). S.front (long hair over her shoulders) and S.ears (hair behind her ears) hold for every style once chosen; until then each style has its own way.
+// A style has a layer behind her and one in front; -full also brings the long locks over her shoulders.
+const mine=(id,n=who)=>!ITEM[id].only||ITEM[id].only===n,front=i=>i.locks==='always'||(S.front??i.locks==='front'),tucked=i=>!!i&&i.ears!==false&&(S.ears??!!i.ears);
 let S,who='bella',cat='Tops',undo=[],redo=[];
 const $=i=>document.getElementById(i),copy=o=>JSON.parse(JSON.stringify(o));
 function el(p,t,f,on){const b=document.createElement('button');b.textContent=t;b.onclick=f;if(on)b.className='on';$(p).append(b);return b}
@@ -31,8 +32,8 @@ const bt=on.find(i=>i.layering.supportsBootLayering),jn=on.find(i=>i.cat==='Jean
 const v=i=>i===hs?(front(i)?'-full':''):S.tuck&&low&&i.tuck?'-tuck':i===jn&&S.boots&&bt?(cut_?(long?cut_:''):'-boot'):i===bt&&long&&!S.boots&&SPR[p(i.id+'-under')]?'-under':'';
 const draw=on.map(i=>[at(i),p(i.id+v(i))]);if((top||is('Jackets')||is('Jewelry'))&&DOLLS[n].strand&&!hs&&!on.some(i=>i.layering.tucksHair))draw.push([70,p('hair')]);
 // layering.tucksHair: a big collar that her own loose strands stay under.
-// Earrings sit in her hair: a few locks of whatever style she wears fall over them.
-if(on.some(i=>i.layering.slot==='Earrings'))draw.push([73,p((hs?hs.id:'hair')+'-ear')]);
+// Hair behind her ears: they lie over it, and earrings hang free. Otherwise a few locks of whatever style she wears fall over them.
+if(tucked(hs))draw.push([71,p('ears')]);else if(on.some(i=>i.layering.slot==='Earrings'))draw.push([73,p((hs?hs.id:'hair')+'-ear')]);
 L.push(...draw.sort((a,b)=>a[0]-b[0]).map(d=>d[1]));
 return L}
 // Atlases load only when a piece on them is needed. Pieces are cut out once and kept small, oldest dropped first.
@@ -94,8 +95,9 @@ act('acts',close?'far':'near','Close-up',()=>{close=!close;render()}).setAttribu
 act('wears','♡','Save this look',()=>{S.books[who].push(copy(fit));cat='Lookbook';kind='';if(size==='down')resize('mid');render()});
 const flip=(t,on,f)=>el('wears',t,()=>{f();render()},on).setAttribute('aria-pressed',on);
 flip(S.tuck?'Tucked':'Untucked',S.tuck,()=>S.tuck=!S.tuck);
-// Long hair: the ends lie over her clothes or fall behind her shoulders, remembered per style.
-const hr=ITEM[fit.Hair];if(hr&&hr.locks!=='always')flip(front(hr)?'Hair over':'Hair under',front(hr),()=>S.locks={...S.locks,[hr.id]:!front(hr)});
+// Long hair: the ends lie over her clothes or fall behind her shoulders.
+const hr=ITEM[fit.Hair];if(hr&&hr.locks!=='always')flip(front(hr)?'Hair over':'Hair under',front(hr),()=>S.front=!front(hr));
+if(hr&&hr.ears!==false&&!hr.original)flip(tucked(hr)?'Behind ears':'Over ears',tucked(hr),()=>S.ears=!tucked(hr));
 if(fit.Jeans&&ITEM[fit.Shoes]?.layering.supportsBootLayering)flip(S.boots?'Boots over':'Boots under',S.boots,()=>S.boots=!S.boots);
 if(fit.Jeans&&(fit.Legwear||fit.LegWarmers))flip(S.over?'Socks over':'Socks under',S.over,()=>S.over=!S.over);
 // Racks without art yet stay out of sight. A dot marks the racks with something new, until they are opened.

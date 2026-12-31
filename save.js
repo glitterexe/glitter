@@ -3,6 +3,7 @@
 const Save={KEY:'glitter',STEPS:[
 s=>s, // 0 -> 1: saves from before the game had versions, same shape
 s=>{const own={hoops:'Earrings',bangles:'Bracelet'};for(const f of[...Object.values(s.fits),...Object.values(s.books||{}).flat()])for(const k in own)if(f[k]){delete f[k];f[own[k]]=k}return s}, // 1 -> 2: earrings and bracelets got their own places
+s=>{delete s.locks;return s}, // 2 -> 3: hair over or under is one choice for every style
 ],
 fresh(dolls,s={}){const o={bg:0,...s,fits:{...s.fits},books:{...s.books},format:Math.max(s.format||0,this.STEPS.length)};o.rooms={...s.rooms};for(const d of dolls){o.fits[d]??={};o.books[d]??=[];o.rooms[d]={theme:'classic',bg:o.bg,...o.rooms[d]}}return o},
 read(text){const s=JSON.parse(text);if(!s||typeof s!=='object'||typeof s.fits!=='object'||!s.fits)throw Error('not a save');
