@@ -1,5 +1,5 @@
 {
- "about": "What the game is made of. Add a doll, rack or backdrop here; the code reads the lists. racks: label = tab name, sort = grouping in catalog.js, stack = several at once, places = slots that can be worn together (an item picks one with layering.slot). dolls: topBase = the body worn under other tops, strand = her own hair falls over tops.",
+ "about": "What the game is made of. Add a doll, rack or backdrop here; the code reads the lists. racks: label = tab name, sort = grouping in catalog.js, places = slots that can be worn together (an item picks one with layering.slot). dolls: topBase = the body worn under other tops, strand = her own hair falls over tops.",
  "dolls": [
   {"id": "bella", "name": "Bella", "topBase": "-top", "strand": true},
   {"id": "luna", "name": "Luna", "topBase": "-ns", "strand": true},
@@ -17,10 +17,10 @@
   {"id": "Tights", "sort": "tights"},
   {"id": "Legwear", "label": "Socks", "sort": "socks", "places": ["LegWarmers"]},
   {"id": "Bags"},
-  {"id": "Jewelry", "stack": true, "places": ["Earrings", "Necklace", "Bracelet", "Ring", "BellyRing"]},
+  {"id": "Jewelry", "sort": "jewelry", "places": ["Earrings", "Choker", "Necklace", "Bracelet", "Armband", "Ring", "BellyRing"]},
   {"id": "Shades"}
  ],
- "tags": {"tanks": "Tanks", "tees": "Tees", "crops": "Crops", "corsets": "Corsets", "babydolls": "Babydolls", "long": "Long sleeve", "boots": "Boots", "mary_janes": "Mary Janes", "flats": "Flats", "strappy": "Strappy", "stilettos": "Stilettos", "pumps": "Pumps", "platforms": "Platforms", "opaque": "Opaque", "sheer": "Sheer", "fishnet": "Fishnet", "patterned": "Patterned", "lace": "Lace", "crew": "Crew", "knee_high": "Knee-high", "thigh_high": "Thigh-high", "legwarmers": "Warmers", "other": "More"},
+ "tags": {"tanks": "Tanks", "tees": "Tees", "crops": "Crops", "corsets": "Corsets", "babydolls": "Babydolls", "long": "Long sleeve", "boots": "Boots", "mary_janes": "Mary Janes", "flats": "Flats", "strappy": "Strappy", "stilettos": "Stilettos", "pumps": "Pumps", "platforms": "Platforms", "opaque": "Opaque", "sheer": "Sheer", "fishnet": "Fishnet", "patterned": "Patterned", "lace": "Lace", "crew": "Crew", "knee_high": "Knee-high", "thigh_high": "Thigh-high", "legwarmers": "Warmers", "earrings": "Earrings", "chokers": "Chokers", "chains": "Chains", "bracelets": "Bracelets", "armbands": "Armbands", "rings": "Rings", "other": "More"},
  "backdrops": [
   "#fdf3f8",
   "linear-gradient(#bfe9ff,#ffd6ec)",

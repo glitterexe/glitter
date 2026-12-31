@@ -11,8 +11,8 @@ const $=i=>document.getElementById(i),copy=o=>JSON.parse(JSON.stringify(o));
 function el(p,t,f,on){const b=document.createElement('button');b.textContent=t;b.onclick=f;if(on)b.className='on';$(p).append(b);return b}
 function change(fit){undo.push([who,copy(S.fits[who])]);redo=[];S.fits[who]=fit;render()}
 function step(a,b){const x=a.pop();if(!x)return;b.push([x[0],copy(S.fits[x[0]])]);who=x[0];S.fits[who]=x[1];render()}
-// Where an item goes in an outfit: its rack, or its own place there (leg warmers go with socks, a necklace with earrings). Stack racks hold many.
-const place=(c,id)=>{const s=ITEM[id].layering.slot;return RACK[c]?.places?.includes(s)?s:RACK[c]?.stack?id:c};
+// Where an item goes in an outfit: its rack, or its own place there (leg warmers go with socks, a necklace with earrings).
+const place=(c,id)=>{const s=ITEM[id].layering.slot;return RACK[c]?.places?.includes(s)?s:c};
 function wear(c,id){const f=copy(S.fits[who]),k=place(c,id);if(ITEM[id].original){delete f.Hair;return change(f)}
 if(f[k]===id)delete f[k];else{f[k]=id;for(const r of ITEM[id].layering.replaces)delete f[r];for(const o in f)if(ITEM[f[o]]?.layering.replaces.includes(c))delete f[o]}change(f)}
 function random(){const f={},r=Math.random,pick=c=>{const l=CATS[c].filter(i=>mine(i)&&!ITEM[i].original),id=l[r()*l.length|0];if(id)f[place(c,id)]=id};
@@ -29,7 +29,10 @@ const at=i=>i.layering.underShoes?.includes(fit.Shoes)?10:i.cat==='Tops'&&S.tuck
 // Knee boots cut trousers at the knee; a shorter boot names its own trouser cut in layering.pants. Bulky boots have an -under picture for beneath long trousers.
 const bt=on.find(i=>i.layering.supportsBootLayering),jn=on.find(i=>i.cat==='Jeans'),cut_=bt?.layering.pants,long=jn&&cut_&&SPR[p(jn.id+cut_)];
 const v=i=>i===hs?(front(i)?'-full':''):S.tuck&&low&&i.tuck?'-tuck':i===jn&&S.boots&&bt?(cut_?(long?cut_:''):'-boot'):i===bt&&long&&!S.boots&&SPR[p(i.id+'-under')]?'-under':'';
-const draw=on.map(i=>[at(i),p(i.id+v(i))]);if((top||is('Jackets'))&&DOLLS[n].strand&&!hs)draw.push([70,p('hair')]);
+const draw=on.map(i=>[at(i),p(i.id+v(i))]);if((top||is('Jackets')||is('Jewelry'))&&DOLLS[n].strand&&!hs&&!on.some(i=>i.layering.tucksHair))draw.push([70,p('hair')]);
+// layering.tucksHair: a big collar that her own loose strands stay under.
+// Earrings sit in her hair: a few locks of whatever style she wears fall over them.
+if(on.some(i=>i.layering.slot==='Earrings'))draw.push([73,p((hs?hs.id:'hair')+'-ear')]);
 L.push(...draw.sort((a,b)=>a[0]-b[0]).map(d=>d[1]));
 return L}
 // Atlases load only when a piece on them is needed. Pieces are cut out once and kept small, oldest dropped first.
