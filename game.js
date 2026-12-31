@@ -83,6 +83,7 @@ const shelf=c=>{const K=Object.keys(RACK[c].kinds||{}),at=id=>isNew(id)?-2:ITEM[
 let close=false;function aim(){const[z,y]=close&&!Beauty.on&&RACK[cat].focus||[1,.5],m=(z-1)/2;$('doll').style.transform=close&&!Beauty.on?`translateY(${Math.max(-m,Math.min(m,z*(.5-y)))*100}%) scale(${z})`:''}
 let SOON='',kind='',where='',slide=false;
 const ICONS={lipstick:'M9 10.500V5.500L15 2v8.500zM8 11.500h8V15H8zM6.500 16h11v6h-11z',closet:'M12 3.500a2.500 2.500 0 0 1 1 4.800V10l8.500 6.500c1.200 1 .6 3-1 3h-17c-1.600 0-2.200-2-1-3L11 10V7l1-.5a1 1 0 1 0-1-1H9.500A2.500 2.500 0 0 1 12 3.500zM12 11.700 5 17.200h14z',more:'M12 2c.9 6 3.500 8.900 10 10-6.500 1.100-9.100 4-10 10-.9-6-3.500-8.900-10-10 6.500-1.100 9.100-4 10-10z',
+tools:'M3 9.500h5v5H3zM9.500 9.500h5v5h-5zM16 9.500h5v5h-5z',hide:'M6 3.500 12 9.500l6-6L20.500 6l-6 6 6 6-2.500 2.500-6-6-6 6L3.500 18l6-6-6-6z',
 near:'M10 2.500a7.500 7.500 0 1 0 4.600 13.400l5 5 1.900-1.900-5-5A7.500 7.500 0 0 0 10 2.500zm0 2.500a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM9 7h2v2h2v2h-2v2H9v-2H7V9h2z',far:'M10 2.500a7.500 7.500 0 1 0 4.600 13.400l5 5 1.900-1.900-5-5A7.500 7.500 0 0 0 10 2.500zm0 2.500a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM7 9h6v2H7z',
 undo:'M9 4 3 9.500 9 15v-3.700h5a3.300 3.300 0 0 1 0 6.600H8V21h6a6.400 6.400 0 0 0 0-12.800H9z',redo:'M15 4l6 5.500L15 15v-3.700h-5a3.300 3.300 0 0 0 0 6.600h6V21h-6a6.400 6.400 0 0 1 0-12.800h5z',
 clear:'M9 2.500h6l1 2h4.500V7h-17V4.500H8zM5 8.500h14L18 21.500H6zM9 11v8h1.500v-8zM13.500 11v8H15v-8z'};
@@ -101,20 +102,22 @@ for(const i of['dolls','acts','wears','cats','kinds','items'])$(i).replaceChildr
 for(const n in DOLLS)el('dolls',DOLLS[n].name,()=>{who=n;render()},n===who);
 decorate();const drawn=layers(who,fit);$('stage').style.background=BG[room().bg];
 const act=(p,t,name,f)=>{const pic=ICONS[t],b=el(p,pic?'':t,f);if(pic)b.append(icon(pic));b.setAttribute('aria-label',b.title=name);return b};
-act('acts','undo','Undo',()=>step(undo,redo));act('acts','redo','Redo',()=>step(redo,undo));act('acts','🎲','Surprise me',random);act('acts','clear','Take everything off',()=>Beauty.on?Beauty.set({}):change(fit.Makeup?{Makeup:fit.Makeup}:{})).title=Beauty.on?'Back to her original face':'Take everything off';
-const near=Beauty.on?Beauty.near:close;act('acts',near?'far':'near',near?'See all of her':'Close-up',()=>{if(Beauty.on)Beauty.near=!near;else close=!near;render()}).setAttribute('aria-pressed',near);aim();
+// At the vanity the side buttons stay tucked away until she wants them (S.tools). The way back to the closet always shows.
+const tools=!Beauty.on||S.tools;if(Beauty.on)act('acts',tools?'hide':'tools',tools?'Hide the buttons':'More buttons',()=>{S.tools=!S.tools;render()}).setAttribute('aria-expanded',!!tools);
+if(tools){act('acts','undo','Undo',()=>step(undo,redo));act('acts','redo','Redo',()=>step(redo,undo));act('acts','🎲','Surprise me',random);act('acts','clear','Take everything off',()=>Beauty.on?Beauty.set({}):change(fit.Makeup?{Makeup:fit.Makeup}:{})).title=Beauty.on?'Back to her original face':'Take everything off';
+const near=Beauty.on?Beauty.near:close;act('acts',near?'far':'near',near?'See all of her':'Close-up',()=>{if(Beauty.on)Beauty.near=!near;else close=!near;render()}).setAttribute('aria-pressed',near)}aim();
 document.body.classList.toggle('vanity',Beauty.on);$('stage').classList.toggle('mirror',Beauty.close);
-act('wears','♡','Save this look',()=>{S.books[who].push({Makeup:{},...copy(fit)});Beauty.on=false;cat='Lookbook';kind='';if(size==='down')resize('mid');render()});
+if(tools)act('wears','♡','Save this look',()=>{S.books[who].push({Makeup:{},...copy(fit)});Beauty.on=false;cat='Lookbook';kind='';if(size==='down')resize('mid');render()}).className='heart';
 const flip=(t,on,f)=>el('wears',t,()=>{f();render()},on).setAttribute('aria-pressed',on);
 const door=el('wears',Beauty.on?'Closet':'Beauty',()=>Beauty.on?Beauty.leave():Beauty.open());door.className='door';door.prepend(icon(ICONS[Beauty.on?'closet':'lipstick']));
-if(Beauty.close)flip(Beauty.bald?'Hair away':'Hair on',Beauty.bald,()=>Beauty.bald=!Beauty.bald);
+if(Beauty.close&&tools)flip(Beauty.bald?'Hair away':'Hair on',Beauty.bald,()=>Beauty.bald=!Beauty.bald);
 if(!Beauty.on)flip(S.tuck?'Tucked':'Untucked',S.tuck,()=>S.tuck=!S.tuck);
 // Long hair: the ends lie over her clothes or fall behind her shoulders.
-const hr=ITEM[fit.Hair];if(hr&&hr.locks!=='always')flip(front(hr)?'Hair over':'Hair under',front(hr),()=>S.front=!front(hr));
-if(hr&&hr.ears!==false&&!hr.original)flip(tucked(hr)?'Behind ears':'Over ears',tucked(hr),()=>S.ears=!tucked(hr));
-if(fit.Jeans&&ITEM[fit.Shoes]?.layering.supportsBootLayering)flip(S.boots?'Boots over':'Boots under',S.boots,()=>S.boots=!S.boots);
-if(fit.Jeans&&(fit.Legwear||fit.LegWarmers))flip(S.over?'Socks over':'Socks under',S.over,()=>S.over=!S.over);
-if(Beauty.on){Beauty.tabs();Beauty.counter();return settle('beauty-'+Beauty.part,from,kinds,at)}
+const hr=ITEM[fit.Hair];if(!Beauty.on&&hr&&hr.locks!=='always')flip(front(hr)?'Hair over':'Hair under',front(hr),()=>S.front=!front(hr));
+if(!Beauty.on&&hr&&hr.ears!==false&&!hr.original)flip(tucked(hr)?'Behind ears':'Over ears',tucked(hr),()=>S.ears=!tucked(hr));
+if(!Beauty.on&&fit.Jeans&&ITEM[fit.Shoes]?.layering.supportsBootLayering)flip(S.boots?'Boots over':'Boots under',S.boots,()=>S.boots=!S.boots);
+if(!Beauty.on&&fit.Jeans&&(fit.Legwear||fit.LegWarmers))flip(S.over?'Socks over':'Socks under',S.over,()=>S.over=!S.over);
+if(Beauty.on){Beauty.tabs();Beauty.counter();return settle('beauty-'+Beauty.part+Beauty.section,from,kinds,at)}
 // Racks without art yet stay out of sight. A dot marks the racks with something new, until they are opened.
 const tabs=Object.keys(CATS).filter(c=>!CATS[c]||CATS[c].length);$('cats').style.setProperty('--n',Math.ceil(tabs.length/2));
 for(const c of tabs){const b=el('cats',RACK[c].label||c,()=>{cat=c;kind='';if(size==='down')resize('mid');render()},c===cat);b.prepend(icon(RACK[c].icon));if(news(c).some(id=>!S.peek.includes(tag(id)))){b.classList.add('new');b.setAttribute('aria-label',b.textContent+', new')}}
