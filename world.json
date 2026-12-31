@@ -1,0 +1,93 @@
+{
+ "about": "The world outside the closet. calendar: the first day and the four parts of a day (time only moves when the player passes it). tones: what a way of talking does to how someone feels (fx), or like = what it does to someone who enjoys it; gate = needs their trust first (their pace in people.json). stages: familiarity where strangers become familiar, friends, close. vibes: words in an item's name that give an outfit its style; people.json says who likes which. trends: GLOSS picks one a week. homes: each girl's place = a list of things; a thing opens a tab (go), does something (do) or is announced (soon). places and soon: what is announced but not built. New home, thing, place, trend, interest or tone = a new entry here.",
+ "site": {"name": "PixiePage", "chat": "PixieChat", "tag": "~*~ friends, crushes & cute outfits ~*~", "url": "http://www.pixiepage.net/"},
+ "calendar": {"start": [2000, 1, 1], "slots": ["Morning", "Afternoon", "Evening", "Late night"], "marks": ["☀", "☁", "☾", "★"], "weekly": [[5, 3, "Static Kiss webcast"], [0, 2, "Julian’s double feature"], [1, 0, "New GLOSS trend"]]},
+ "keep": {"feed": 120, "chat": 60, "notes": 40, "events": 3},
+ "stages": [15, 40, 70],
+ "stageNames": ["Strangers", "Getting familiar", "Friends", "Close"],
+ "tones": {
+  "sweet": {"label": "Sweet", "fx": {"w": 3, "t": 1}},
+  "funny": {"label": "Funny", "fx": {"w": 2, "a": 1, "f": 1}},
+  "flirty": {"label": "Flirty", "fx": {"a": 4, "w": 1}, "gate": true},
+  "deep": {"label": "Real talk", "fx": {"t": 4, "w": 1}},
+  "bold": {"label": "Bold", "fx": {"a": 2, "w": 1}},
+  "shady": {"label": "Shady", "fx": {"r": 5, "w": -3}, "like": {"r": 2, "w": 2, "a": 1}}
+ },
+ "commentTones": ["sweet", "funny", "flirty", "shady"],
+ "say": {
+  "hi": ["hey you ♡", "hiii what's up", "hey! how's your day?"],
+  "ask": ["ok tell me everything about {arg}", "so... {arg}? i need details"],
+  "compliment": ["just so you know, you're kind of great", "ok i have to say it: you're really cool"],
+  "flirt": ["so are you always this cute or is it just on here ;)", "i keep checking if you're online. that's all. bye"],
+  "gossip": ["ok what's the deal with {arg}?", "be honest. {arg}. thoughts?"],
+  "invite": ["wanna hang out online tonight?", "are you free later? let's hang ♡"],
+  "sweet": ["omg love this ♡", "you're the cutest", "this made me smile!!"],
+  "funny": ["LOL stoppp", "crying at this", "ok this is too real"],
+  "flirty": ["ok but why are you kinda cute", "*twirls phone cord*", "noted. very noted ;)"],
+  "shady": ["...interesting choice", "brave of you to post this", "oh. ok!"]
+ },
+ "moods": ["✧ sparkly", "♡ crushing", "☾ sleepy", "♪ dancing in my room", "✎ creative", "☁ dreamy", "★ unstoppable", "… it's complicated"],
+ "statuses": ["Single", "Crushing", "It’s complicated", "Not looking"],
+ "songs": ["Static Kiss – “Payphone Heart”", "Static Kiss – “3AM Pancakes”", "Lola Lux – “Glitter in My Lipgloss”", "The Afterglows – “Dial Tone”", "DJ Sugarcube – “Mall Princess (Club Mix)”", "Honey & the Bees – “Butterfly Clips”"],
+ "interests": {"fashion": "fashion", "music": "music", "film": "movies", "comics": "comics", "nightlife": "going out", "radio": "late-night radio", "vinyl": "vinyl", "diners": "24hr diners", "bikes": "bikes", "pixels": "pixel art", "shopping": "shopping", "mixtapes": "mixtapes", "baking": "baking", "astrology": "astrology", "karaoke": "karaoke", "photography": "photography",
+  "guitar": "guitar", "songs": "writing songs about people", "stagefright": "stage fright (secret)", "classics": "old movies", "romcoms": "romantic comedies (secret)", "thesis": "his thesis film", "snowglobes": "snow globes", "family": "home", "sewing": "sewing (secret)", "grandma": "her grandma", "gachapon": "capsule toys", "heroine": "her comic’s heroine", "drums": "drums", "college": "college (secret)", "insomnia": "not sleeping", "tape": "an old mixtape"},
+ "pickable": ["fashion", "music", "film", "comics", "nightlife", "radio", "vinyl", "diners", "bikes", "pixels", "shopping", "mixtapes", "baking", "astrology", "karaoke", "photography"],
+ "vibes": {
+  "sweet": ["pink", "blush", "rose", "ivory", "bow", "ruffle", "babydoll", "lace", "ribbon", "pearl", "porcelain", "ballet", "blossom", "heart"],
+  "dark": ["black", "midnight", "fishnet", "studded", "moto", "charcoal", "buckle", "after dark", "mesh"],
+  "glam": ["fur", "stiletto", "zebra", "leopard", "corset", "beaded", "bustier", "satin", "velvet", "gem", "red"],
+  "retro": ["mod", "flower", "1967", "plaid", "vintage", "dotted", "polka", "fringe", "suede", "tie-dye", "mustard"],
+  "street": ["denim", "sneaker", "sweatshirt", "tee", "slouch", "shorts", "capri", "streetwear", "warmers"],
+  "preppy": ["pleat", "vest", "tie", "blazer", "tweed", "pinstripe", "cardigan", "knee socks", "headband", "tailored"]
+ },
+ "vibeNames": {"sweet": "sweet & girly", "dark": "dark & edgy", "glam": "glam", "retro": "retro", "street": "street", "preppy": "preppy"},
+ "trends": [
+  {"name": "Sugar Rush", "vibe": "sweet", "text": "this week’s trend is SUGAR RUSH: pinks, bows, lace & ruffles. post ur look to be featured ✧"},
+  {"name": "After Hours", "vibe": "dark", "text": "this week’s trend is AFTER HOURS: black, mesh, fishnets & buckles. post ur look to be featured ✧"},
+  {"name": "VIP Only", "vibe": "glam", "text": "this week’s trend is VIP ONLY: fur, corsets, satin & animal print. post ur look to be featured ✧"},
+  {"name": "Flashback", "vibe": "retro", "text": "this week’s trend is FLASHBACK: plaid, polka dots, suede & mod minis. post ur look to be featured ✧"},
+  {"name": "Mall Rat", "vibe": "street", "text": "this week’s trend is MALL RAT: denim, baby tees, sneakers & slouch socks. post ur look to be featured ✧"},
+  {"name": "Class President", "vibe": "preppy", "text": "this week’s trend is CLASS PRESIDENT: pleats, vests, ties & headbands. post ur look to be featured ✧"}
+ ],
+ "tabs": {
+  "room": ["My place", "M12 3 2 12h3v9h5v-6h4v6h5v-9h3z"],
+  "web": ["PixiePage", "M3 4h18v12H3zM5 6v8h14V6zM9 18h6v2h3v1.500H6V20h3z"],
+  "chat": ["Chat", "M3 4h18v12H10l-5 4.500V16H3z"],
+  "cal": ["Calendar", "M5 3h2v2h10V3h2v2h2v16H3V5h2zm0 6v10h14V9zm2 2h3v3H7z"]
+ },
+ "things": {
+  "closet": {"label": "Closet", "go": "closet", "icon": "M12 3.500a2.500 2.500 0 0 1 1 4.800V10l8.500 6.500c1.200 1 .6 3-1 3h-17c-1.600 0-2.200-2-1-3L11 10V7l1-.5a1 1 0 1 0-1-1H9.500A2.500 2.500 0 0 1 12 3.500zM12 11.700 5 17.200h14z"},
+  "vanity": {"label": "Vanity", "go": "beauty", "icon": "M9 10.500V5.500L15 2v8.500zM8 11.500h8V15H8zM6.500 16h11v6h-11z"},
+  "computer": {"label": "Computer", "go": "web", "icon": "M3 4h18v12H3zM5 6v8h14V6zM9 18h6v2h3v1.500H6V20h3z"},
+  "phone": {"label": "Flip phone", "go": "chat", "icon": "M8 2h8a1.500 1.500 0 0 1 1.500 1.500v17A1.500 1.500 0 0 1 16 22H8a1.500 1.500 0 0 1-1.500-1.500v-17A1.500 1.500 0 0 1 8 2zm.5 2.500v8h7v-8zM10 15h1.500v1.500H10zm2.500 0H14v1.500h-1.500zM10 17.500h1.500V19H10zm2.500 0H14V19h-1.500z"},
+  "bed": {"label": "Bed", "do": "sleep", "hint": "sleep till morning", "icon": "M2 6h2.500v6h17v7H19v-2.500H4.500V19H2zM6 8h5.500v3H6z"},
+  "magazine": {"label": "GLOSS zine", "go": "mag", "icon": "M4 3h13a3 3 0 0 1 3 3v15H7a3 3 0 0 1-3-3zm3 2v11h11V6a1 1 0 0 0-1-1zm2 2.500h7V9H9zm0 3h7V12H9z"},
+  "diary": {"label": "Diary", "go": "diary", "icon": "M12 21C5 15.500 2.500 12 2.500 8.500A4.800 4.800 0 0 1 12 7a4.800 4.800 0 0 1 9.500 1.500C21.500 12 19 15.500 12 21z"},
+  "door": {"label": "Go out", "go": "out", "icon": "M6 2h12v20H6zm2 2v16h8V4zm5 7.500h1.500v2H13z"},
+  "stereo": {"label": "Stereo", "soon": true},
+  "decor": {"label": "Decorate", "soon": true},
+  "karaoke": {"label": "Karaoke machine", "soon": true},
+  "telescope": {"label": "Telescope", "soon": true},
+  "aquarium": {"label": "Fish tank", "soon": true}
+ },
+ "homes": {
+  "bella": {"name": "Bella’s Sugar Loft", "about": "A sunny top-floor studio over the bakery. It smells like vanilla body spray and fresh bread.", "things": ["closet", "vanity", "computer", "phone", "bed", "magazine", "diary", "door", "karaoke", "stereo", "decor"]},
+  "luna": {"name": "Luna’s Moonlight Attic", "about": "Slanted ceilings, fairy lights and a window that faces the radio tower. Quiet until midnight.", "things": ["closet", "vanity", "computer", "phone", "bed", "diary", "magazine", "door", "telescope", "stereo", "decor"]},
+  "angel": {"name": "Angel’s Cloud Nine Flat", "about": "Ninth floor, big windows, plants everywhere. You can see the whole boardwalk from the couch.", "things": ["closet", "vanity", "computer", "phone", "bed", "magazine", "diary", "door", "aquarium", "stereo", "decor"]}
+ },
+ "places": [
+  {"name": "Sunset Galleria", "about": "The mall. Tiff holds court at the fountain."},
+  {"name": "The Velvet Room", "about": "Cruz’s club. Static Kiss plays the back room."},
+  {"name": "Starlite Video", "about": "Julian’s staff picks shelf is a dare."},
+  {"name": "Spin Cycle Records", "about": "Dex works the listening booth."},
+  {"name": "WKSS Radio Tower", "about": "Theo is on air from midnight."},
+  {"name": "The Boardwalk", "about": "Photo booths, arcade lights, late pancakes."}
+ ],
+ "soon": ["Character photos & new faces", "Dates around town", "Photo booth poses & stickers", "Custom page layouts", "Voice calls", "Furniture & decorating", "Parties & events", "Gifts"],
+ "firstFriends": ["pixie", "gloss"],
+ "profiles": {
+  "bella": {"bio": "sugar, spice & butterfly clips ♡", "mood": "✧ sparkly", "status": "Single", "away": "brb, trying on everything i own", "interests": ["fashion", "baking", "karaoke"], "song": "Lola Lux – “Glitter in My Lipgloss”"},
+  "luna": {"bio": "night owl. star pigtails. don’t call before noon ☾", "mood": "☾ sleepy", "status": "Single", "away": "stargazing. leave a message", "interests": ["music", "radio", "astrology"], "song": "The Afterglows – “Dial Tone”"},
+  "angel": {"bio": "sunshine with a mean walk ★", "mood": "★ unstoppable", "status": "Single", "away": "out living. back later", "interests": ["fashion", "nightlife", "photography"], "song": "DJ Sugarcube – “Mall Princess (Club Mix)”"}
+ }
+}

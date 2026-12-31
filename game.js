@@ -2,7 +2,7 @@
 // Everything wearable comes from wardrobe.json: add an entry there and it shows up in its rack, no code change.
 // Its pictures live in shared atlases: atlas.json maps <doll>-<id> (plus -back, -tuck, -boot, -mask) to a frame and its exact spot on the 1024x1536 canvas.
 // layering.priority sets the drawing order, layering.replaces lists the racks it takes off.
-// Dolls, racks and backdrops come from game.json, themes from themes.json.
+// Dolls, racks and backdrops come from game.json, themes from themes.json. Makeup is beauty.js; her place, PixiePage and time are world.js (rules) and life.js (screen).
 let DOLLS={},RACK={},BG=[],THEMES=[],ITEM={},CATS={};
 // Hairstyles belong to one doll (only). S.front (long hair over her shoulders) and S.ears (hair behind her ears) hold for every style once chosen; until then each style has its own way.
 // A style has a layer behind her and one in front; -full also brings the long locks over her shoulders.
@@ -56,20 +56,25 @@ g.imageSmoothingQuality='high';if(l)g.setTransform(l.z,0,0,l.z,l.x*l.z,l.y*l.z);
 for(const[c,x,y,base]of pics){g.drawImage(c,x,y+UP);if(base&&face){g.translate(0,UP);Beauty.draw(g,face,n,fit.Makeup,!base.endsWith('-nh'));g.translate(0,-UP)}}}
 let flight=0;function zoom(){const to=Beauty.close?Beauty.frame():null,from=lens;cancelAnimationFrame(flight);if(!to||!from||matchMedia('(prefers-reduced-motion:reduce)').matches||from.W!==to.W||from.H!==to.H||Math.abs(from.z-to.z)+Math.abs(from.y-to.y)<.01)return paint(to);
 const t0=performance.now(),go=t=>{const u=Math.min(1,Math.max(0,(t-t0)/320)),e=u*u*(3-2*u),z=from.z*(to.z/from.z)**e,mid=q=>q.H/2/q.z-q.y,y=mid(from)+(mid(to)-mid(from))*e;paint({...to,z,x:to.W/2/z-511,y:to.H/2/z-y});if(u<1)flight=requestAnimationFrame(go)};go(t0)}
-async function layers(n,fit){const want=stack(n,fit),key=want.join()+JSON.stringify(fit.Makeup||'');if(key===shown)return zoom();shown=key;
-const jk=fit.Jackets,box=$('stage'),slow=setTimeout(()=>{if(key===shown)box.className='wait'},500);
-// Under a jacket, a top's or dress's own sleeves are hidden so they never poke through.
-const mask=k=>{const it=ITEM[k.slice(n.length+1).replace(/-(tuck|back|boot)$/,'')];return jk&&['Tops','Dresses'].includes(it?.cat)?n+'-'+jk+(it.sleeves==='long'?'-mask':'-mask2'):''};
+// One outfit as pictures, back to front: [picture, x, y, body key, made here]. Under a jacket, a top's or dress's own sleeves are hidden so they never poke through.
+async function compose(n,fit,want=stack(n,fit)){const jk=fit.Jackets,flat=[],mask=k=>{const it=ITEM[k.slice(n.length+1).replace(/-(tuck|back|boot)$/,'')];return jk&&['Tops','Dresses'].includes(it?.cat)?n+'-'+jk+(it.sleeves==='long'?'-mask':'-mask2'):''};
 let bad=0;const get=k=>cut(k).catch(()=>{bad=1;return null});
-const[face,pics]=await Promise.all([Beauty.active(n,fit)?Beauty.sheet(n).catch(()=>{bad=1;return null}):null,Promise.all(want.map(async k=>{const m=mask(k);return[k,await get(k),m,m&&await get(m)]}))]);clearTimeout(slow);
-if(key!==shown)return;
-const d=$('doll'),flat=[];for(const p of scene?.pics||[])if(p[4])p[0].width=0;
+const[face,pics]=await Promise.all([Beauty.active(n,fit)?Beauty.sheet(n).catch(()=>{bad=1;return null}):null,Promise.all(want.map(async k=>{const m=mask(k);return[k,await get(k),m,m&&await get(m)]}))]);
 for(const[k,c,m,mc]of pics){if(!c)continue;const o=SPR[k].spriteSourceSize;let v=c;
 if(mc){const q=SPR[m].spriteSourceSize,h=v=document.createElement('canvas');h.width=c.width;h.height=c.height;const x=h.getContext('2d');x.drawImage(c,0,0);x.globalCompositeOperation='destination-out';x.drawImage(mc,q.x-o.x,q.y-o.y)}
 flat.push([v,o.x,o.y,k.startsWith(n+'-base')&&k,v!==c])}
-scene={n,fit,pics:flat,face};zoom();
-d.dataset.k=key;d.setAttribute('aria-label',[DOLLS[n].name,...Object.values(fit).map(i=>ITEM[i]?.label).filter(Boolean)].join(', '));box.className='';if(bad)shown='';
-const now=new Set(pics.flatMap(p=>[p[0],p[2]]));for(const k of[...cuts.keys()]){if(cuts.size<=36)break;if(!now.has(k)){cuts.get(k).width=0;cuts.delete(k)}}}
+return{flat,face,bad,keys:new Set(pics.flatMap(p=>[p[0],p[2]]))}}
+// Cut-out pieces are big, so only the ones on show and the newest few stay. While a photo is being taken nothing is emptied, only let go.
+let shooting=0;function trim(now,empty){for(const k of[...cuts.keys()]){if(cuts.size<=36)break;if(!now.has(k)){if(empty)cuts.get(k).width=0;cuts.delete(k)}}}
+async function layers(n,fit){const want=stack(n,fit),key=want.join()+JSON.stringify(fit.Makeup||'');if(key===shown)return zoom();shown=key;
+const box=$('stage'),slow=setTimeout(()=>{if(key===shown)box.classList.add('wait')},500),o=await compose(n,fit,want);clearTimeout(slow);
+if(key!==shown)return;for(const p of scene?.pics||[])if(p[4])p[0].width=0;
+scene={n,fit,pics:o.flat,face:o.face,keys:o.keys};zoom();
+const d=$('doll');d.dataset.k=key;d.setAttribute('aria-label',[DOLLS[n].name,...Object.values(fit).map(i=>ITEM[i]?.label).filter(Boolean)].join(', '));box.classList.remove('wait');if(o.bad)shown='';trim(o.keys,!shooting)}
+// A small photo of any girl in any outfit, for her page and her posts. view = [left, top, width, height] on her picture.
+async function photo(c,n,fit,[l,t,w,h]){shooting++;try{const o=await compose(n,fit),g=c.getContext('2d'),z=c.width/w;c.height=Math.round(c.width*h/w);g.imageSmoothingQuality='high';g.setTransform(z,0,0,z,-l*z,-t*z);
+for(const[p,x,y,base,made]of o.flat){g.drawImage(p,x,y+UP);if(base&&o.face){g.translate(0,UP);Beauty.draw(g,o.face,n,fit.Makeup,!base.endsWith('-nh'));g.translate(0,-UP)}if(made)p.width=0}
+trim(new Set([...o.keys,...scene?.keys||[]]))}finally{shooting--}}
 // Rack pictures come from their own small atlases, so browsing never loads the full-size clothes.
 function thumb(id){if(thumbs[id])return thumbs[id];const s=SPR['thumb-'+id],c=document.createElement('canvas'),f=s?.frame;if(!s)return c;c.width=f.width;c.height=f.height;
 sheet(s.atlas).then(i=>c.getContext('2d').drawImage(i,f.x,f.y,f.width,f.height,0,0,f.width,f.height),()=>delete thumbs[id]);return thumbs[id]=c}
@@ -96,11 +101,13 @@ function icon(d){const s=document.createElementNS('http://www.w3.org/2000/svg','
 // Trying a new piece on: its dot goes and it slides to its regular spot. If she already has it on, she keeps it on.
 function tap(c,id){const first=isNew(id);if(first){S.met.push(tag(id));slide=!matchMedia('(prefers-reduced-motion:reduce)').matches}if(first&&Object.values(S.fits[who]).includes(id))render();else wear(c,id)}
 const spots=()=>new Map([...$('items').children].map(b=>[b.dataset.id,[b.offsetLeft,b.offsetTop]]));
-function render(){for(const id of news(cat))if(!S.peek.includes(tag(id)))S.peek.push(tag(id));Save.write(S);const from=slide&&spots();slide=false;
-const fit=S.fits[who],worn=Object.values(fit),kinds=$('kinds').scrollLeft,at=$('items').scrollTop;
-for(const i of['dolls','acts','wears','cats','kinds','items'])$(i).replaceChildren();
+function render(){const life=Life.on&&!Beauty.on;if(!life)for(const id of news(cat))if(!S.peek.includes(tag(id)))S.peek.push(tag(id));Save.write(S);const from=slide&&spots();slide=false;
+const fit=S.fits[who],worn=Object.values(fit),kinds=$('kinds').scrollLeft,at=$('items').scrollTop,pg=$('page').scrollTop;
+for(const i of['dolls','acts','wears','cats','kinds','items','page'])$(i).replaceChildren();$('page').hidden=true;$('items').hidden=false;document.body.classList.toggle('life',life);
 for(const n in DOLLS)el('dolls',DOLLS[n].name,()=>{who=n;render()},n===who);
 decorate();const drawn=layers(who,fit);$('stage').style.background=BG[room().bg];
+// Outside the closet and the vanity, her world has the screen: see life.js.
+if(life)return settle(Life.render(pg),from,kinds,at);
 const act=(p,t,name,f)=>{const pic=ICONS[t],b=el(p,pic?'':t,f);if(pic)b.append(icon(pic));b.setAttribute('aria-label',b.title=name);return b};
 // At the vanity the side buttons stay tucked away until she wants them (S.tools). The way back to the closet always shows.
 const tools=!Beauty.on||S.tools;if(Beauty.on)act('acts',tools?'hide':'tools',tools?'Hide the buttons':'More buttons',()=>{S.tools=!S.tools;render()}).setAttribute('aria-expanded',!!tools);
@@ -110,6 +117,7 @@ document.body.classList.toggle('vanity',Beauty.on);$('stage').classList.toggle('
 if(tools)act('wears','♡','Save this look',()=>{S.books[who].push({Makeup:{},...copy(fit)});Beauty.on=false;cat='Lookbook';kind='';if(size==='down')resize('mid');render()}).className='heart';
 const flip=(t,on,f)=>el('wears',t,()=>{f();render()},on).setAttribute('aria-pressed',on);
 const door=el('wears',Beauty.on?'Closet':'Beauty',()=>Beauty.on?Beauty.leave():Beauty.open());door.className='door';door.prepend(icon(ICONS[Beauty.on?'closet':'lipstick']));
+if(!Beauty.on){const h=el('wears','Home',()=>Life.open());h.className='door';h.prepend(icon(World.tabs.room[1]))}
 if(Beauty.close&&tools)flip(Beauty.bald?'Hair away':'Hair on',Beauty.bald,()=>Beauty.bald=!Beauty.bald);
 if(!Beauty.on)flip(S.tuck?'Tucked':'Untucked',S.tuck,()=>S.tuck=!S.tuck);
 // Long hair: the ends lie over her clothes or fall behind her shoulders.
@@ -154,7 +162,7 @@ addEventListener('pointerup',end);addEventListener('pointercancel',end);
 pull.addEventListener('click',e=>{if(moved){moved=false;e.stopPropagation();e.preventDefault()}},true);
 $('grip').onclick=()=>resize({down:'mid',mid:'up',up:'mid'}[size])}
 const json=u=>fetch(u).then(r=>{if(!r.ok)throw u;return r.json()});
-Promise.all(['game.json','wardrobe.json','atlas.json','themes.json','beauty.json','beauty/faces.json'].map(json)).then(([g,w,a,t,b,f])=>{THEMES=t.themes;SOON=t.soon;
+Promise.all(['game.json','wardrobe.json','atlas.json','themes.json','beauty.json','beauty/faces.json','world.json','people.json','social.json','talk.json','story.json'].map(json)).then(([g,w,a,t,b,f,...life])=>{World.load(...life);THEMES=t.themes;SOON=t.soon;
 for(const d of g.dolls)DOLLS[d.id]=d;for(const r of g.racks){RACK[r.id]=r;CATS[r.id]=[]}for(const t in g.tabs){RACK[t]=g.tabs[t];CATS[t]=null}BG=g.backdrops;
 ATLAS=a.atlases;SPR=a.sprites;Beauty.load(b,f);for(const i of w.items){ITEM[i.id]=i;(CATS[i.cat]??=[]).push(i.id)}
-S=Save.load(Object.keys(DOLLS));S.peek??=[];S.met??=Object.keys(ITEM).map(id=>Save.first?tag(id):id);resize('mid');render();App.start();new ResizeObserver(()=>{if(Beauty.close&&scene)paint(Beauty.frame())}).observe($('stage'))}).catch(e=>{console.error(e);$('stage').textContent='The wardrobe did not load. Please reopen the game.'});
+S=Save.load(Object.keys(DOLLS));S.peek??=[];S.met??=Object.keys(ITEM).map(id=>Save.first?tag(id):id);World.start(Object.keys(DOLLS),who);Life.on=S.at!=='closet';resize('mid');render();App.start();new ResizeObserver(()=>{if(Beauty.close&&scene)paint(Beauty.frame())}).observe($('stage'))}).catch(e=>{console.error(e);$('stage').textContent='The wardrobe did not load. Please reopen the game.'});
