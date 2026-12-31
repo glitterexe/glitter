@@ -1,19 +1,51 @@
 {
- "about": "The world outside the closet. calendar: the first day and the four parts of a day (time only moves when the player passes it). tones: what a way of talking does to how someone feels (fx), or like = what it does to someone who enjoys it; gate = needs their trust first (their pace in people.json). stages: familiarity where strangers become familiar, friends, close. vibes: words in an item's name that give an outfit its style; people.json says who likes which. trends: GLOSS picks one a week. homes: each girl's place = a list of things; a thing opens a tab (go), does something (do) or is announced (soon). places and soon: what is announced but not built. New home, thing, place, trend, interest or tone = a new entry here.",
- "site": {"name": "PixiePage", "chat": "PixieChat", "tag": "~*~ friends, crushes & cute outfits ~*~", "url": "http://www.pixiepage.net/"},
- "calendar": {"start": [2000, 1, 1], "slots": ["Morning", "Afternoon", "Evening", "Late night"], "marks": ["☀", "☁", "☾", "★"], "weekly": [[5, 3, "Static Kiss webcast"], [0, 2, "Julian’s double feature"], [1, 0, "New GLOSS trend"]]},
- "keep": {"feed": 120, "chat": 60, "notes": 40, "events": 3},
- "stages": [15, 40, 70],
- "stageNames": ["Strangers", "Getting familiar", "Friends", "Close"],
+ "about": "The world outside the closet. calendar: the first day and the four parts of a day (time only moves when the player passes it). tones: what a way of talking does to how someone feels (fx), or like = what it does to someone who enjoys it; gate = needs their trust first (their pace in people.json). An effect on d (dislike) means it hurt. likeNames: the words for the like bar (like = warmth minus dislike), each up to that number. stages: familiarity where strangers become familiar, friends, close. vibes: words in an item's name that give an outfit its style; people.json says who likes which. trends: GLOSS picks one a week. homes: each girl's place = a list of things; a thing opens a tab (go), does something (do) or is announced (soon). places and soon: what is announced but not built. lobby: the public chat room. eggs: secret words she can type there: hear = any of these words, by = who answers ($room = whoever is there), views = a gift of page views. say.fit / won / lost: an outfit post and what its owner says after a style battle. New home, thing, place, trend, interest or tone = a new entry here.",
+ "site": {
+  "name": "PixiePage",
+  "chat": "PixieChat",
+  "tag": "~*~ friends, crushes & cute outfits ~*~",
+  "url": "http://www.pixiepage.net/"
+ },
+ "calendar": {
+  "start": [2000, 1, 1],
+  "slots": ["Morning", "Afternoon", "Evening", "Late night"],
+  "marks": ["☀", "☁", "☾", "★"],
+  "weekly": [[5, 3, "Static Kiss webcast"], [0, 2, "Julian’s double feature"], [1, 0, "New GLOSS trend"]]
+ },
+ "keep": {
+  "feed": 120,
+  "chat": 60,
+  "notes": 40,
+  "events": 3,
+  "room": 40
+ },
+ "stages": [
+  15,
+  40,
+  70
+ ],
+ "stageNames": [
+  "Strangers",
+  "Getting familiar",
+  "Friends",
+  "Close"
+ ],
  "tones": {
   "sweet": {"label": "Sweet", "fx": {"w": 3, "t": 1}},
   "funny": {"label": "Funny", "fx": {"w": 2, "a": 1, "f": 1}},
   "flirty": {"label": "Flirty", "fx": {"a": 4, "w": 1}, "gate": true},
-  "deep": {"label": "Real talk", "fx": {"t": 4, "w": 1}},
-  "bold": {"label": "Bold", "fx": {"a": 2, "w": 1}},
-  "shady": {"label": "Shady", "fx": {"r": 5, "w": -3}, "like": {"r": 2, "w": 2, "a": 1}}
+  "deep": {"label": "Real talk", "fx": {"t": 4, "w": 1, "p": 1}},
+  "bold": {"label": "Bold", "fx": {"a": 2, "w": 1, "p": 2}},
+  "shady": {"label": "Shady", "fx": {"d": 7, "w": -3, "r": 3}, "like": {"p": 3, "w": 2, "a": 1, "r": 1}},
+  "sorry": {"label": "Sorry", "fx": {"d": -14, "t": 2, "w": 1}}
  },
- "commentTones": ["sweet", "funny", "flirty", "shady"],
+ "commentTones": [
+  "sweet",
+  "funny",
+  "bold",
+  "flirty",
+  "shady"
+ ],
  "say": {
   "hi": ["hey you ♡", "hiii what's up", "hey! how's your day?"],
   "ask": ["ok tell me everything about {arg}", "so... {arg}? i need details"],
@@ -24,14 +56,113 @@
   "sweet": ["omg love this ♡", "you're the cutest", "this made me smile!!"],
   "funny": ["LOL stoppp", "crying at this", "ok this is too real"],
   "flirty": ["ok but why are you kinda cute", "*twirls phone cord*", "noted. very noted ;)"],
-  "shady": ["...interesting choice", "brave of you to post this", "oh. ok!"]
+  "shady": ["...interesting choice", "brave of you to post this", "oh. ok!"],
+  "bold": ["bet you can't back that up", "ok but you're wrong and i can prove it", "big talk"],
+  "random": ["tell me something weird", "what’s on your mind?", "ok go. say anything"],
+  "fit": ["outfit check ✧ can u beat it?", "2day’s look. be honest"],
+  "lost": ["whoa. u win!!", "ok u got me. good fit"],
+  "won": ["i win!! good try tho", "close one ✧"]
  },
- "moods": ["✧ sparkly", "♡ crushing", "☾ sleepy", "♪ dancing in my room", "✎ creative", "☁ dreamy", "★ unstoppable", "… it's complicated"],
- "statuses": ["Single", "Crushing", "It’s complicated", "Not looking"],
- "songs": ["Static Kiss – “Payphone Heart”", "Static Kiss – “3AM Pancakes”", "Lola Lux – “Glitter in My Lipgloss”", "The Afterglows – “Dial Tone”", "DJ Sugarcube – “Mall Princess (Club Mix)”", "Honey & the Bees – “Butterfly Clips”"],
- "interests": {"fashion": "fashion", "music": "music", "film": "movies", "comics": "comics", "nightlife": "going out", "radio": "late-night radio", "vinyl": "vinyl", "diners": "24hr diners", "bikes": "bikes", "pixels": "pixel art", "shopping": "shopping", "mixtapes": "mixtapes", "baking": "baking", "astrology": "astrology", "karaoke": "karaoke", "photography": "photography",
-  "guitar": "guitar", "songs": "writing songs about people", "stagefright": "stage fright (secret)", "classics": "old movies", "romcoms": "romantic comedies (secret)", "thesis": "his thesis film", "snowglobes": "snow globes", "family": "home", "sewing": "sewing (secret)", "grandma": "her grandma", "gachapon": "capsule toys", "heroine": "her comic’s heroine", "drums": "drums", "college": "college (secret)", "insomnia": "not sleeping", "tape": "an old mixtape"},
- "pickable": ["fashion", "music", "film", "comics", "nightlife", "radio", "vinyl", "diners", "bikes", "pixels", "shopping", "mixtapes", "baking", "astrology", "karaoke", "photography"],
+ "moods": [
+  "✧ sparkly",
+  "♡ crushing",
+  "☾ sleepy",
+  "♪ dancing in my room",
+  "✎ creative",
+  "☁ dreamy",
+  "★ unstoppable",
+  "… it's complicated"
+ ],
+ "statuses": [
+  "Single",
+  "Crushing",
+  "It’s complicated",
+  "Not looking"
+ ],
+ "songs": [
+  "Static Kiss – “Payphone Heart”",
+  "Static Kiss – “3AM Pancakes”",
+  "Lola Lux – “Glitter in My Lipgloss”",
+  "The Afterglows – “Dial Tone”",
+  "DJ Sugarcube – “Mall Princess (Club Mix)”",
+  "Honey & the Bees – “Butterfly Clips”"
+ ],
+ "interests": {
+  "fashion": "fashion",
+  "music": "music",
+  "film": "movies",
+  "comics": "comics",
+  "nightlife": "going out",
+  "radio": "late-night radio",
+  "vinyl": "vinyl",
+  "diners": "24hr diners",
+  "bikes": "bikes",
+  "pixels": "pixel art",
+  "shopping": "shopping",
+  "mixtapes": "mixtapes",
+  "baking": "baking",
+  "astrology": "astrology",
+  "karaoke": "karaoke",
+  "photography": "photography",
+  "guitar": "guitar",
+  "songs": "writing songs about people",
+  "stagefright": "stage fright (secret)",
+  "classics": "old movies",
+  "romcoms": "romantic comedies (secret)",
+  "thesis": "his thesis film",
+  "snowglobes": "snow globes",
+  "family": "home",
+  "sewing": "sewing (secret)",
+  "grandma": "her grandma",
+  "gachapon": "capsule toys",
+  "heroine": "her comic’s heroine",
+  "drums": "drums",
+  "college": "college (secret)",
+  "insomnia": "not sleeping",
+  "tape": "an old mixtape",
+  "altmusic": "alternative music",
+  "motorcycles": "motorcycles",
+  "horror": "horror movies",
+  "parties": "underground parties",
+  "nights": "late-night rides",
+  "reading": "reading (secret)",
+  "brother": "his brother",
+  "football": "football",
+  "fitness": "working out",
+  "roadtrips": "road trips",
+  "comedies": "dumb comedies",
+  "games": "competitive games",
+  "traditions": "family traditions",
+  "oldtimes": "the old days",
+  "pressure": "the pressure",
+  "philosophy": "philosophy",
+  "psychology": "psychology",
+  "literature": "literature",
+  "history": "history",
+  "technology": "technology",
+  "chess": "chess",
+  "classical": "classical music",
+  "failure": "failing",
+  "poetry": "poetry (secret)"
+ },
+ "pickable": [
+  "fashion",
+  "music",
+  "film",
+  "comics",
+  "nightlife",
+  "radio",
+  "vinyl",
+  "diners",
+  "bikes",
+  "pixels",
+  "shopping",
+  "mixtapes",
+  "baking",
+  "astrology",
+  "karaoke",
+  "photography"
+ ],
  "vibes": {
   "sweet": ["pink", "blush", "rose", "ivory", "bow", "ruffle", "babydoll", "lace", "ribbon", "pearl", "porcelain", "ballet", "blossom", "heart"],
   "dark": ["black", "midnight", "fishnet", "studded", "moto", "charcoal", "buckle", "after dark", "mesh"],
@@ -40,7 +171,14 @@
   "street": ["denim", "sneaker", "sweatshirt", "tee", "slouch", "shorts", "capri", "streetwear", "warmers"],
   "preppy": ["pleat", "vest", "tie", "blazer", "tweed", "pinstripe", "cardigan", "knee socks", "headband", "tailored"]
  },
- "vibeNames": {"sweet": "sweet & girly", "dark": "dark & edgy", "glam": "glam", "retro": "retro", "street": "street", "preppy": "preppy"},
+ "vibeNames": {
+  "sweet": "sweet & girly",
+  "dark": "dark & edgy",
+  "glam": "glam",
+  "retro": "retro",
+  "street": "street",
+  "preppy": "preppy"
+ },
  "trends": [
   {"name": "Sugar Rush", "vibe": "sweet", "text": "this week’s trend is SUGAR RUSH: pinks, bows, lace & ruffles. post ur look to be featured ✧"},
   {"name": "After Hours", "vibe": "dark", "text": "this week’s trend is AFTER HOURS: black, mesh, fishnets & buckles. post ur look to be featured ✧"},
@@ -79,15 +217,51 @@
   {"name": "Sunset Galleria", "about": "The mall. Tiff holds court at the fountain."},
   {"name": "The Velvet Room", "about": "Cruz’s club. Static Kiss plays the back room."},
   {"name": "Starlite Video", "about": "Julian’s staff picks shelf is a dare."},
-  {"name": "Spin Cycle Records", "about": "Dex works the listening booth."},
+  {"name": "Spin Cycle Records", "about": "Dex is rude to customers at the listening booth."},
   {"name": "WKSS Radio Tower", "about": "Theo is on air from midnight."},
   {"name": "The Boardwalk", "about": "Photo booths, arcade lights, late pancakes."}
  ],
- "soon": ["Character photos & new faces", "Dates around town", "Photo booth poses & stickers", "Custom page layouts", "Voice calls", "Furniture & decorating", "Parties & events", "Gifts"],
- "firstFriends": ["pixie", "gloss"],
+ "soon": [
+  "More faces & photos",
+  "Dates around town",
+  "Photo booth poses & stickers",
+  "Custom page layouts",
+  "Voice calls",
+  "Furniture & decorating",
+  "Parties & events",
+  "Gifts"
+ ],
+ "firstFriends": [
+  "pixie",
+  "gloss"
+ ],
  "profiles": {
   "bella": {"bio": "sugar, spice & butterfly clips ♡", "mood": "✧ sparkly", "status": "Single", "away": "brb, trying on everything i own", "interests": ["fashion", "baking", "karaoke"], "song": "Lola Lux – “Glitter in My Lipgloss”"},
   "luna": {"bio": "night owl. star pigtails. don’t call before noon ☾", "mood": "☾ sleepy", "status": "Single", "away": "stargazing. leave a message", "interests": ["music", "radio", "astrology"], "song": "The Afterglows – “Dial Tone”"},
   "angel": {"bio": "sunshine with a mean walk ★", "mood": "★ unstoppable", "status": "Single", "away": "out living. back later", "interests": ["fashion", "nightlife", "photography"], "song": "DJ Sugarcube – “Mall Princess (Club Mix)”"}
- }
+ },
+ "likeNames": [
+  [-50, "can’t stand you"],
+  [-15, "is annoyed with you"],
+  [14, "is neutral about you"],
+  [39, "likes you"],
+  [69, "really likes you"],
+  [100, "adores you"]
+ ],
+ "lobby": {"least": 4, 
+  "name": "The Lobby",
+  "about": "PixiePage’s public chat room. Anyone can wander in. Most of them are a little odd.",
+  "quiet": ["*crickets*", "*a modem dials somewhere far away*", "*the lobby plant rustles*"]
+ },
+ "eggs": [
+  {"id": "asl", "hear": ["a/s/l", "asl?"], "by": "pixie", "text": "25 / the server closet / everywhere at once ✧"},
+  {"id": "glitter", "hear": ["glitter.exe"], "by": "pixie", "text": "✧ u said the magic words. everyone in the lobby is now 4% sparklier ✧"},
+  {"id": "dance", "hear": ["/dance"], "by": "$room", "text": "*does a dance from 1996 without being asked*"},
+  {"id": "y2k", "hear": ["y2k"], "by": "$room", "text": "the bug was real. it just only got toasters"},
+  {"id": "code", "hear": ["up up down down"], "by": "pixie", "text": "left right left right B A. +30 page views. don’t tell anyone ✧", "views": 30},
+  {"id": "brb", "hear": ["brb"], "by": "$room", "text": "that’s what they all say"},
+  {"id": "ily", "hear": ["i love you"], "by": "$room", "text": "…we just met"},
+  {"id": "dex", "hear": ["dex"], "by": "$room", "text": "the guitar guy? he told me my screen name was ‘a cry 4 help’"},
+  {"id": "tiff", "hear": ["tiff"], "by": "$room", "text": "shh. she has alerts on her own name"}
+ ]
 }

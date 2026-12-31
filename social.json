@@ -1,37 +1,489 @@
 {
- "about": "What people post on PixiePage. status: their own updates, used one by one in a random order (a line may have its own if, like the ones in story.json). away: their away messages. comment: what they write under a post. nice = they like the person, tease = friendly, shade = tension, flirt = sparks, love = an outfit in their taste. {name} = whose post it is.",
+ "about": "What people post on PixiePage. status: their own updates, used one by one in a random order (a line may have its own if, like the ones in story.json). away: their away messages. comment: what they write under a post. nice = they like the person, tease = friendly, shade = tension, flirt = sparks, love = an outfit in their taste. {name} = whose post it is. A status may have pic = one of their photos. fit: what they write with an outfit post; battle: what they say when they lost or won a style battle. reply: what they answer when she comments: great = it landed, ok, bad = it hurt, cold = she flirted too soon.",
  "status": {
-  "pixie": ["✧ welcome to all the new faces on PixiePage! be nice or be gone ✧", "site tip: put a look on ur page. pages with outfits get 3x the visits!", "reminder: ur away message says a lot about u. choose wisely", "the server hamster is tired. if the site is slow, send snacks", "site tip: read someone’s page before u message them. it’s called manners", "top friends are public. yes they can see. yes it’s drama"],
-  "gloss": ["GLOSS issue #12 is out: “is ur gloss too glossy? (no)”", "reader poll: butterfly clips, 4 or 14? results next issue", "we see every look u post. every. single. one ✧"],
-  "dex": ["new strings on the tele. she sings again ♪", "3am. diner coffee. writing something that might be a song or might be nothing", "Static Kiss practice @ 6. mika if ur reading this i WILL be on time", "found a first pressing at work today and had to sit down for a minute", "why is it easier to say stuff in a chorus than out loud", "someone requested us on WKSS last nite?? thank u whoever u are", "amp is making the noise again. the bad noise", "pancakes > every other food. not taking questions", "wrote 2 verses about a person i’ve barely talked to. normal behavior", {"text": "webcast tonight, late. if u can’t sleep come listen ✧", "if": {"wd": [5]}}],
-  "julian": ["Tonight’s staff pick at Starlite: a three hour film about a man staring at a lake. You’re welcome.", "Rewound 40 tapes today. Be kind. It takes 30 seconds.", "Hot take: the sequel was better. I will not be elaborating. (I will, if asked.)", "Storyboarding. Everything I draw looks like a potato. Cinema is dead.", "A customer asked for “the one with the guy.” Found it in one try. I contain multitudes.", "The thesis film has a title now. The title is bad. Progress.", "Nobody talks during the movie. That is the whole rule.", "Nori redrew my storyboards properly. I have been humbled and upgraded.", "Returned late: one romantic comedy. Not mine. Asking for no one.", {"text": "Double feature tonight over chat. Press play when I say.", "if": {"wd": [0]}}],
-  "cruz": ["VELVET ROOM 2NITE ✧ free b4 11 ✧ tell them cruz sent u", "woke up at 2pm feeling like a million bucks (owing about the same)", "new shirt. new cologne. same phone number ;)", "who’s coming out thursday?? don’t make me beg (i will)", "the DJ cancelled so guess who learned to DJ in 4 hours", "sometimes the party ends and it’s just really quiet huh", "shoutout to everyone who came thru last nite. u looked expensive", "Static Kiss is playing the back room soon. be nice to them they’re babies", "note 2 self: stop giving out the number", "sunday = laundry + calling nobody back"],
-  "tiff": ["TIFFTIP #47: if u can’t walk in them u can’t wear them. period.", "new layout!! don’t even think about copying it, i can tell", "matching ur lip gloss 2 ur phone case is a lifestyle", "saw 3 girls in MY skirt at the Galleria. flattered. also, stop", "outfit of the day is a secret bc certain ppl have eyes", "up till 2 fixing a hem. i mean. shopping. online.", "pink is not a color it’s a commitment", "ok who is actually cute on here. besides me", "being nice is free. i just don’t always have the budget", "TIFFTIP #48: a trend is only a trend if i say so ✧"],
-  "nori": ["new page of my comic is up!! (link coming soon, the scanner ate it)", "made 6 new layouts today. free 2 use, just say hi first ♡", "drew for 5 hours and forgot to eat. the heroine has better hair than me now", "does anyone else rehearse conversations and then say something totally different", "got the last capsule toy i needed!!! the machine and i have been through a lot", "julian says my panels are “cinematic”. he said it like an insult but i’m keeping it", "pixel art of the day: a tiny strawberry. her name is Strawberry", "saw Static Kiss practice thru the garage door. the drummer is so cool. anyway", "it’s raining and i have tea and nowhere to be ✧", "if u ever want a custom layout just ask. i mean it. please ask"],
-  "mika": ["delivered 31 packages on a bike today. my legs are a weapon", "practice at 6. SIX. the number after five", "broke another stick. that’s 4 this month. i hit like i mean it", "if ur gonna flirt with the drummer at least learn the drummer’s name", "someone left a zine in my bike basket?? it’s actually good??", "band is family. family is annoying. therefore", "thinking about big stuff. don’t ask. (ok maybe ask)", "dex wrote another sad song. it’s about a girl again. shocking", "cruz owes us $40 from the last show. i have not forgotten. i never forget", "night ride thru downtown. the city looks like a pinball machine"],
-  "theo": ["you’re listening to the Afterglow on WKSS. it’s late. stay a while.", "tonight: slow songs for people who can’t sleep. requests open.", "someone called in just to breathe on the line. hope you’re okay, whoever you are.", "the station cat knocked over the B-sides. she’s fired. (she’s not.)", "made a mixtape i’m not going to give to anyone. old habit.", "4am walk home. the bakery on 5th turns its lights on at 4:10. worth it.", "played the Static Kiss demo twice tonight. the phones lit up.", "people tell the radio things they don’t tell anyone. i just try to deserve it.", "day off. slept through most of it. the rest was toast.", "if a song makes you think of someone, tell them. or request it. same thing."]
+  "pixie": [
+   "✧ welcome to all the new faces on PixiePage! be nice or be gone ✧",
+   "site tip: put a look on ur page. pages with outfits get 3x the visits!",
+   "reminder: ur away message says a lot about u. choose wisely",
+   "the server hamster is tired. if the site is slow, send snacks",
+   "site tip: read someone’s page before u message them. it’s called manners",
+   "top friends are public. yes they can see. yes it’s drama"
+  ],
+  "gloss": [
+   "GLOSS issue #12 is out: “is ur gloss too glossy? (no)”",
+   "reader poll: butterfly clips, 4 or 14? results next issue",
+   "we see every look u post. every. single. one ✧"
+  ],
+  "dex": [
+   {"text": "“teeth like headlights / i don’t brake 4 anyone” – the afterglows", "pic": "m7"},
+   {"text": "3am. don’t text me. (text me)", "pic": "m4"},
+   "customer asked if we had anything ‘less depressing’. sir this is a record store",
+   {"text": "new deck. same bad decisions", "pic": "m3"},
+   "marshall got another award. somebody alert the media. oh wait he already did",
+   {"text": "horror double feature at mine. the bad kind. bring nothing", "pic": "m6"},
+   "practice at 6 according 2 mika. practice at 6:40 according 2 physics",
+   {"text": "bored.", "pic": "p1"},
+   "the bike’s running again. the neighbors are thrilled",
+   {"text": "“say it 2 my face or say it 2 my voicemail” – static kiss (unreleased. mika hates it)", "pic": "p3"},
+   {"text": "found a rooftop. not telling u where", "pic": "m5"},
+   "ppl who say ‘no offense’ always mean offense. just commit",
+   {"text": "can’t sleep. the city’s loud in a good way", "pic": "p2"},
+   {"text": "webcast 2nite. show up or don’t. (show up)", "if": {"wd": [5]}}
+  ],
+  "julian": [
+   "Tonight’s staff pick at Starlite: a three hour film about a man staring at a lake. You’re welcome.",
+   "Rewound 40 tapes today. Be kind. It takes 30 seconds.",
+   "Hot take: the sequel was better. I will not be elaborating. (I will, if asked.)",
+   "Storyboarding. Everything I draw looks like a potato. Cinema is dead.",
+   "A customer asked for “the one with the guy.” Found it in one try. I contain multitudes.",
+   "The thesis film has a title now. The title is bad. Progress.",
+   "Nobody talks during the movie. That is the whole rule.",
+   "Nori redrew my storyboards properly. I have been humbled and upgraded.",
+   "Returned late: one romantic comedy. Not mine. Asking for no one.",
+   {"text": "Double feature tonight over chat. Press play when I say.", "if": {"wd": [0]}}
+  ],
+  "cruz": [
+   "VELVET ROOM 2NITE ✧ free b4 11 ✧ tell them cruz sent u",
+   "woke up at 2pm feeling like a million bucks (owing about the same)",
+   "new shirt. new cologne. same phone number ;)",
+   "who’s coming out thursday?? don’t make me beg (i will)",
+   "the DJ cancelled so guess who learned to DJ in 4 hours",
+   "sometimes the party ends and it’s just really quiet huh",
+   "shoutout to everyone who came thru last nite. u looked expensive",
+   "Static Kiss is playing the back room soon. be nice to them they’re babies",
+   "note 2 self: stop giving out the number",
+   "sunday = laundry + calling nobody back"
+  ],
+  "tiff": [
+   "TIFFTIP #47: if u can’t walk in them u can’t wear them. period.",
+   "new layout!! don’t even think about copying it, i can tell",
+   "matching ur lip gloss 2 ur phone case is a lifestyle",
+   "saw 3 girls in MY skirt at the Galleria. flattered. also, stop",
+   "outfit of the day is a secret bc certain ppl have eyes",
+   "up till 2 fixing a hem. i mean. shopping. online.",
+   "pink is not a color it’s a commitment",
+   "ok who is actually cute on here. besides me",
+   "being nice is free. i just don’t always have the budget",
+   "TIFFTIP #48: a trend is only a trend if i say so ✧"
+  ],
+  "nori": [
+   "new page of my comic is up!! (link coming soon, the scanner ate it)",
+   "made 6 new layouts today. free 2 use, just say hi first ♡",
+   "drew for 5 hours and forgot to eat. the heroine has better hair than me now",
+   "does anyone else rehearse conversations and then say something totally different",
+   "got the last capsule toy i needed!!! the machine and i have been through a lot",
+   "julian says my panels are “cinematic”. he said it like an insult but i’m keeping it",
+   "pixel art of the day: a tiny strawberry. her name is Strawberry",
+   "saw Static Kiss practice thru the garage door. the drummer is so cool. anyway",
+   "it’s raining and i have tea and nowhere to be ✧",
+   "if u ever want a custom layout just ask. i mean it. please ask"
+  ],
+  "mika": [
+   "delivered 31 packages on a bike today. my legs are a weapon",
+   "practice at 6. SIX. the number after five",
+   "broke another stick. that’s 4 this month. i hit like i mean it",
+   "if ur gonna flirt with the drummer at least learn the drummer’s name",
+   "someone left a zine in my bike basket?? it’s actually good??",
+   "band is family. family is annoying. therefore",
+   "thinking about big stuff. don’t ask. (ok maybe ask)",
+   "some1 tell dex ‘fashionably late’ is not a tempo",
+   "cruz owes us $40 from the last show. i have not forgotten. i never forget",
+   "night ride thru downtown. the city looks like a pinball machine"
+  ],
+  "theo": [
+   "you’re listening to the Afterglow on WKSS. it’s late. stay a while.",
+   "tonight: slow songs for people who can’t sleep. requests open.",
+   "someone called in just to breathe on the line. hope you’re okay, whoever you are.",
+   "the station cat knocked over the B-sides. she’s fired. (she’s not.)",
+   "made a mixtape i’m not going to give to anyone. old habit.",
+   "4am walk home. the bakery on 5th turns its lights on at 4:10. worth it.",
+   "played the Static Kiss demo twice tonight. the phones lit up.",
+   "people tell the radio things they don’t tell anyone. i just try to deserve it.",
+   "day off. slept through most of it. the rest was toast.",
+   "if a song makes you think of someone, tell them. or request it. same thing."
+  ],
+  "ethan": [
+   {"text": "WOLVES WIN!! 24-17. best fans in the state. my arm is jello", "pic": "p3", "if": {"wd": [6, 0]}},
+   {"text": "top of the ridge with the guys. 10/10 view, 2/10 snacks", "pic": "p4"},
+   {"text": "sunrise hike. somebody tell my legs it’s the offseason", "pic": "p2"},
+   "party at the lake house saturday. everyone’s invited. yes, everyone",
+   {"text": "found the old game console in my parents’ attic. it still works. who remembers staying up till 4", "pic": "p5"},
+   {"text": "country club doubles with dad. he keeps score. loudly", "pic": "p6"},
+   "movie night pick: the dumbest comedy on the shelf. julian refused 2 ring it up",
+   {"text": "long day. good day", "pic": "p1"},
+   "mom’s sunday dinner > everything. bringing half the o-line. sorry mom",
+   "coach says ‘leaders eat last’. coach has never seen the o-line eat",
+   "sometimes i drive past the old street just 2 see if the treehouse is still up. it is",
+   "thanks 4 all the messages. i read them all. i’m bad at replying. working on it"
+  ],
+  "marshall": [
+   {"text": "Another late library night.", "pic": "p8"},
+   {"text": "Currently: Rachmaninoff, Piano Concerto No. 2, second movement. Do not speak to me.", "pic": "p3"},
+   {"text": "Rereading The Brothers Karamazov. No particular reason. None at all.", "pic": "p5"},
+   "Thought for the day: most arguments are two people defending different definitions of the same word.",
+   {"text": "Won in 31 moves. He resigned gracefully. I did not gloat. (I gloated a little.)", "pic": "p2"},
+   "Academic Bowl regionals: first place. The trophy is hideous. I love it.",
+   "Someone asked what philosophy is ‘for’. I’ve been composing a reply for three hours. That is, I suppose, the answer.",
+   {"text": "The library closes at midnight. I consider this a personal attack.", "pic": "p9"},
+   "Dexter borrowed my copy of Camus and returned it with a coffee ring and, somehow, better margin notes. I’m not discussing it.",
+   {"text": "Walked home the long way. Sometimes thinking requires a detour.", "pic": "p7"},
+   "Reading recommendation: anything that makes you less certain.",
+   {"text": "A good opening is a promise. A good endgame is keeping it.", "pic": "p1"},
+   {"text": "Storm coming in over the old quad. Excellent reading weather.", "pic": "p10"}
+  ],
+  "coco": [
+   "gerald is 5 days old 2day!!! a new record",
+   "lost a gel pen. this is the worst day of my life",
+   "new screen name who dis (it’s still me)"
+  ],
+  "wren": [
+   "new moon. new moss",
+   "the squirrel is back. we’ve reached an understanding",
+   "someone threw a 1997 penny in the fountain 2day. i felt it"
+  ],
+  "opal": [
+   "weekly forecast: sparkly, with a chance of drama",
+   "new sign discovered: The Lost Remote",
+   "mercury apologized. it’s safe 2 email again"
+  ],
+  "violet": [
+   "the night is young. i am not",
+   "lost a fang at the food court. if found, keep it",
+   "garlic knots are NOT the same as garlic bread. i checked"
+  ],
+  "bash": [
+   "GIG ALERT: my garage, saturday, 1 record, no refunds",
+   "the whales are sounding extra crisp 2day",
+   "lost my only needle. this is a crisis"
+  ],
+  "kev": [
+   "stood on the board 4 ten whole minutes 2day",
+   "new grip tape. it’s very grippy",
+   "saw a hill. turned around"
+  ],
+  "milo": [
+   "currently haunting: a screensaver",
+   "got knocked offline by a phone call. rude",
+   "boo"
+  ],
+  "gus": [
+   "REVIEW: corn nuts, ranch. 4 stars. loud",
+   "the slushie machine is broken. flags at half mast",
+   "new jerky just dropped"
+  ]
  },
  "away": {
-  "pixie": ["always here ✧"],
-  "gloss": ["at the printer. back with a new issue"],
-  "dex": ["at practice. leave a msg after the feedback", "sleeping till noon. musician hours", "at the record store. yes i’m working. sort of", "out of my head. back in 5"],
-  "julian": ["At the store. Rewinding.", "In a screening. Phone is off, as it should be.", "Editing. Do not perceive me.", "Asleep, technically."],
-  "cruz": ["on the list ;)", "at the club. obviously", "beauty sleep. it’s working", "talking 2 someone cute. might be u"],
-  "tiff": ["shopping. don’t wait up", "busy being fabulous", "getting ready (4 hrs minimum)", "ignoring u specifically. jk. maybe"],
-  "nori": ["drawing ✎", "shy today. back later", "at the comic shop", "zzz (dreaming in pixels)"],
-  "mika": ["on the bike", "drumming. can’t hear u", "napping aggressively", "out. don’t text dex either"],
-  "theo": ["on air", "asleep. it’s daytime. obviously", "between songs", "listening"]
+  "pixie": [
+   "always here ✧"
+  ],
+  "gloss": [
+   "at the printer. back with a new issue"
+  ],
+  "dex": [
+   "out. obviously",
+   "asleep or ignoring u. guess",
+   "at practice. late",
+   "on the bike. can’t hear u over how fast i’m going"
+  ],
+  "julian": [
+   "At the store. Rewinding.",
+   "In a screening. Phone is off, as it should be.",
+   "Editing. Do not perceive me.",
+   "Asleep, technically."
+  ],
+  "cruz": [
+   "on the list ;)",
+   "at the club. obviously",
+   "beauty sleep. it’s working",
+   "talking 2 someone cute. might be u"
+  ],
+  "tiff": [
+   "shopping. don’t wait up",
+   "busy being fabulous",
+   "getting ready (4 hrs minimum)",
+   "ignoring u specifically. jk. maybe"
+  ],
+  "nori": [
+   "drawing ✎",
+   "shy today. back later",
+   "at the comic shop",
+   "zzz (dreaming in pixels)"
+  ],
+  "mika": [
+   "on the bike",
+   "drumming. can’t hear u",
+   "napping aggressively",
+   "out. don’t text dex either"
+  ],
+  "theo": [
+   "on air",
+   "asleep. it’s daytime. obviously",
+   "between songs",
+   "listening"
+  ],
+  "ethan": [
+   "at practice",
+   "film study. coach is watching",
+   "out with the guys",
+   "zzz. 6am lift"
+  ],
+  "marshall": [
+   "In the library. Assume I’m always in the library.",
+   "Reading. Leave a message of substance.",
+   "At debate. Winning, presumably.",
+   "Asleep on a book. Do not disturb the book."
+  ],
+  "coco": [
+   "feeding gerald",
+   "at the mall with gerald"
+  ],
+  "wren": [
+   "in the garden. it’s dark. that’s the point",
+   "asking the moon something"
+  ],
+  "opal": [
+   "consulting the chart",
+   "stargazing (indoors)"
+  ],
+  "violet": [
+   "in the coffin (napping)",
+   "brooding. back at dusk"
+  ],
+  "bash": [
+   "in the garage. mixing",
+   "flipping the record"
+  ],
+  "kev": [
+   "at the driveway",
+   "icing something"
+  ],
+  "milo": [
+   "in the wires",
+   "buffering…"
+  ],
+  "gus": [
+   "at the gas station",
+   "digesting"
+  ]
  },
- "bday": ["it’s my birthday and i’m making it everyone’s problem ✧", "another year. still here. still me. cake accepted"],
+ "bday": [
+  "it’s my birthday and i’m making it everyone’s problem ✧",
+  "another year. still here. still me. cake accepted"
+ ],
  "comment": {
-  "pixie": {"nice": ["✧ cute! ✧", "pixie approved ✧"], "love": ["✧ page of the day material ✧"]},
-  "gloss": {"nice": ["cute!! keep posting looks ✧"], "love": ["✧ FEATURED LOOK ✧ this is the trend done right", "✧ GLOSS PICK ✧ everyone take notes"]},
-  "dex": {"nice": ["this is rad", "ha, nice. needed that today"], "tease": ["ok {name} we get it", "classic {name}"], "shade": ["...sure", "didn’t need to see that but ok"], "flirt": ["this made me smile and now i’m suspicious of u", "ok {name}. noted. very noted"], "love": ["whoa. that look could be an album cover", "u can’t just post that with no warning"]},
-  "julian": {"nice": ["Solid. No notes.", "Approved, reluctantly."], "tease": ["Bold of you to post this, {Name}.", "A {Name} classic. Two stars."], "shade": ["Fascinating. Truly.", "I’ll allow it. Barely."], "flirt": ["Annoyingly charming.", "I had a comeback and then I forgot it. Rude."], "love": ["That’s a costume design award, actually.", "The framing, the colors. Fine. It’s good. It’s very good."]},
-  "cruz": {"nice": ["yesss", "love that 4 u"], "tease": ["{name} out here doing the most", "lol ok superstar"], "shade": ["cute. for a tuesday", "who let u post this"], "flirt": ["ur on the list. forever", "stop it. (don’t stop)"], "love": ["VIP. no line. no cover. that outfit gets u in anywhere", "ok gorgeous we see u"]},
-  "tiff": {"nice": ["ok this is actually cute", "fine. i like it. don’t tell anyone"], "tease": ["{name}... sweetie", "we love the confidence"], "shade": ["i had that. last year", "brave!"], "love": ["...who told u about that combo. it’s good. i’m mad", "ok that’s a LOOK. i said what i said"]},
-  "nori": {"nice": ["this made my day ♡", "aw!!"], "tease": ["{name} pls", "hehe classic"], "shade": ["oh. um. ok", "i... have no comment"], "flirt": ["u look like a main character", "i tried 2 draw this 3 times and couldn’t get it right. bc of u"], "love": ["CAN I DRAW THIS OUTFIT. pls", "the colors!!! saving this 4 reference ♡"]},
-  "mika": {"nice": ["hell yeah", "good. more of this"], "tease": ["{name} u dork", "LOL ok"], "shade": ["yikes", "wow. words"], "flirt": ["ok hi. who allowed this", "drummer approved ;)"], "love": ["that outfit could start a mosh pit. respect", "ok u look SICK"]},
-  "theo": {"nice": ["this is nice. thank you for posting it.", "good one."], "tease": ["{Name}, never change.", "heard."], "shade": ["hm.", "noted."], "flirt": ["i’d play a song for this.", "this is going to be in my head all night."], "love": ["that look has a soundtrack. something with strings.", "effortless. really."]}
+  "pixie": {
+   "nice": ["✧ cute! ✧", "pixie approved ✧"],
+   "love": ["✧ page of the day material ✧"]
+  },
+  "gloss": {
+   "nice": ["cute!! keep posting looks ✧"],
+   "love": ["✧ FEATURED LOOK ✧ this is the trend done right", "✧ GLOSS PICK ✧ everyone take notes"]
+  },
+  "dex": {
+   "nice": ["not terrible", "huh. ok. this is good"],
+   "tease": ["{name}. buddy. no", "u really posted this huh"],
+   "shade": ["yikes", "who asked"],
+   "flirt": ["annoying. (keep posting)", "ok {name}. i see u"],
+   "love": ["...ok who let u look like that", "that fit goes hard. don’t let it go 2 ur head"]
+  },
+  "julian": {
+   "nice": ["Solid. No notes.", "Approved, reluctantly."],
+   "tease": ["Bold of you to post this, {Name}.", "A {Name} classic. Two stars."],
+   "shade": ["Fascinating. Truly.", "I’ll allow it. Barely."],
+   "flirt": ["Annoyingly charming.", "I had a comeback and then I forgot it. Rude."],
+   "love": ["That’s a costume design award, actually.", "The framing, the colors. Fine. It’s good. It’s very good."]
+  },
+  "cruz": {
+   "nice": ["yesss", "love that 4 u"],
+   "tease": ["{name} out here doing the most", "lol ok superstar"],
+   "shade": ["cute. for a tuesday", "who let u post this"],
+   "flirt": ["ur on the list. forever", "stop it. (don’t stop)"],
+   "love": ["VIP. no line. no cover. that outfit gets u in anywhere", "ok gorgeous we see u"]
+  },
+  "tiff": {
+   "nice": ["ok this is actually cute", "fine. i like it. don’t tell anyone"],
+   "tease": ["{name}... sweetie", "we love the confidence"],
+   "shade": ["i had that. last year", "brave!"],
+   "love": ["...who told u about that combo. it’s good. i’m mad", "ok that’s a LOOK. i said what i said"]
+  },
+  "nori": {
+   "nice": ["this made my day ♡", "aw!!"],
+   "tease": ["{name} pls", "hehe classic"],
+   "shade": ["oh. um. ok", "i... have no comment"],
+   "flirt": ["u look like a main character", "i tried 2 draw this 3 times and couldn’t get it right. bc of u"],
+   "love": ["CAN I DRAW THIS OUTFIT. pls", "the colors!!! saving this 4 reference ♡"]
+  },
+  "mika": {
+   "nice": ["hell yeah", "good. more of this"],
+   "tease": ["{name} u dork", "LOL ok"],
+   "shade": ["yikes", "wow. words"],
+   "flirt": ["ok hi. who allowed this", "drummer approved ;)"],
+   "love": ["that outfit could start a mosh pit. respect", "ok u look SICK"]
+  },
+  "theo": {
+   "nice": ["this is nice. thank you for posting it.", "good one."],
+   "tease": ["{Name}, never change.", "heard."],
+   "shade": ["hm.", "noted."],
+   "flirt": ["i’d play a song for this.", "this is going to be in my head all night."],
+   "love": ["that look has a soundtrack. something with strings.", "effortless. really."]
+  },
+  "ethan": {
+   "nice": ["love this!!", "haha yes"],
+   "tease": ["{name} lol never change", "classic {name}"],
+   "shade": ["oh. ok then", "huh"],
+   "flirt": ["ok wow hi", "you still do that thing when you’re trying not to laugh. i can tell from here"],
+   "love": ["WOW. ok. who is this and what did you do with the kid from down the street", "you look amazing. like, seriously"]
+  },
+  "marshall": {
+   "nice": ["Agreed.", "This is good. I mean that."],
+   "tease": ["A bold thesis, {Name}.", "{Name}, I have notes."],
+   "shade": ["Citation needed.", "How very brave."],
+   "flirt": ["Distracting. I had work to do.", "I’ve read this three times. For research."],
+   "love": ["Objectively, that is a very good outfit. I’m being objective.", "Composition, palette, confidence. Full marks."]
+  }
+ },
+ "reply": {
+  "pixie": {
+   "great": ["✧ u get it ✧"],
+   "ok": ["✧ thank u!! ✧", "hehe ✧"],
+   "bad": ["hey. be nice or be gone. i mean it", "not cool ✧"],
+   "cold": ["married 2 the server!! ✧"]
+  },
+  "gloss": {
+   "great": ["✧ the editors approve ✧"],
+   "ok": ["✧ noted by the editors ✧"],
+   "bad": ["the editors have seen this. the editors remember"],
+   "cold": ["we are a magazine"]
+  },
+  "dex": {
+   "great": ["ha. ok. u get one point", "finally. someone with a spine"],
+   "ok": ["sure", "noted"],
+   "bad": ["cool story", "didn’t ask but ok"],
+   "cold": ["easy, tiger", "lol. slow down"]
+  },
+  "marshall": {
+   "great": ["Interesting. I’m not sure I agree, but I’d like to hear why you think that.", "Finally, a counterargument worth having."],
+   "ok": ["Noted. Thank you.", "Fair."],
+   "bad": ["I’ll assume that sounded better in your head.", "Charming."],
+   "cold": ["I’m… going to return to my book.", "That’s. Hm."]
+  },
+  "ethan": {
+   "great": ["haha ok you got me", "this is why you’re my favorite"],
+   "ok": ["haha thanks!", "appreciate you"],
+   "bad": ["ouch. ok", "…did i do something?"],
+   "cold": ["haha whoa. um. hi", "ha. you’re funny"]
+  },
+  "julian": {
+   "great": ["Correct. Annoyingly.", "Five stars. Don’t get used to it."],
+   "ok": ["Noted.", "Thank you. I think."],
+   "bad": ["One star.", "Bold of you."],
+   "cold": ["I’m going to pretend I didn’t read that."]
+  },
+  "cruz": {
+   "great": ["see THIS is why ur on the list", "ok i like u"],
+   "ok": ["aw thx gorgeous", "u know it ;)"],
+   "bad": ["wow ok. who hurt u", "rude. kinda in2 it. mostly rude"],
+   "cold": ["easy ;)"]
+  },
+  "tiff": {
+   "great": ["ok u actually get it", "FINALLY someone with taste"],
+   "ok": ["thx babe", "obviously"],
+   "bad": ["um. excuse me?", "blocked. (not really. but watch it)"],
+   "cold": ["lol. no"]
+  },
+  "nori": {
+   "great": ["hehe u get me ♡", "!!! yes"],
+   "ok": ["thank u ♡", "aw ♡"],
+   "bad": ["oh. um. ok. sorry", "…that kind of hurt"],
+   "cold": ["oh! um! (hides)"]
+  },
+  "mika": {
+   "great": ["HA. ok. good one", "u can stay"],
+   "ok": ["thx", "yep"],
+   "bad": ["wow. ok", "say that 2 my face"],
+   "cold": ["lol slow down"]
+  },
+  "theo": {
+   "great": ["well said.", "that one’s going on air."],
+   "ok": ["thank you.", "kind of you."],
+   "bad": ["that was unkind.", "hm. okay."],
+   "cold": ["it’s late. we both say things when it’s late."]
+  },
+  "coco": {
+   "great": ["omg hi!! gerald says hi 2"],
+   "ok": ["wait say that again, gerald was beeping", "LOL ur funny. gerald thinks so 2"],
+   "bad": ["…rude", "ok. wow"],
+   "cold": ["um. no thx"]
+  },
+  "wren": {
+   "great": ["hm. the plants agree"],
+   "ok": ["interesting. i’ll ask the moon", "yes. or no. one of those"],
+   "bad": ["…rude", "ok. wow"],
+   "cold": ["um. no thx"]
+  },
+  "opal": {
+   "great": ["the stars saw that coming"],
+   "ok": ["hm. very Stapler of u", "noted in the chart ✧"],
+   "bad": ["…rude", "ok. wow"],
+   "cold": ["um. no thx"]
+  },
+  "violet": {
+   "great": ["how delightfully mortal of u"],
+   "ok": ["i have heard stranger things. in 1642", "*swishes cape*"],
+   "bad": ["…rude", "ok. wow"],
+   "cold": ["um. no thx"]
+  },
+  "bash": {
+   "great": ["yooo. that’s going in the mix"],
+   "ok": ["big if true", "*air horn* (i said it out loud. i don’t own one)"],
+   "bad": ["…rude", "ok. wow"],
+   "cold": ["um. no thx"]
+  },
+  "kev": {
+   "great": ["dude. totally"],
+   "ok": ["whoa. heavy", "sick. i think"],
+   "bad": ["…rude", "ok. wow"],
+   "cold": ["um. no thx"]
+  },
+  "milo": {
+   "great": ["krrrrk. noted"],
+   "ok": ["the spirits say: lol", "i felt a chill. good one"],
+   "bad": ["…rude", "ok. wow"],
+   "cold": ["um. no thx"]
+  },
+  "gus": {
+   "great": ["bold. i’d give that 4 stars"],
+   "ok": ["hm. needs salt", "now THAT’S a take"],
+   "bad": ["…rude", "ok. wow"],
+   "cold": ["um. no thx"]
+  }
+ },
+ "fit": {
+  "tiff": [
+   "outfit check ✧ don’t even try",
+   "TIFFTIP #49: this. just this"
+  ],
+  "nori": [
+   "um. outfit of the day? be nice ♡",
+   "tried something new!! is it ok"
+  ],
+  "mika": [
+   "wore this 2 practice. beat it",
+   "fit check. no notes accepted"
+  ]
+ },
+ "battle": {
+  "tiff": {
+   "lost": ["…recount. i demand a recount", "fine. FINE. u win. this once"],
+   "won": ["cute attempt ✧", "study the tips, babe"]
+  },
+  "nori": {
+   "lost": ["u look amazing!! i’m not even sad ♡"],
+   "won": ["oh! i won? sorry!!"]
+  },
+  "mika": {
+   "lost": ["ok that’s a good fit. respect"],
+   "won": ["ha. better luck next time"]
+  }
  }
 }
