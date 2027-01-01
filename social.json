@@ -78,19 +78,36 @@
       0
      ]
     }
+   },
+   {
+    "text": "Someone told me to post a picture of my face. Here. I’ve already thought of nine things wrong with it.",
+    "pic": "p1"
    }
   ],
   "cruz": [
-   "VELVET ROOM 2NITE ✧ free b4 11 ✧ tell them cruz sent u",
+   {
+    "text": "VELVET ROOM 2NITE ✧ free b4 11 ✧ tell them cruz sent u",
+    "pic": "p4"
+   },
    "woke up at 2pm feeling like a million bucks (owing about the same)",
-   "new shirt. new cologne. same phone number ;)",
+   {
+    "text": "new shirt. new cologne. same phone number ;)",
+    "pic": "p1"
+   },
    "who’s coming out thursday?? don’t make me beg (i will)",
    "the DJ cancelled so guess who learned to DJ in 4 hours",
    "sometimes the party ends and it’s just really quiet huh",
-   "shoutout to everyone who came thru last nite. u looked expensive",
+   {
+    "text": "shoutout to everyone who came thru last nite. u looked expensive",
+    "pic": "p2"
+   },
    "Static Kiss is playing the back room soon. be nice to them they’re babies",
    "note 2 self: stop giving out the number",
-   "sunday = laundry + calling nobody back"
+   "sunday = laundry + calling nobody back",
+   {
+    "text": "i have a secret. it’s about u. (it’s not. it might be)",
+    "pic": "p3"
+   }
   ],
   "tiff": [
    "TIFFTIP #47: if u can’t walk in them u can’t wear them. period.",

@@ -671,12 +671,12 @@
   },
   "julian": {
    "name": "Julian Park",
-   "age": 25,
+   "age": 20,
    "pron": "he/him",
    "role": "film student, Starlite Video clerk",
-   "color": "#2c2832,#85808e",
+   "color": "#3a2470,#a98ae6",
    "romance": true,
-   "bio": "Film student. I work the counter at Starlite Video. My staff picks are correct.",
+   "bio": "Film student. I work the counter at Starlite Video. My staff picks are correct. I’ve thought about it a lot. Too much, probably.",
    "meet": "Someone who doesn’t talk during the movie.",
    "status": "Single",
    "interests": [
@@ -689,6 +689,10 @@
     {
      "id": "romcoms",
      "hide": 35
+    },
+    {
+     "id": "anime",
+     "hide": 25
     },
     {
      "id": "thesis",
@@ -725,11 +729,6 @@
    ],
    "doll": null,
    "feels": true,
-   "look": {
-    "kit": "m",
-    "face": 5,
-    "hair": 9
-   },
    "at": {
     "library": [
      0.2,
@@ -757,6 +756,41 @@
    "fans": 190,
    "wary": {
     "bully": 0.85
+   },
+   "photo": "a",
+   "body": {
+    "": "body"
+   },
+   "tall": 0.98,
+   "pics": [
+    "p1"
+   ],
+   "faces": {
+    "across": 6,
+    "list": [
+     "neutral",
+     "adjust",
+     "sideeye",
+     "embarrassed",
+     "happy",
+     "annoyed",
+     "surprised",
+     "think",
+     "reading",
+     "flustered",
+     "awkward",
+     "tired"
+    ],
+    "when": {
+     "usual": "neutral",
+     "love": "flustered",
+     "great": "happy",
+     "ok": "adjust",
+     "bad": "annoyed",
+     "toofast": "embarrassed",
+     "sore": "sideeye",
+     "late": "tired"
+    }
    }
   },
   "cruz": {
@@ -818,11 +852,6 @@
    },
    "doll": null,
    "feels": true,
-   "look": {
-    "kit": "m",
-    "face": 2,
-    "hair": 12
-   },
    "at": {
     "courtyard": [
      0,
@@ -850,7 +879,42 @@
    },
    "fans": 860,
    "clout": 0.8,
-   "hears": true
+   "hears": true,
+   "photo": "a",
+   "body": {
+    "": "body"
+   },
+   "tall": 1.02,
+   "pics": [
+    "p1",
+    "p2",
+    "p3",
+    "p4"
+   ],
+   "faces": {
+    "across": 3,
+    "list": [
+     "smug",
+     "excited",
+     "flirty",
+     "shocked",
+     "annoyed",
+     "scheming",
+     "innocent",
+     "worried",
+     "calm"
+    ],
+    "when": {
+     "usual": "calm",
+     "love": "flirty",
+     "great": "excited",
+     "ok": "smug",
+     "bad": "annoyed",
+     "toofast": "innocent",
+     "sore": "worried",
+     "late": "scheming"
+    }
+   }
   },
   "tiff": {
    "name": "Tiffany Vale",
