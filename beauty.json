@@ -1,5 +1,5 @@
 {
- "about": "The Beauty Bar. A look is {part: {style, shade, finish, sheer}}; a part that is left out is the makeup she was drawn with, null is a bare face. parts: styles say which shapes from beauty/faces.json to colour, with the shade's own colour (main) or its darker partner (deep). shades are shared: a palette is only a list of them, parts name the palettes they offer. finishes: sparkle and shine are strengths from 0 to 1. faces: how strongly each girl's skin takes a part (gain), and what shades melt into. cards: this part's shapes are picked from pictures under that name, with colour in its own section; tab: the part shares another part's tab and colour. New shade, palette, style, preset or part = a new entry here. Never rename or reuse an id: saved looks keep them. pick: a part that changes her own features (eye shape, contacts, lip shape) and has no colour of its own; its styles are the names in beauty/shapes.json, made by face_art.py. Presets leave these alone.",
+ "about": "The Beauty Bar. A look is {part: {style, shade, finish, sheer}}; a part that is left out is the makeup she was drawn with, null is a bare face. parts: styles say which shapes from beauty/faces.json to colour, with the shade's own colour (main) or its darker partner (deep). shades are shared: a palette is only a list of them, parts name the palettes they offer. finishes: sparkle and shine are strengths from 0 to 1. faces: how strongly each girl's skin takes a part (gain), and what shades melt into. cards: this part's shapes are picked from pictures under that name, with colour in its own section; tab: the part shares another part's tab and colour. New shade, palette, style, preset or part = a new entry here. Never rename or reuse an id: saved looks keep them. pick: a part that changes her own features (eye shape, contacts, lip shape) and has no colour of its own; its styles are the names in beauty/shapes.json, made by face_art.py. Presets leave these alone. faces.even: this girl was painted with two different eyes, so her own liner and lashes are always drawn from the matching pair.",
  "view": [
   160,
   184,
@@ -1089,7 +1089,8 @@
   "bella": {
    "melt": "#e88f72",
    "bareLips": "#f0a08c",
-   "gain": {}
+   "gain": {},
+   "even": true
   },
   "luna": {
    "melt": "#f29aa2",

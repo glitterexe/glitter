@@ -25,16 +25,16 @@ tint(g,img,f,color,alpha,{keep,stain,glow,sparkle=0,big}={}){const[x,y,w,h,cx,cy
 if(stain){g.globalCompositeOperation='multiply';g.globalAlpha=alpha*stain;g.drawImage(q.canvas,0,0,w,h,cx,cy,w/s,h/s);alpha*=1-stain*.7}g.globalCompositeOperation=glow?'screen':'source-over';
 g.globalAlpha=alpha;g.drawImage(q.canvas,0,0,w,h,cx,cy,w/s,h/s);g.globalCompositeOperation='source-over';
 if(sparkle){const d=this.pad(1,w,h);d.drawImage(img,x,y,w,h,0,0,w,h);d.globalCompositeOperation='source-in';d.fillStyle=d.createPattern(this.dust(big),'repeat');d.setTransform(s/3,0,0,s/3,0,0);d.fillRect(0,0,w*3/s,h*3/s);g.globalAlpha=Math.min(1,sparkle*(alpha*.5+.5));g.drawImage(d.canvas,0,0,w,h,cx,cy,w/s,h/s)}g.globalAlpha=1},
-draw(g,[img,own_],n,m,hair){const F=this.shapes[n],O=this.own,me=O.girls[n],base=g,A=this.faces[n]||{melt:'#c08070',gain:{}},has=p=>m[p]!==undefined,own=(k,a=1)=>{const f=F[k];if(!f)return;g.globalAlpha=a;g.drawImage(img,f[0],f[1],f[2],f[3],f[4],f[5],f[2]/f[6],f[3]/f[6]);g.globalAlpha=1};
+draw(g,[img,own_],n,m={},hair){const F=this.shapes[n],O=this.own,me=O.girls[n],base=g,A=this.faces[n]||{melt:'#c08070',gain:{}},has=p=>m[p]!==undefined,own=(k,a=1)=>{const f=F[k];if(!f)return;g.globalAlpha=a;g.drawImage(img,f[0],f[1],f[2],f[3],f[4],f[5],f[2]/f[6],f[3]/f[6]);g.globalAlpha=1};
 const put=(p,o)=>{const P=this.parts[p],v=m[p];if(!v)return;const st=P.styles[v.style]||Object.values(P.styles)[0],[,main,deep]=this.shades[v.shade]||this.shades[this.palettes[P.palettes[0]][0]],fin=this.finishes[v.finish]||{},gain=(A.gain[p]||1)*(v.sheer?.55:1);
 for(const[k,c,a]of st.shapes)if(F[k])this.tint(g,img,F[k],this.mix(c==='deep'&&deep||main,A.melt,o?.melt||0),Math.min(1,a*gain),{...o,sparkle:c==='main'?fin.sparkle:0,big:v.finish==='glitter'});return fin};
 if(has('blush')){own('cheeks');put('blush',{melt:.10,stain:.6})}
 // Touching one eye product redraws the eye in layers, so what she was drawn with stays for the others. A new eye shape bends those same layers, so every liner, lash and shadow fits it.
-const skin=()=>{own(has('shadow')?'bare':'lid');put('shadow',{melt:.10})},ink=()=>{has('liner')?put('liner'):own('own-liner');has('lower')?put('lower'):own('own-lower');has('lashes')?put('lashes'):own('own-lash');if(!has('liner')&&!has('lashes')){own('own-liner',.4);own('own-lash',.3)}},
+const skin=()=>{own(has('shadow')?'bare':'lid');put('shadow',{melt:.10})},ink=()=>{const all=!has('liner')&&!has('lashes');all?own('own-ink'):has('liner')?put('liner'):own('own-liner');has('lower')?put('lower'):own('own-lower');all||(has('lashes')?put('lashes'):own('own-lash'))},
 E=me&&O.eyes[m.eyes?.style],lens=me&&O.frames['lens-'+m.contacts?.style];
-if(E||lens){const to=me.eyes.map(e=>this.bend(e,E));to.forEach((t,i)=>this.ball(g,own_,lens||O.frames['iris-'+n+i],t,A.white));
+if(E||lens){const to=me.eyes.map(e=>this.bend(e,E));to.forEach(t=>this.ball(g,own_,lens||O.frames['iris-'+n],t,A.white));
 if(E){const z=base.getTransform().a>3.2?6:3,k=n+z+JSON.stringify([m.eyes,m.shadow,m.liner,m.lashes,m.lower]),c=this.lids.get(k)||this.warp(k,z,to,f=>{g=f},[skin,ink]);g=base;g.drawImage(c,412,96,200,100)}else{skin();ink()}}
-else if(has('shadow')||has('liner')||has('lashes')||has('lower')){skin();ink()}
+else if(A.even||has('shadow')||has('liner')||has('lashes')||has('lower')){skin();ink()}
 const L=me&&O.lips[m.mouth?.style];if(L)this.mouth(g,own_,n,m,L,A,put);
 else if(has('lips')){if(m.lips){if(m.lips.style==='stain'||m.lips.sheer)this.tint(g,img,F.lips,A.bareLips,1,{keep:1});const fin=put('lips',{keep:1,melt:.05});if(fin?.shine)own('lip-gloss',fin.shine)}else this.tint(g,img,F.lips,A.bareLips,1,{keep:1})}
 put('glow',{glow:1});if(m.blush||m.glow)own('marks');if(hair)own('hair')},
@@ -43,10 +43,10 @@ lids:new Map(),
 // Where the lids go for a new shape: her own width and tilt, with the shape's curves. Without a shape it is her own eye.
 bend(e,E){const n=e.x.length-1,o={...e,x1:e.x,up1:e.up,lo1:e.lo};if(!E)return o;const w0=e.x[n]-e.x[0],w=w0*E.w,c=(e.x[0]+e.x[n])/2-e.s*w0*.04*(E.w-1),i=e.s>0?0:n,t=(e.up[i]-e.up[n-i])/w0+E.tilt,y=(e.up[0]+e.up[n])/2;
 o.iris=[e.iris[0],e.iris[1],e.iris[2]*E.iris];o.x1=e.x.map((_,k)=>c-w/2+w*k/n);const line=k=>y+t*w*(.5-(e.s>0?k:n-k)/n),at=(a,k)=>a[e.s>0?k:n-k]*w;o.up1=e.x.map((_,k)=>line(k)-at(E.up,k)*1.16);o.lo1=e.x.map((_,k)=>line(k)+at(E.lo,k)*1.1);return o},
-// The eyeball: white, a round iris that follows the eye a little, and the shade of the lid. What the lids cover stays covered.
-ball(g,img,f,t,white='#ece2e8'){const n=t.x.length-1,mid=(a,b,x)=>{const k=Math.min(n-1,Math.max(0,(x-t.x1[0])/(t.x1[n]-t.x1[0])*n|0)),u=(x-t.x1[k])/(t.x1[k+1]-t.x1[k]);return(a[k]+(a[k+1]-a[k])*u+b[k]+(b[k+1]-b[k])*u)/2},[cx,cy,r]=t.iris,x=cx+(t.x1[0]+t.x1[n]-t.x[0]-t.x[n])/2,was=(()=>{const k=Math.round((cx-t.x[0])/(t.x[n]-t.x[0])*n);return(t.up[k]+t.lo[k])/2})(),y=cy+(mid(t.up1,t.lo1,x)-was)*.85;
-const lid=(a,o)=>a.map((v,k)=>[t.x1[k],v+o]),line=P=>P.forEach(([x,y],k)=>k?g.lineTo(x,y):g.moveTo(x,y));g.save();g.beginPath();line([...lid(t.up1,-.7),...lid(t.lo1,.5).reverse()]);g.closePath();g.clip();g.fillStyle=white;g.fillRect(cx-40,cy-40,80,80);
-g.drawImage(img,f[0],f[1],f[2],f[3],x-r,y-r,2*r,2*r);g.lineCap=g.lineJoin='round';g.strokeStyle='#2a1420';for(let w=10;w>1;w-=.6){g.globalAlpha=.045;g.lineWidth=w;g.beginPath();line(lid(t.up1,0));g.stroke()}g.restore()},
+// The eyeball: white, a round iris resting on the lower lid as in her own eyes, and the shade of the upper lid. What the lids cover stays covered.
+ball(g,img,f,t,white='#ece2e8'){const n=t.x.length-1,[cx,,r]=t.iris,x=cx+(t.x1[0]+t.x1[n]-t.x[0]-t.x[n])/2,k=Math.max(0,Math.min(n,Math.round((x-t.x1[0])/(t.x1[n]-t.x1[0])*n))),y=t.lo1[k]-r+.4,
+lid=(a,o)=>a.map((v,i)=>[t.x1[i],v+o]),line=P=>P.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y)),shape=(a,b)=>{g.beginPath();line([...a,...b.reverse()]);g.closePath()};g.save();shape(lid(t.up1,-.7),lid(t.lo1,.5));g.clip();g.fillStyle=white;g.fillRect(cx-40,y-40,80,80);
+g.drawImage(img,f[0],f[1],f[2],f[3],x-r,y-r,2*r,2*r);g.fillStyle='#2a1420';g.globalAlpha=.055;for(let d=.6;d<5.4;d+=.6){shape(lid(t.up1,-1),lid(t.up1,d));g.fill()}g.restore()},
 // Bends drawn layers from her own lids to the new ones, one thin column at a time: [skin, which eases out to nothing around the eye, ink, which keeps its height and moves with the lid].
 warp(k,z,to,aim,jobs){const W=200*z,H=100*z,out=document.createElement('canvas'),o=out.getContext('2d'),c=document.createElement('canvas'),q=c.getContext('2d');c.width=out.width=W;c.height=out.height=H;o.imageSmoothingQuality='high';
 jobs.forEach((job,ink)=>{q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,W,H);q.setTransform(z,0,0,z,-412*z,-96*z);aim(q);job();const mid=(to[0].x[to[0].x.length-1]+to[1].x[0])/2;
@@ -58,14 +58,16 @@ up=ink?[[u0-34,u1-34],[u0,u1],[mid0,u1+mid0-u0]]:[[96,96],[Math.min(u0,u1)-12,Ma
 for(const[K,top]of[[up,1],[lo,0]])for(let i=0;i<K.length-1;i++){let[s0,d0]=K[i],[s1,d1]=K[i+1];const r=(s1-s0)/(d1-d0);if(!(d1>d0))continue;if(top&&d1>mid1){d1=mid1;s1=s0+(d1-d0)*r}if(!top&&d0<mid1){s0+=(mid1-d0)*r;d0=mid1}
 const y0=Math.round(Y(d0)),y1=Math.round(Y(d1));if(y1>y0&&s1>s0)o.drawImage(c,Math.max(0,Math.min(W-1,(sx-412)*z-.5)),Y(s0),1,(s1-s0)*z,px,y0,1,y1-y0)}}}});
 // a fine lash line along the new lid, thickest in the middle
-o.setTransform(z,0,0,z,-412*z,-96*z);o.fillStyle='#24111c';for(const t of to){const n=t.x1.length-1;o.beginPath();t.x1.forEach((x,i)=>o.lineTo(x,t.up1[i]-.15-.8*Math.sin(Math.PI*(.1+.8*i/n))));for(let i=n;i>=0;i--)o.lineTo(t.x1[i],t.up1[i]+.3);o.closePath();o.fill()}
+o.setTransform(z,0,0,z,-412*z,-96*z);o.fillStyle='#24111c';for(const t of to){const n=t.x1.length-1;o.beginPath();t.x1.forEach((x,i)=>o.lineTo(x,t.up1[i]-.15-.8*Math.sin(Math.PI*(.1+.8*i/n))));for(let i=n;i>=0;i--)o.lineTo(t.x1[i],t.up1[i]+.3);o.closePath();o.fill();
+// and a soft one along the lower lid
+o.strokeStyle='#7a463f';o.lineWidth=.55;o.lineJoin=o.lineCap='round';o.globalAlpha=.75;o.beginPath();t.x1.forEach((x,i)=>o.lineTo(x,t.lo1[i]+.1));o.stroke();o.globalAlpha=1}
 c.width=0;this.lids.set(k,out);if(this.lids.size>16){const f=this.lids.keys().next().value;this.lids.get(f).width=0;this.lids.delete(f)}return out},
 // New lips: her own go, then the shape in whatever lip colour and finish she has on.
 mouth(g,img,n,m,[w,line],A){const O=this.own,me=O.girls[n],[x,y,wide,turn]=me.lips,s=m.mouth.style,f=O.frames['lips-'+s],gl=O.frames['gloss-'+s],W=wide*w,z=f[2]/W,b=O.frames['nolips-'+n],v=m.lips,P=this.parts.lips;g.drawImage(img,b[0],b[1],b[2],b[3],b[4],b[5],b[2]/b[6],b[3]/b[6]);
 g.save();g.translate(x,y);g.rotate(turn*.6);const at=q=>[q[0],q[1],q[2],q[3],-W/2,-f[3]*line/z,z],tint=(c,a,o)=>this.tint(g,img,at(f),c,a,{keep:1,...o}),fin=v?this.finishes[v.finish]||{}:{shine:v===undefined?.75:.15};
 if(v===undefined)tint(me.tone,1);else if(!v)tint(A.bareLips,1);else{const st=P.styles[v.style]||Object.values(P.styles)[0],c=(this.shades[v.shade]||this.shades[this.palettes[P.palettes[0]][0]])[1];if(v.style==='stain'||v.sheer)tint(A.bareLips,1);tint(this.mix(c,A.melt,.05),st.shapes[0][2]*(v.sheer?.55:1),{sparkle:fin.sparkle,big:v.finish==='glitter'})}
 if(fin.shine){g.globalAlpha=Math.min(1,fin.shine);g.drawImage(img,gl[0],gl[1],gl[2],gl[3],-W/2+(gl[4]-f[4])/z,-f[3]*line/z+(gl[5]-f[5])/z,gl[2]/z,gl[3]/z)}g.restore()},
-active(n,fit){return Object.keys(fit.Makeup||{}).length&&this.shapes[n]},
+active(n,fit){return(this.faces[n]?.even||Object.keys(fit.Makeup||{}).length)&&this.shapes[n]},
 sheet(n){return Promise.all([sheet('beauty-'+n),sheet('beauty-shapes')])},
 // ---- the vanity: her whole face fills the stage. view = [middle, at least this wide, at least this high]
 frame(){const b=$('stage'),r=Math.min(3,devicePixelRatio||1,1700/Math.max(b.clientWidth,b.clientHeight,1)),W=Math.max(1,b.clientWidth*r),H=Math.max(1,b.clientHeight*r),[y,w,h]=this.view,z=Math.min(W/w,H/h);return{W:Math.round(W),H:Math.round(H),z,x:W/2/z-511,y:H/2/z-y-UP}},

@@ -16,15 +16,17 @@ button{font:var(--font);color:var(--ink);background:var(--btn);border:2px solid 
 button.on{background:var(--on);color:var(--on-ink);box-shadow:var(--on-shade)}
 #stage{container-type:size;overflow:hidden;flex:1;min-height:0;position:relative;margin:0 8px;border:3px solid var(--edge);border-radius:22px;background:var(--scene);box-shadow:var(--frame)}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transition:transform .35s ease}
-.side{position:absolute;top:8px;bottom:8px;left:8px;display:flex;flex-flow:column wrap;align-content:flex-start;align-items:flex-start;gap:6px;pointer-events:none}
-#wears{left:auto;right:8px;align-items:flex-end;flex-wrap:wrap-reverse}
-.side button{flex:none;pointer-events:auto;height:40px;padding:0 10px;font-size:12px}
+/* one column beside her: the buttons get slimmer before they would ever spill over her */
+.side{position:absolute;top:8px;bottom:8px;left:8px;display:flex;flex-flow:column;align-items:flex-start;gap:clamp(3px,1.6cqh,6px);pointer-events:none}
+#wears{left:auto;right:8px;align-items:flex-end}
+.side button{flex:0 1 40px;min-height:26px;pointer-events:auto;padding:0 10px;font-size:12px}
 #acts button,#wears .heart{width:42px;padding:0;font-size:19px;line-height:1}
 #acts svg{display:block;width:21px;height:21px;margin:auto;fill:currentColor}
 #wears .heart{background:var(--gem);color:var(--gem-ink);font-size:22px}
-@container (max-height:235px){.side{gap:4px;top:5px;bottom:5px}.side button{height:34px;padding:0 8px;font-size:11px}#acts button,#wears .heart{width:36px;font-size:16px}}
-@container (max-height:195px){#wears button:nth-child(n+5){display:none}}
-@container (max-height:160px){#acts button{height:30px}#wears button:nth-child(n+4){display:none}}
+@container (max-height:235px){.side{gap:4px;top:5px;bottom:5px}.side button{flex-basis:34px;padding:0 8px;font-size:11px}#acts button,#wears .heart{width:36px;font-size:16px}}
+@container (max-height:235px){#wears button:nth-child(n+7){display:none}}
+@container (max-height:195px){#wears button:nth-child(n+6){display:none}}
+@container (max-height:160px){#acts button{flex-basis:30px}#wears button:nth-child(n+4){display:none}}
 #closet{flex:none;height:44%;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;border-top:3px solid var(--edge);border-radius:24px 24px 0 0;color:var(--text);background:var(--closet);box-shadow:var(--closet-frame);transition:height .24s ease-out}
 [data-closet=down] #closet{height:calc(125px + var(--foot))}[data-closet=up] #closet{height:calc(100% - 226px - var(--title-room))}#closet.drag{transition:none;min-height:calc(125px + var(--foot));max-height:calc(100% - 226px - var(--title-room))}
 #pull{flex:none;touch-action:none;user-select:none;-webkit-user-select:none}
