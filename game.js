@@ -85,7 +85,7 @@ const tag=id=>ITEM[id].look?id+'~'+ITEM[id].look:id,isNew=id=>!S.met.includes(ta
 const shelf=c=>{const K=Object.keys(RACK[c].kinds||{}),at=id=>isNew(id)?-2:ITEM[id].original?-1:K.indexOf(ITEM[id].catalogGroup);return CATS[c].filter(id=>mine(id)).sort((a,b)=>at(a)-at(b))};
 // The screen. kind = the filter chosen in this rack (each tab opens on All); where = what the grid shows now, so it only jumps to the top for something new.
 // Close-up: zooms to what the open rack dresses. A rack's focus in game.json = [zoom, how far down her picture, 0 to 1].
-let close=false;function aim(){const[z,at]=close&&!Beauty.on&&RACK[cat].focus||[1,.5],m=(z-1)/2,b=$('stage'),h=Math.min(1,b.clientWidth*1606/1024/(b.clientHeight||1)),y=1-h+h*at;$('doll').style.transform=close&&!Beauty.on?`translateY(${Math.max(-m,Math.min(m,z*(.5-y)))*100}%) scale(${z})`:''}
+let fold=false,close=false;function aim(){const[z,at]=close&&!Beauty.on&&RACK[cat].focus||[1,.5],m=(z-1)/2,b=$('stage'),h=Math.min(1,b.clientWidth*1606/1024/(b.clientHeight||1)),y=1-h+h*at;$('doll').style.transform=close&&!Beauty.on?`translateY(${Math.max(-m,Math.min(m,z*(.5-y)))*100}%) scale(${z})`:''}
 let SOON='',kind='',where='',slide=false;
 const ICONS={lipstick:'M9 10.500V5.500L15 2v8.500zM8 11.500h8V15H8zM6.500 16h11v6h-11z',closet:'M12 3.500a2.500 2.500 0 0 1 1 4.800V10l8.500 6.500c1.200 1 .6 3-1 3h-17c-1.600 0-2.200-2-1-3L11 10V7l1-.5a1 1 0 1 0-1-1H9.500A2.500 2.500 0 0 1 12 3.500zM12 11.700 5 17.200h14z',more:'M12 2c.9 6 3.500 8.900 10 10-6.500 1.100-9.100 4-10 10-.9-6-3.500-8.900-10-10 6.500-1.100 9.100-4 10-10z',
 tools:'M3 9.500h5v5H3zM9.500 9.500h5v5h-5zM16 9.500h5v5h-5z',hide:'M6 3.500 12 9.500l6-6L20.500 6l-6 6 6 6-2.500 2.500-6-6-6 6L3.500 18l6-6-6-6z',
@@ -106,7 +106,7 @@ else BG.forEach((g,i)=>{const b=el('items',i===room().bg?'✓':'',()=>{room().bg
 const spots=()=>new Map([...$('items').children].map(b=>[b.dataset.id,[b.offsetLeft,b.offsetTop]]));
 function render(){const life=Life.on&&!Beauty.on;if(!life)for(const id of news(cat))if(!S.peek.includes(tag(id)))S.peek.push(tag(id));Save.write(S);const from=slide&&spots();slide=false;
 const fit=S.fits[who],worn=Object.values(fit),kinds=$('kinds').scrollLeft,at=$('items').scrollTop,pg=$('page').scrollTop;
-for(const i of['dolls','acts','wears','cats','kinds','items','page'])$(i).replaceChildren();$('cast')?.remove();if(!life)$('stage').classList.remove('pair','crowd');$('page').hidden=true;$('items').hidden=false;document.body.classList.toggle('life',life);
+for(const i of['dolls','acts','wears','cats','kinds','items','page'])$(i).replaceChildren();$('cast')?.remove();$('film')?.remove();if(!life){$('stage').classList.remove('pair','crowd');document.body.classList.remove('cine','read')}$('page').hidden=true;$('items').hidden=false;document.body.classList.toggle('life',life);
 for(const n in DOLLS)el('dolls',DOLLS[n].name,()=>{who=n;render()},n===who);
 decorate();const drawn=layers(who,fit);$('stage').style.background=BG[room().bg];
 // Outside the closet and the vanity, her world has the screen: see life.js.
@@ -118,7 +118,8 @@ if(tools){act('acts','undo','Undo',()=>step(undo,redo));act('acts','redo','Redo'
 const near=Beauty.on?Beauty.near:close;act('acts',near?'far':'near',near?'See all of her':'Close-up',()=>{if(Beauty.on)Beauty.near=!near;else close=!near;render()}).setAttribute('aria-pressed',near)}aim();
 document.body.classList.toggle('vanity',Beauty.on);$('stage').classList.toggle('mirror',Beauty.close);
 if(tools)act('wears','♡','Save this look',()=>{S.books[who].push({Makeup:{},...copy(fit)});Beauty.on=false;cat='Lookbook';kind='';if(size==='down')resize('mid');render()}).className='heart';
-const flip=(t,on,f)=>el('wears',t,()=>{f();render()},on).setAttribute('aria-pressed',on);
+// How things are worn (tucked, hair over, boots under…) folds away behind one button in the closet.
+const F=[],flip=(t,on,f)=>F.push([t,on,f]),flips=()=>{for(const[t,on,f]of F)el('wears',t,()=>{f();render()},on).setAttribute('aria-pressed',on)};
 const door=el('wears',Beauty.on?'Closet':'Beauty',()=>Beauty.on?Beauty.leave():Beauty.open());door.className='door';door.prepend(icon(ICONS[Beauty.on?'closet':'lipstick']));
 if(!Beauty.on){const h=el('wears','Home',()=>Life.open());h.className='door';h.prepend(icon(World.tabs.room[1]))}
 if(Beauty.close&&tools)flip(Beauty.bald?'Hair away':'Hair on',Beauty.bald,()=>Beauty.bald=!Beauty.bald);
@@ -128,6 +129,7 @@ const hr=ITEM[fit.Hair];if(!Beauty.on&&hr&&hr.locks!=='always')flip(front(hr)?'H
 if(!Beauty.on&&hr&&hr.ears!==false&&!hr.original)flip(tucked(hr)?'Behind ears':'Over ears',tucked(hr),()=>S.ears=!tucked(hr));
 if(!Beauty.on&&fit.Jeans&&ITEM[fit.Shoes]?.layering.supportsBootLayering)flip(S.boots?'Boots over':'Boots under',S.boots,()=>S.boots=!S.boots);
 if(!Beauty.on&&fit.Jeans&&(fit.Legwear||fit.LegWarmers))flip(S.over?'Socks over':'Socks under',S.over,()=>S.over=!S.over);
+if(Beauty.on)flips();else{el('wears','Layers '+(fold?'▴':'▾'),()=>{fold=!fold;render()},fold).setAttribute('aria-expanded',fold);if(fold)flips()}
 if(Beauty.on){Beauty.tabs();Beauty.counter();return settle('beauty-'+Beauty.part+Beauty.section,from,kinds,at)}
 // Racks without art yet stay out of sight. A dot marks the racks with something new, until they are opened.
 const tabs=Object.keys(CATS).filter(c=>!CATS[c]||CATS[c].length);$('cats').style.setProperty('--n',Math.ceil(tabs.length/2));
@@ -164,7 +166,7 @@ addEventListener('pointerup',end);addEventListener('pointercancel',end);
 pull.addEventListener('click',e=>{if(moved){moved=false;e.stopPropagation();e.preventDefault()}},true);
 $('grip').onclick=()=>resize({down:'mid',mid:'up',up:'mid'}[size])}
 const json=u=>fetch(u).then(r=>{if(!r.ok)throw u;return r.json()});
-Promise.all(['game.json','wardrobe.json','atlas.json','themes.json','beauty.json','beauty/faces.json','beauty/shapes.json','world.json','people.json','social.json','talk.json','story.json','places.json','scenes.json'].map(json)).then(([g,w,a,t,b,f,own,...life])=>{World.load(...life);THEMES=t.themes;SOON=t.soon;
+Promise.all(['game.json','wardrobe.json','atlas.json','themes.json','beauty.json','beauty/faces.json','beauty/shapes.json','world.json','people.json','social.json','talk.json','story.json','places.json','scenes.json','semester.json'].map(json)).then(([g,w,a,t,b,f,own,...life])=>{World.load(...life);THEMES=t.themes;SOON=t.soon;
 for(const d of g.dolls)DOLLS[d.id]=d;for(const r of g.racks){RACK[r.id]=r;CATS[r.id]=[]}for(const t in g.tabs){RACK[t]=g.tabs[t];CATS[t]=null}BG=g.backdrops;
 ATLAS=a.atlases;SPR=a.sprites;Beauty.load(b,f,own);for(const i of w.items){ITEM[i.id]=i;(CATS[i.cat]??=[]).push(i.id)}
 S=Save.load(Object.keys(DOLLS));S.peek??=[];S.met??=Object.keys(ITEM).map(id=>Save.first?tag(id):id);World.start(Object.keys(DOLLS),who);Life.on=S.at!=='closet';if(World.W.scene){who=World.W.scene.g;Life.on=true;Life.tab='out'}resize('mid');render();App.start();new ResizeObserver(()=>{if(Beauty.close&&scene)paint(Beauty.frame())}).observe($('stage'))}).catch(e=>{console.error(e);$('stage').textContent='The wardrobe did not load. Please reopen the game.'});

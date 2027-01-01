@@ -1,0 +1,832 @@
+{
+ "about": "Her semester: the story's spine. chapters: in order, each finished when `need` of its goals are done. goals: ch = chapter, text = what her diary's to-do page says, hint = how, if = when it counts as done (conditions as in story.json, plus count [what, at least]: pals, been, irl, shared, mems, wall, top, did, close, knows, ranked, signed, eggs). entries: what she writes in her diary, once each, the first time `if` is true. traits: what she gets known as when she talks one way `known` times (title), and her yearbook superlative (best). sign: what people write in her yearbook, by where the two of them ended up (love, crush, close, friend, cold); any = everyone without their own.",
+ "known": 10,
+ "chapters": [
+  {
+   "title": "New girl",
+   "text": "New semester, new page. Nobody at Westbrook knows who you are yet. Fix that.",
+   "need": 3
+  },
+  {
+   "title": "Somebody’s somebody",
+   "text": "You know names now. Time to know people: what they’re into, where they go, what they’re like when nobody’s watching.",
+   "need": 3
+  },
+  {
+   "title": "The lake house",
+   "text": "Ethan Blake throws one party a semester and everyone pretends not to care who’s invited.",
+   "need": 2
+  },
+  {
+   "title": "Whispers",
+   "text": "Somebody is writing about all of you. People are starting to have opinions about you, too.",
+   "need": 2
+  },
+  {
+   "title": "The Snow Ball",
+   "text": "One dance. One tiara. One question everyone keeps asking: who are you going with?",
+   "need": 2
+  },
+  {
+   "title": "Second semester",
+   "text": "The yearbook’s signed and the story is yours now. There are still memories you haven’t made and secrets you haven’t found.",
+   "need": 99
+  }
+ ],
+ "goals": [
+  {
+   "id": "pals",
+   "ch": 0,
+   "text": "Make three friends on PixiePage",
+   "hint": "PixiePage › People. Add someone, then wait for them to come online.",
+   "if": {
+    "count": [
+     "pals",
+     3,
+     null
+    ]
+   }
+  },
+  {
+   "id": "been",
+   "ch": 0,
+   "text": "See three places on campus",
+   "hint": "Go out, and walk around Westbrook.",
+   "if": {
+    "count": [
+     "been",
+     3,
+     null
+    ]
+   }
+  },
+  {
+   "id": "irl",
+   "ch": 0,
+   "text": "Talk to someone face to face",
+   "hint": "People are at different places at different times of day.",
+   "if": {
+    "count": [
+     "irl",
+     1,
+     null
+    ]
+   }
+  },
+  {
+   "id": "shared",
+   "ch": 0,
+   "text": "Post an outfit",
+   "hint": "PixiePage › Post my outfit.",
+   "if": {
+    "count": [
+     "shared",
+     1,
+     null
+    ]
+   }
+  },
+  {
+   "id": "knows",
+   "ch": 1,
+   "text": "Learn three things about one person",
+   "hint": "Chat › Ask about… What you learn helps later.",
+   "if": {
+    "count": [
+     "knows",
+     3,
+     null
+    ]
+   }
+  },
+  {
+   "id": "did",
+   "ch": 1,
+   "text": "Do something with someone",
+   "hint": "When someone you know is at the same place, you can do something together. Or ask them to meet up in Chat.",
+   "if": {
+    "count": [
+     "did",
+     1,
+     null
+    ]
+   }
+  },
+  {
+   "id": "top",
+   "ch": 1,
+   "text": "Pick your Top 8",
+   "hint": "PixiePage › My page. People notice where they are in it.",
+   "if": {
+    "count": [
+     "top",
+     4,
+     null
+    ]
+   }
+  },
+  {
+   "id": "close",
+   "ch": 1,
+   "text": "Become real friends with someone",
+   "hint": "Time, honesty and showing up.",
+   "if": {
+    "count": [
+     "close",
+     1,
+     null
+    ]
+   }
+  },
+  {
+   "id": "mems",
+   "ch": 1,
+   "text": "Keep three memories in your scrapbook",
+   "hint": "The big moments keep themselves.",
+   "if": {
+    "count": [
+     "mems",
+     3,
+     null
+    ]
+   }
+  },
+  {
+   "id": "asked",
+   "ch": 2,
+   "text": "Get invited to the lake house",
+   "hint": "Ethan invites his friends midweek. Mika can get you in too.",
+   "if": {
+    "flag": [
+     "lake_asked@{g}"
+    ]
+   }
+  },
+  {
+   "id": "lake",
+   "ch": 2,
+   "text": "Go to the party",
+   "hint": "Say yes in your Calendar, then Go out on Saturday evening.",
+   "if": {
+    "saw": [
+     "lake_party"
+    ]
+   }
+  },
+  {
+   "id": "known",
+   "ch": 2,
+   "text": "Get known for something",
+   "hint": "How you talk to people adds up. Pick a lane, or don’t.",
+   "if": {
+    "known": [
+     "sweet",
+     "funny",
+     "flirty",
+     "deep",
+     "bold",
+     "shady"
+    ]
+   }
+  },
+  {
+   "id": "eggs",
+   "ch": 2,
+   "text": "Find three Lobby secrets",
+   "hint": "Clues turn up around campus and from friends. Your diary keeps them.",
+   "if": {
+    "count": [
+     "eggs",
+     3,
+     null
+    ]
+   }
+  },
+  {
+   "id": "who",
+   "ch": 3,
+   "text": "Find out who westbrook_whispers is",
+   "hint": "Somebody films everything. Try the café.",
+   "if": {
+    "kept": [
+     "whispers"
+    ]
+   }
+  },
+  {
+   "id": "mic",
+   "ch": 3,
+   "text": "Get up at open mic",
+   "hint": "Thursday evenings at the Sugar Cube.",
+   "if": {
+    "flag": [
+     "mic_played@{g}"
+    ]
+   }
+  },
+  {
+   "id": "ranked",
+   "ch": 3,
+   "text": "Make it into someone’s top friends",
+   "hint": "Look at their page. It changes as they do.",
+   "if": {
+    "count": [
+     "ranked",
+     1,
+     null
+    ]
+   }
+  },
+  {
+   "id": "wall",
+   "ch": 3,
+   "text": "Get two people to write on your page",
+   "hint": "Friends do, once you matter to them.",
+   "if": {
+    "count": [
+     "wall",
+     2,
+     null
+    ]
+   }
+  },
+  {
+   "id": "date",
+   "ch": 4,
+   "text": "Decide who you’re going to the Snow Ball with",
+   "hint": "Someone may ask. Going with your friends counts.",
+   "if": {
+    "flag": [
+     "ball_with@{g}"
+    ]
+   }
+  },
+  {
+   "id": "ball",
+   "ch": 4,
+   "text": "Go to the Snow Ball",
+   "hint": "Say yes in your Calendar, then Go out on Saturday evening.",
+   "if": {
+    "saw": [
+     "snow_ball"
+    ]
+   }
+  },
+  {
+   "id": "signed",
+   "ch": 4,
+   "text": "Get five people to sign your yearbook",
+   "hint": "It arrives after the dance. People only sign if they know you.",
+   "if": {
+    "flag": [
+     "yearbook@{g}"
+    ],
+    "count": [
+     "signed",
+     5,
+     null
+    ]
+   }
+  }
+ ],
+ "traits": {
+  "sweet": {
+   "title": "The Sweetheart",
+   "best": "Most Likely to Remember Your Birthday"
+  },
+  "funny": {
+   "title": "The Comedian",
+   "best": "Most Likely to Get a Laugh at the Wrong Moment"
+  },
+  "flirty": {
+   "title": "The Heartbreaker",
+   "best": "Biggest Flirt"
+  },
+  "deep": {
+   "title": "The Old Soul",
+   "best": "Most Likely to Ask What You Really Meant"
+  },
+  "bold": {
+   "title": "Trouble",
+   "best": "Most Likely to Say It to Your Face"
+  },
+  "shady": {
+   "title": "The Ice Queen",
+   "best": "Best Comeback"
+  }
+ },
+ "unknown": {
+  "title": "New Girl",
+  "best": "Most Mysterious"
+ },
+ "entries": [
+  {
+   "id": "first",
+   "if": {
+    "day": [
+     1,
+     null
+    ]
+   },
+   "text": "Dear diary. New semester, new page. PixiePage says I have a few friends and two of them are the website. This is going to change."
+  },
+  {
+   "id": "campus",
+   "if": {
+    "count": [
+     "been",
+     1,
+     null
+    ]
+   },
+   "text": "Went to Westbrook today. Everyone walks like they know where they’re going. I walked like that too. I did not know where I was going."
+  },
+  {
+   "id": "dex",
+   "if": {
+    "saw": [
+     "lot_dex_1"
+    ]
+   },
+   "text": "There’s a guy in Lot C who argues with his motorcycle. He’s rude. He moved his toolbox so I could sit down. I’m not thinking about it."
+  },
+  {
+   "id": "ethan",
+   "if": {
+    "saw": [
+     "field_ethan_1"
+    ]
+   },
+   "text": "Ethan Blake yelled “MY OLDEST FRIEND” across a football field. Eleven-year-old me would have died. Current me only mostly died."
+  },
+  {
+   "id": "marsh",
+   "if": {
+    "saw": [
+     "lib_marsh_1"
+    ]
+   },
+   "text": "Met a boy in the library who has reported a wobbly chair twice. In writing. I sat in the chair."
+  },
+  {
+   "id": "brothers",
+   "if": {
+    "saw": [
+     "lot_brothers"
+    ]
+   },
+   "text": "So they’re BROTHERS. The rude one and the one with the notes. Same jaw. I can’t believe I didn’t see the jaw."
+  },
+  {
+   "id": "close",
+   "if": {
+    "count": [
+     "close",
+     1,
+     null
+    ]
+   },
+   "text": "Somebody saved me a seat today. Nobody tells you that’s the whole thing. That’s the whole thing."
+  },
+  {
+   "id": "knows",
+   "if": {
+    "count": [
+     "knows",
+     3,
+     null
+    ]
+   },
+   "text": "I’m starting to know things about people. Real things, not page things. It feels like being handed a key and trusted not to lose it."
+  },
+  {
+   "id": "did",
+   "if": {
+    "count": [
+     "did",
+     1,
+     null
+    ]
+   },
+   "text": "Did nothing with somebody for an hour and it was the best part of my week. Note to self: remember what people like. It shows."
+  },
+  {
+   "id": "top",
+   "if": {
+    "count": [
+     "top",
+     4,
+     null
+    ]
+   },
+   "text": "Picked my Top 8. It took forty minutes. Wars have been planned faster."
+  },
+  {
+   "id": "wall",
+   "if": {
+    "count": [
+     "wall",
+     1,
+     null
+    ]
+   },
+   "text": "Somebody wrote on my page. I’ve read it nine times. Ten."
+  },
+  {
+   "id": "ranked",
+   "if": {
+    "count": [
+     "ranked",
+     1,
+     null
+    ]
+   },
+   "text": "I’m in somebody’s top friends. I found out by looking at their page, like a normal person, eleven times."
+  },
+  {
+   "id": "egg",
+   "if": {
+    "count": [
+     "eggs",
+     1,
+     null
+    ]
+   },
+   "text": "The Lobby has secrets. You say the right word and the whole room changes. I’m keeping a list of clues in the back of this diary."
+  },
+  {
+   "id": "sweet",
+   "if": {
+    "known": [
+     "sweet"
+    ]
+   },
+   "text": "Apparently I’m “the nice one.” Tiff said it like a diagnosis."
+  },
+  {
+   "id": "funny",
+   "if": {
+    "known": [
+     "funny"
+    ]
+   },
+   "text": "Someone I’ve never met told me I’m funny. I said “thanks” like a person who isn’t. Classic."
+  },
+  {
+   "id": "flirty",
+   "if": {
+    "known": [
+     "flirty"
+    ]
+   },
+   "text": "Overheard in the courtyard: “she flirts with everybody.” I do NOT. (I do a little.)"
+  },
+  {
+   "id": "deep",
+   "if": {
+    "known": [
+     "deep"
+    ]
+   },
+   "text": "People have started telling me things. Real things. I think I have one of those faces, or I ask one too many questions."
+  },
+  {
+   "id": "bold",
+   "if": {
+    "known": [
+     "bold"
+    ]
+   },
+   "text": "Overheard: “that’s the girl who says things.” I DO say things."
+  },
+  {
+   "id": "shady",
+   "if": {
+    "known": [
+     "shady"
+    ]
+   },
+   "text": "People have started being careful around me. I don’t love that I like it."
+  },
+  {
+   "id": "fame",
+   "if": {
+    "rep": [
+     "buzz",
+     25,
+     null
+    ]
+   },
+   "text": "A freshman knew my name today. I’ve never met her. Weird feeling. Not a bad one."
+  },
+  {
+   "id": "asked",
+   "if": {
+    "flag": [
+     "lake_asked@{g}"
+    ]
+   },
+   "text": "LAKE HOUSE. Saturday. What do you wear to a house that has a boathouse?"
+  },
+  {
+   "id": "played",
+   "if": {
+    "flag": [
+     "lake_played@{g}"
+    ]
+   },
+   "text": "He played. Four songs on the Blakes’ lawn, too loud, and his brother stood front and left the whole time. I told him to. He did it anyway, which is different."
+  },
+  {
+   "id": "left",
+   "if": {
+    "flag": [
+     "lake_left@{g}"
+    ]
+   },
+   "text": "I left the fanciest party in the state on the back of a motorcycle going twenty miles an hour. He hummed. He’ll deny it."
+  },
+  {
+   "id": "stood",
+   "if": {
+    "flag": [
+     "lake_stood@{g}"
+    ]
+   },
+   "text": "Marshall Valentine told a man whose name is on a library not to insult his brother. Without notes. I only gave him a push. He did the walking."
+  },
+  {
+   "id": "stay",
+   "if": {
+    "flag": [
+     "lake_marsh@{g}"
+    ],
+    "no": [
+     "lake_stood@{g}"
+    ]
+   },
+   "text": "I stayed with Marshall until the lawn was empty. He says he laughed for half a second. I think he’ll be paying for that half second for a while."
+  },
+  {
+   "id": "spoke",
+   "if": {
+    "flag": [
+     "lake_spoke@{g}"
+    ]
+   },
+   "text": "I told Mr. Blake he was cruel. On his lawn. My voice did a thing in the middle. And then Ethan said “she’s right, Dad,” and I’ve never been so glad to have opened my mouth."
+  },
+  {
+   "id": "signal",
+   "if": {
+    "flag": [
+     "lake_ethan@{g}"
+    ],
+    "no": [
+     "lake_spoke@{g}"
+    ]
+   },
+   "text": "I didn’t say a word at the toast. I just looked at Ethan and thought HOSTAGE PHOTO as loud as I could. He heard it. I swear he heard it."
+  },
+  {
+   "id": "quiet",
+   "if": {
+    "flag": [
+     "lake_quiet@{g}"
+    ]
+   },
+   "text": "I didn’t do anything. That’s the whole entry. I stood there with a cup in my hand, and I’ve thought of four things since that I could have said."
+  },
+  {
+   "id": "missed",
+   "if": {
+    "flag": [
+     "lake_over@{g}"
+    ],
+    "nosaw": [
+     "lake_party"
+    ]
+   },
+   "text": "Missed the lake house. Apparently it was the night everything happened. I was home alphabetizing nothing."
+  },
+  {
+   "id": "whispers",
+   "if": {
+    "flag": [
+     "whispers_on"
+    ]
+   },
+   "text": "There’s an anonymous page posting about everyone. Everyone says it’s awful. Everyone has it bookmarked."
+  },
+  {
+   "id": "w_end",
+   "if": {
+    "flag": [
+     "whispers_end"
+    ],
+    "kept": [
+     "whispers"
+    ]
+   },
+   "text": "It was Julian. He’s taking it down and saying so, with his name on it. I think that’s the bravest boring thing I’ve seen anyone do."
+  },
+  {
+   "id": "w_kind",
+   "if": {
+    "flag": [
+     "whispers_kind"
+    ],
+    "kept": [
+     "whispers"
+    ]
+   },
+   "text": "It was Julian. I told him to make it nice instead. A gossip page where the gossip is people being decent. It might be the dumbest idea I’ve ever had. People love it."
+  },
+  {
+   "id": "w_owed",
+   "if": {
+    "flag": [
+     "whispers_owed@{g}"
+    ]
+   },
+   "text": "I know who Whispers is and I haven’t told anyone. He owes me. I don’t totally like who I was in that conversation. I’m keeping the favor anyway."
+  },
+  {
+   "id": "song",
+   "if": {
+    "kept": [
+     "the_song"
+    ]
+   },
+   "text": "He played the new one on the webcast. It’s about a lake. I’m not going to be normal about this."
+  },
+  {
+   "id": "mic",
+   "if": {
+    "flag": [
+     "mic_played@{g}"
+    ]
+   },
+   "text": "I got up at open mic. My hands shook the whole time, and nobody could tell, or everybody could and they clapped anyway."
+  },
+  {
+   "id": "ball",
+   "if": {
+    "flag": [
+     "ball_on@{g}"
+    ]
+   },
+   "text": "THE SNOW BALL. One week. The gym is going to be covered in paper snowflakes and I’m going to act like that’s not magic."
+  },
+  {
+   "id": "b_dex",
+   "if": {
+    "flag": [
+     "ball_dex@{g}"
+    ]
+   },
+   "text": "Dex Valentine, who has a POLICY against dances, owns one jacket without patches and is going to wear it. For me. I need to lie down."
+  },
+  {
+   "id": "b_ethan",
+   "if": {
+    "flag": [
+     "ball_ethan@{g}"
+    ]
+   },
+   "text": "Ethan asked me to the Snow Ball in person, like it’s 1955. He brought a speech. He forgot the speech. It was better."
+  },
+  {
+   "id": "b_marsh",
+   "if": {
+    "flag": [
+     "ball_marsh@{g}"
+    ]
+   },
+   "text": "Marshall asked me to the dance with a numbered list of reasons. Reason four was “I’d like to.” He should have led with four."
+  },
+  {
+   "id": "b_crew",
+   "if": {
+    "flag": [
+     "ball_crew@{g}"
+    ]
+   },
+   "text": "Going to the Snow Ball with the girls. Mika says she’s bringing snacks in a clutch. Nobody’s going to out-fun us."
+  },
+  {
+   "id": "queen",
+   "if": {
+    "flag": [
+     "queen@{g}"
+    ]
+   },
+   "text": "I’m the Snow Queen. The tiara is plastic and still has the price tag on it ($3.99) and I’m never taking it off."
+  },
+  {
+   "id": "after",
+   "if": {
+    "flag": [
+     "ball_over@{g}"
+    ]
+   },
+   "text": "The gym is just a gym again by now. But for one night it was a cloud, and everybody I know was inside it."
+  },
+  {
+   "id": "dex2",
+   "if": {
+    "with": "dex"
+   },
+   "text": "Dex and me. It’s a thing. He changed his status himself. He typed it with one finger. I watched."
+  },
+  {
+   "id": "ethan2",
+   "if": {
+    "with": "ethan"
+   },
+   "text": "Ethan and me. After all this time. Eleven-year-old me is doing cartwheels in the treehouse."
+  },
+  {
+   "id": "marsh2",
+   "if": {
+    "with": "marshall"
+   },
+   "text": "Marshall and me. He says he’d like to “proceed carefully and with great enthusiasm.” Same."
+  },
+  {
+   "id": "mems",
+   "if": {
+    "count": [
+     "mems",
+     10,
+     null
+    ]
+   },
+   "text": "My scrapbook is getting fat. Ten pages of things that actually happened, to me, on purpose."
+  },
+  {
+   "id": "year",
+   "if": {
+    "flag": [
+     "yearbook@{g}"
+    ]
+   },
+   "text": "Yearbooks came. I’m scared to read what people wrote. I’m going to read it immediately."
+  }
+ ],
+ "sign": {
+  "any": {
+   "love": "you + me ♡ always",
+   "crush": "call me this summer. i mean it",
+   "close": "don’t ever change!! (u won’t. it’s why i like u) ♡",
+   "friend": "have a great summer! stay cute ✧",
+   "cold": "have a summer."
+  },
+  "dex": {
+   "love": "i don’t sign yearbooks. this is me not signing yours. front & left, always. —d",
+   "crush": "u make it really hard 2 keep a policy. —d",
+   "close": "ur alright. don’t tell ppl i said so. —dex",
+   "friend": "stay out of trouble. (don’t.) —dex",
+   "cold": "—d."
+  },
+  "ethan": {
+   "love": "To my oldest friend and my favorite person. Same girl. Lucky me. —E ♡",
+   "crush": "Treehouse rules: no take-backs. I’m really glad you’re back in my life. —Ethan",
+   "close": "You went first. I’ll never forget that. GO WOLVES (& go you) —#11",
+   "friend": "So glad you’re at Westbrook!! Don’t be a stranger! —Ethan",
+   "cold": "Hope next year’s easier for both of us. —Ethan"
+  },
+  "marshall": {
+   "love": "I’ve drafted this eleven times. The honest version: I’m happy, and it’s your doing. Yours, M.",
+   "crush": "You are the best argument I’ve ever lost. —Marshall",
+   "close": "Thank you for the push. I’m told it’s customary to add “H.A.G.S.” I’ve looked it up. H.A.G.S. —M. Valentine",
+   "friend": "It was a pleasure to make your acquaintance this term. —M. Valentine",
+   "cold": "Noted. —M.V."
+  },
+  "tiff": {
+   "close": "u have taste & a spine. rare combo. we’re friends now, i’ve decided. xo Tiff",
+   "friend": "cute year. work on your shoes. xo T",
+   "cold": "i’ll be gracious: have a nice summer. —T"
+  },
+  "mika": {
+   "close": "best spot is by the drums. u know that now. come visit me at State or i’ll find u —mika",
+   "friend": "ur alright!! keep showing up —mika",
+   "cold": "k bye —m"
+  },
+  "nori": {
+   "close": "i drew u in the corner!! (look →) ur my favorite person this year, don’t tell julian ♡ nori",
+   "friend": "have the BEST summer!! i drew u a tiny frog —nori",
+   "cold": "have a good summer… —n"
+  },
+  "cruz": {
+   "close": "my parties > all parties & ur on every list. forever. —cruz",
+   "friend": "ur on the list. u know which one. —cruz",
+   "cold": "ur not on the list. —c"
+  },
+  "julian": {
+   "close": "You’d make a great final shot. That’s the highest thing I know how to say. —J. Park",
+   "friend": "See you in the sequel. —Julian",
+   "cold": "Cut. —J"
+  }
+ }
+}

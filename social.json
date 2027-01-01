@@ -256,6 +256,112 @@
    "REVIEW: corn nuts, ranch. 4 stars. loud",
    "the slushie machine is broken. flags at half mast",
    "new jerky just dropped"
+  ],
+  "whispers": [
+   {
+    "text": "seen at the sugar cube: a certain it girl practicing her “surprised to see u” face in a spoon",
+    "if": {
+     "flag": [
+      "whispers_on"
+     ],
+     "no": [
+      "whispers_end",
+      "whispers_kind"
+     ]
+    }
+   },
+   {
+    "text": "overheard in lot c: “it’s not a tambourine band.” “it could be.” developing story",
+    "if": {
+     "flag": [
+      "whispers_on"
+     ],
+     "no": [
+      "whispers_end",
+      "whispers_kind"
+     ]
+    }
+   },
+   {
+    "text": "seen at hargrove: carrel 14 has been occupied 4 sixteen straight days. is he ok. blink twice",
+    "if": {
+     "flag": [
+      "whispers_on"
+     ],
+     "no": [
+      "whispers_end",
+      "whispers_kind"
+     ]
+    }
+   },
+   {
+    "text": "a promoter was seen handing out flyers 4 a party that is “not a party.” we’ll be there",
+    "if": {
+     "flag": [
+      "whispers_on"
+     ],
+     "no": [
+      "whispers_end",
+      "whispers_kind"
+     ]
+    }
+   },
+   {
+    "text": "seen at wolves field: #11 signing a cast, a football & 1 guy’s forehead. the people’s prince",
+    "if": {
+     "flag": [
+      "whispers_on"
+     ],
+     "no": [
+      "whispers_end",
+      "whispers_kind"
+     ]
+    }
+   },
+   {
+    "text": "whispers poll: who on this campus is secretly the nicest. wrong answers only",
+    "if": {
+     "flag": [
+      "whispers_on"
+     ],
+     "no": [
+      "whispers_end",
+      "whispers_kind"
+     ]
+    }
+   },
+   {
+    "text": "seen at the library: somebody held the door 4 nine people and nobody said thanks. we saw u ✧",
+    "if": {
+     "flag": [
+      "whispers_kind"
+     ]
+    }
+   },
+   {
+    "text": "seen in the courtyard: a girl with a sketchbook gave a freshman her umbrella. we saw u ✧",
+    "if": {
+     "flag": [
+      "whispers_kind"
+     ]
+    }
+   },
+   {
+    "text": "seen at lot c: a certain drummer jump-started a stranger’s car and refused the $5. we saw u ✧",
+    "if": {
+     "flag": [
+      "whispers_kind"
+     ]
+    }
+   },
+   {
+    "text": "seen at the sugar cube: someone paid 4 the order behind them and left b4 they could be thanked. we saw u ✧",
+    "if": {
+     "flag": [
+      "whispers_kind"
+     ]
+    }
+   }
   ]
  },
  "away": {
@@ -350,6 +456,9 @@
   "gus": [
    "at the gas station",
    "digesting"
+  ],
+  "whispers": [
+   "watching"
   ]
  },
  "bday": [
@@ -567,6 +676,15 @@
    "love": [
     "Objectively, that is a very good outfit. I’m being objective.",
     "Composition, palette, confidence. Full marks."
+   ]
+  },
+  "whispers": {
+   "nice": [
+    "cute!! keep posting looks ✧"
+   ],
+   "love": [
+    "✧ FEATURED LOOK ✧ this is the trend done right",
+    "✧ GLOSS PICK ✧ everyone take notes"
    ]
   }
  },
@@ -883,6 +1001,20 @@
    ],
    "cold": [
     "um. no thx"
+   ]
+  },
+  "whispers": {
+   "great": [
+    "✧ the editors approve ✧"
+   ],
+   "ok": [
+    "✧ noted by the editors ✧"
+   ],
+   "bad": [
+    "the editors have seen this. the editors remember"
+   ],
+   "cold": [
+    "we are a magazine"
    ]
   }
  },

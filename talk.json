@@ -1,5 +1,5 @@
 {
- "about": "What people say in PixieChat. lines: each person’s own words. hi = by closeness (strangers, familiar, friends, close); same = added when you share the interest you asked about; ask = one answer per interest; compliment = [guarded, warm]; flirt = [too soon, shy, into it]; gossip = what they think of someone else; nogossip = when they don’t trust you enough; invite = [no, yes]; hang0-2 = an evening online together; ping = messages they send on their own; room = what a Lobby regular says there by themselves, back = their answer when she talks in the room, random = answers to ‘ask something random’, egg = their own secret word {hear, text}; confess0-2 = [asking, you said yes, you said no]; mem = said once after something they remember; confront0-3 = [calling her out, she said sorry, she meant it, she explained]. convs: conversations. A node says its lines (a line starting with @ is taken from the speaker’s own lines), then offers choices. A choice has a tone (how it lands depends on who hears it), fx (the same effects as story.json), go (next node, or a list of {if, to} with a last fallback), cold (the node when flirting came too soon). A node with go and no choices moves on by itself. {me} = the girl. In person (going out): irl = how they greet her face to face, by closeness like hi; notice = what they say about her look (love = their taste, odd = far from it, hair = she changed it, extra = jewelry, face = makeup); moods = what she sees when they are in that mood; meet0-2 = time together in person, meetask = [no, yes] when she asks to meet up.",
+ "about": "What people say in PixieChat. lines: each person’s own words. hi = by closeness (strangers, familiar, friends, close); same = added when you share the interest you asked about; ask = one answer per interest; compliment = [guarded, warm]; flirt = [too soon, shy, into it]; gossip = what they think of someone else; nogossip = when they don’t trust you enough; invite = [no, yes]; hang0-2 = an evening online together; ping = messages they send on their own; room = what a Lobby regular says there by themselves, back = their answer when she talks in the room, random = answers to ‘ask something random’, egg = their own secret word {hear, text}; confess0-2 = [asking, you said yes, you said no]; mem = said once after something they remember; confront0-3 = [calling her out, she said sorry, she meant it, she explained]. convs: conversations. A node says its lines (a line starting with @ is taken from the speaker’s own lines), then offers choices. A choice has a tone (how it lands depends on who hears it), fx (the same effects as story.json), go (next node, or a list of {if, to} with a last fallback), cold (the node when flirting came too soon). A node with go and no choices moves on by itself. {me} = the girl. In person (going out): irl = how they greet her face to face, by closeness like hi; notice = what they say about her look (love = their taste, odd = far from it, hair = she changed it, extra = jewelry, face = makeup); moods = what she sees when they are in that mood; meet0-2 = time together in person, meetask = [no, yes] when she asks to meet up. takes = things on their mind that they bring up in small talk, one a day, in order: the later ones are only said to someone close. top = what they write on her page about her Top 8: [she put them first, she put them in, she took them out, she left them out though they are close]. wall = what they write on her page when they become friends, then close. with = what they say doing something together at a place: [everyday, when she remembered what they like]. recall = things they bring up in person because of what has happened (if as in story.json), each once, before their everyday thoughts (takes). egg.clue = how she can come across their secret word (at a place, or from a person).",
  "lines": {
   "pixie": {
    "hi": [
@@ -150,6 +150,94 @@
    "meetask": [
     "can’t. got a thing. (a real thing. not a dex thing)",
     "…yeah. ok. don’t dress up. or do. whatever"
+   ],
+   "takes": [
+    "Campus security gave the bike a parking ticket. The bike doesn’t have a job. I don’t know what they expect.",
+    "Mika wants to add a tambourine. I’ve told her I’ll quit. She knows I won’t. It’s a hostage situation.",
+    "You ever notice the science building hums? Not the lights. The building. B-flat. It’s been bothering me for two years.",
+    "I fixed a professor’s car last week. He paid me in a signed copy of his own book. I’m using it to level the amp.",
+    "Marshall alphabetizes his cereal. I’m not saying that to be mean. I’m saying somebody should check on him.",
+    "I read somewhere that you’re the average of the five people you’re around most. So I’m two-fifths drummer. Explains a lot.",
+    "Dad called. Asked about the band like it’s a cold I haven’t shaken. I said it’s going fine. He said “mm.” That’s the whole relationship, right there.",
+    "I’ve been writing one that isn’t angry. It’s weird. I keep looking for the part where I yell and it isn’t there."
+   ],
+   "top": [
+    "number 1. ok. no pressure or anything. (i looked at it twice. shut up)",
+    "top 8?? mika’s printing it out as we speak",
+    "oh. i’m out. cool. didn’t want 2 be on a list anyway",
+    "not that i check. but i’m not on ur top 8. just noting it. 4 the record"
+   ],
+   "wall": [
+    "ur page is 2 pink. (don’t change it)",
+    "ok fine. ur my favorite person 2 be annoyed by"
+   ],
+   "with": {
+    "lot": [
+     "You’re holding the flashlight wrong. …There isn’t a right way. Keep holding it.",
+     "You asked about the carburetor. Nobody asks about the carburetor. Sit. I’ll show you."
+    ],
+    "library": [
+     "If anyone asks, we’re not here. I’m definitely not here.",
+     "You remembered the book. Here. Page forty. Read the margin, not the page."
+    ],
+    "cafe": [
+     "I don’t do booths. This is an exception. Don’t get used to it.",
+     "You knew the song on the jukebox. Nobody knows that song. Who ARE you."
+    ]
+   },
+   "recall": [
+    {
+     "if": {
+      "flag": [
+       "lake_left@{g}"
+      ]
+     },
+     "text": "Mika keeps calling it “the getaway.” I’ve stopped correcting her."
+    },
+    {
+     "if": {
+      "flag": [
+       "lake_quiet@{g}"
+      ]
+     },
+     "text": "You were at the lake. You saw it. You didn’t say anything. …Neither did I, for two years. So."
+    },
+    {
+     "if": {
+      "known": [
+       "bold"
+      ]
+     },
+     "text": "People say you don’t back down. People say a lot. That one I’ve checked."
+    },
+    {
+     "if": {
+      "known": [
+       "sweet"
+      ]
+     },
+     "text": "Everybody tells me how nice you are. I keep waiting for the catch."
+    },
+    {
+     "if": {
+      "top": "dex"
+     },
+     "text": "I’m in your Top 8. Mika taped a printout of it to my amp."
+    },
+    {
+     "if": {
+      "flag": [
+       "mic_played@{g}"
+      ]
+     },
+     "text": "You got up at open mic. That takes more than people think. I threw up before my first one."
+    },
+    {
+     "if": {
+      "with": "marshall"
+     },
+     "text": "So. You and my brother. …He’ll alphabetize your CDs. You’ve been warned."
+    }
    ]
   },
   "julian": {
@@ -212,6 +300,16 @@
     "Oh. It’s you. Good.",
     "There you are. I have opinions and nobody to give them to.",
     "Hi. I saved you a seat. Literally, this time."
+   ],
+   "top": [
+    "First billing. I’ve never had first billing.",
+    "A supporting role in your Top 8. I accept.",
+    "Cut from the Top 8. It happens to the best characters.",
+    "Uncredited, I see. Fine. I’ve been uncredited before."
+   ],
+   "wall": [
+    "A promising first act.",
+    "You’re the best scene partner on this campus."
    ]
   },
   "cruz": {
@@ -273,6 +371,16 @@
     "There she is.",
     "My favorite person on this whole campus just walked in.",
     "Hey, you. Real talk, I was having a bad day and then you showed up."
+   ],
+   "top": [
+    "number one on ur list. ur number one on mine. (the good list)",
+    "top 8. respect. ur on the list",
+    "off the top 8?? ur off the LIST",
+    "not on ur top 8. interesting choice 4 someone who wants 2 be on the list"
+   ],
+   "wall": [
+    "ur on the list",
+    "ur on the GOOD list. there’s two lists"
    ]
   },
   "tiff": {
@@ -345,6 +453,22 @@
     "hair": [
      "New hair. Good. The old hair had run its course."
     ]
+   },
+   "top": [
+    "number one. obviously. glad we’re on the same page (yours)",
+    "top 8. cute. i’d have put me higher but ok",
+    "wow. removed. bold move for someone with those shoes",
+    "not in your top 8? interesting. noted. filed."
+   ],
+   "wall": [
+    "you’re less boring than you look. welcome to the circle",
+    "ok you’re officially my friend. don’t make it weird"
+   ],
+   "with": {
+    "cafe": [
+     "We’re going to sit here and judge everyone’s coats. It’s called culture.",
+     "You noticed the hem. I did that hem. Nobody notices hems."
+    ]
    }
   },
   "nori": {
@@ -411,6 +535,22 @@
     ],
     "hair": [
      "Your HAIR. It’s so cute I could cry."
+    ]
+   },
+   "top": [
+    "FIRST?? i’m going to draw this. i’m drawing this right now",
+    "i’m in your top 8!! i did a little dance in the library. got shushed",
+    "oh… i’m not on there anymore. ok. that’s ok!",
+    "it’s ok if i’m not in your top 8. i only checked a few times"
+   ],
+   "wall": [
+    "hi!! i left a tiny drawing here →  ʚ♡ɞ",
+    "you’re my favorite part of this year ♡"
+   ],
+   "with": {
+    "library": [
+     "I saved you the good beanbag. It’s the only beanbag.",
+     "You remembered issue twelve!! Okay, so, you’re not ready for thirteen."
     ]
    }
   },
@@ -480,6 +620,22 @@
     ],
     "odd": [
      "That’s a lot of ruffle. You pull it off. I’d look like a curtain."
+    ]
+   },
+   "top": [
+    "#1!!! take THAT, dex",
+    "top 8 babyyy",
+    "u took me off?? rude. i’m telling the drums",
+    "where am i on this thing. hello. it’s mika. from real life"
+   ],
+   "wall": [
+    "u show up. i like ppl who show up",
+    "ur family now. sorry. no returns"
+   ],
+   "with": {
+    "lot": [
+     "Hold these. No, like sticks. Okay. Hit the bucket. HARDER.",
+     "You actually asked about the kit. Sit down, you’re getting a lesson."
     ]
    }
   },
@@ -641,6 +797,98 @@
    "meetask": [
     "i can’t today, team thing. tomorrow? i’m writing it on my hand",
     "yes. absolutely. i’ll be early. i’m never early. watch me"
+   ],
+   "takes": [
+    "Kowalski ate nine hot dogs on a dare and then ran a personal best. Science can’t explain him.",
+    "Coach has a new playbook. It’s the old playbook with a nicer cover. Nobody’s said anything.",
+    "I found out the equipment guy’s been here thirty years and nobody knows his first name. It’s Walt. I asked. He cried a little.",
+    "Mom sent a care package. It’s all socks. I think she’s worried about my feet, specifically.",
+    "Do you ever get tired of being in a good mood? Not tired of BEING happy. Tired of doing it.",
+    "I sat in on a teaching seminar by accident. Wrong room. I stayed for the whole thing. Don’t tell my dad.",
+    "Somebody asked what I’d do without football and I laughed it off, and then I thought about it for three days.",
+    "I drove past our old street. They cut down the treehouse tree. I sat in the truck for a while. That’s all. I just wanted you to know it was gone."
+   ],
+   "top": [
+    "I’M FIRST?? i showed kowalski. he cried. (he cries at everything but still)",
+    "i made the top 8!! treehouse alumni represent",
+    "hey… did i do something? i’m not on your page anymore",
+    "no big deal but i noticed i’m not in your top 8! totally fine!! (is it fine?)"
+   ],
+   "wall": [
+    "so glad you’re here this year!! come to a game!",
+    "you make this place feel like home. that’s all. ok bye"
+   ],
+   "with": {
+    "field": [
+     "Go long! No, longer! No— okay that’s the parking lot, come back!",
+     "You remembered the drill from when we were kids. You STILL can’t throw. I love that."
+    ],
+    "cafe": [
+     "Two hot chocolates. Don’t tell Coach.",
+     "Extra marshmallows, no asking. You remembered. You always remember."
+    ],
+    "courtyard": [
+     "Sit with me a sec. Nobody asks me for anything when I’m sitting with someone.",
+     "You asked about the old street. Nobody else here even knows there was one."
+    ],
+    "lot": [
+     "Tailgate’s down. Snacks are bad. Company’s good.",
+     "You remembered the road trip list. We’re adding to it. Get the pen."
+    ]
+   },
+   "recall": [
+    {
+     "if": {
+      "flag": [
+       "lake_spoke@{g}"
+      ]
+     },
+     "text": "My mom asked about you. “The girl from the lawn.” She said it like a compliment."
+    },
+    {
+     "if": {
+      "flag": [
+       "lake_left@{g}"
+      ]
+     },
+     "text": "You left with Dex that night. I’m not mad. I’ve thought about it a lot for a guy who’s not mad."
+    },
+    {
+     "if": {
+      "known": [
+       "funny"
+      ]
+     },
+     "text": "Kowalski says you’re the funniest person he’s ever met. He’s met four people, but still."
+    },
+    {
+     "if": {
+      "known": [
+       "shady"
+      ]
+     },
+     "text": "People say you’ve got a sharp tongue. I told them you’re just honest. …You are just honest, right?"
+    },
+    {
+     "if": {
+      "top": "ethan"
+     },
+     "text": "I’m in your Top 8! I’ve told everyone. The bus driver knows."
+    },
+    {
+     "if": {
+      "flag": [
+       "mic_played@{g}"
+      ]
+     },
+     "text": "I heard about open mic. I’d have been in the front row if I’d known. I’d have brought a sign."
+    },
+    {
+     "if": {
+      "with": "dex"
+     },
+     "text": "You and Dex, huh. He’s better than he thinks he is. Don’t tell him I said that. Actually, do."
+    }
    ]
   },
   "marshall": {
@@ -746,6 +994,94 @@
    "meetask": [
     "Not today, I’m afraid. A paper is refusing to end.",
     "Yes. I’d like that. I’ll bring a topic. Two, in case the first is a disaster."
+   ],
+   "takes": [
+    "Someone has been returning library books with the corners folded. I have a list of suspects. It’s everyone.",
+    "The café has renamed a medium “a regular.” A regular what? I’ve written to them. They’ve sent me a coupon.",
+    "I lost a debate last week to a freshman who cited a cartoon. The worst of it is that the cartoon was right.",
+    "I’ve calculated that I’ve spent four hundred hours in carrel fourteen. That’s sixteen days. I’m not certain what I have to show for them besides the carrel.",
+    "Dexter fixed my desk lamp in ninety seconds with a paperclip. I’d had it on a repair list since March. He didn’t even gloat. It was unbearable.",
+    "I’ve been trying to do one thing badly, on purpose, every day. Today I whistled. It was dreadful. I feel marvellous.",
+    "My father rang to ask whether I’m “still on track.” I said yes. I’ve never once asked him where the track goes.",
+    "I wrote something that wasn’t for a grade. No one will mark it. I keep wanting to hand it to somebody anyway. I think that may be what writing is."
+   ],
+   "top": [
+    "First. I’ve researched the custom; I understand it to be significant. I’ll endeavour to deserve it.",
+    "I’ve been placed in a “Top 8.” I’m told it’s binding.",
+    "I see I’ve been removed. I’d have appreciated a memo.",
+    "I notice I’m not in your Top 8. I’ve decided not to read into it. I’ve read into it."
+   ],
+   "wall": [
+    "A pleasure to know you. I mean that more than the phrasing suggests.",
+    "I find I think better when you’re around. Make of that what you will."
+   ],
+   "with": {
+    "library": [
+     "I work in silence. You may stay if you can bear it.",
+     "You brought up the chapter I was stuck on. I’m unstuck. I’ll be insufferable about it for an hour."
+    ],
+    "cafe": [
+     "I’ve ordered for both of us. I hope that wasn’t presumptuous. It was. I hope it’s right.",
+     "You remembered how I take it. Nobody remembers how I take it."
+    ],
+    "courtyard": [
+     "White or black? I’ll warn you, I don’t play down.",
+     "You opened with the Sicilian. You’ve been reading. I’m delighted. I’m also going to win."
+    ]
+   },
+   "recall": [
+    {
+     "if": {
+      "flag": [
+       "lake_stood@{g}"
+      ]
+     },
+     "text": "My father heard about the porch. He called it “a scene.” I’ve decided to take that as a review."
+    },
+    {
+     "if": {
+      "flag": [
+       "lake_quiet@{g}"
+      ]
+     },
+     "text": "Nobody spoke, at the lake. I include myself. I’ve stopped holding it against the rest of you."
+    },
+    {
+     "if": {
+      "known": [
+       "deep"
+      ]
+     },
+     "text": "You have a reputation for asking real questions. It makes people nervous. I’d like to formally encourage it."
+    },
+    {
+     "if": {
+      "known": [
+       "flirty"
+      ]
+     },
+     "text": "I’m told you flirt with everyone. I’ve been trying to work out whether I’m an exception or part of the data."
+    },
+    {
+     "if": {
+      "top": "marshall"
+     },
+     "text": "I’m in your Top 8. I’ve told Julian. He asked what position. I declined to say. (It’s a good position.)"
+    },
+    {
+     "if": {
+      "kept": [
+       "whispers"
+      ]
+     },
+     "text": "You found out who Whispers was before I did. I had a spreadsheet."
+    },
+    {
+     "if": {
+      "with": "dex"
+     },
+     "text": "You and Dexter. I see. He’ll pretend he doesn’t care and then learn your coffee order in a day. Be kind to him."
+    }
    ]
   },
   "coco": {
@@ -782,7 +1118,9 @@
     "hear": [
      "gerald"
     ],
-    "text": "U KNOW GERALD?? he says hi. he’s 4 days old, which is a record"
+    "text": "U KNOW GERALD?? he says hi. he’s 4 days old, which is a record",
+    "clue": "Someone has taped a drawing of a goldfish to the fountain. It says ‘GERALD’ and ‘the Lobby knows him.’",
+    "at": "courtyard"
    }
   },
   "wren": {
@@ -819,7 +1157,9 @@
     "hear": [
      "fountain"
     ],
-    "text": "the galleria fountain grants wishes if u use a 1997 penny. i’ve said 2 much"
+    "text": "the galleria fountain grants wishes if u use a 1997 penny. i’ve said 2 much",
+    "clue": "There’s a 1997 penny at the bottom of the fountain, and a note: ‘ask the Lobby about the FOUNTAIN.’",
+    "at": "courtyard"
    }
   },
   "opal": {
@@ -857,7 +1197,9 @@
      "horoscope",
      "my sign"
     ],
-    "text": "ur sign is The Left Sock. it’s a good month 4 finding things"
+    "text": "ur sign is The Left Sock. it’s a good month 4 finding things",
+    "clue": "Nori whispers: “Ask the Lobby for your HOROSCOPE. Somebody in there does them. They’re never right. They’re great.”",
+    "from": "nori"
    }
   },
   "violet": {
@@ -894,7 +1236,9 @@
     "hear": [
      "garlic"
     ],
-    "text": "*hisses* (it’s the bread. i’m allergic 2 the bread)"
+    "text": "*hisses* (it’s the bread. i’m allergic 2 the bread)",
+    "clue": "The chalkboard warns: ‘Garlic bread is back. Do NOT say GARLIC in the Lobby.’",
+    "at": "cafe"
    }
   },
   "bash": {
@@ -931,7 +1275,9 @@
     "hear": [
      "whale"
     ],
-    "text": "U LIKE THE WHALES?? ok this next one’s 4 u. *plays the only one*"
+    "text": "U LIKE THE WHALES?? ok this next one’s 4 u. *plays the only one*",
+    "clue": "Dex snorts: “There’s a kid in the Lobby who only owns one record. Say WHALE and duck.”",
+    "from": "dex"
    }
   },
   "kev": {
@@ -968,7 +1314,9 @@
     "hear": [
      "the hill"
     ],
-    "text": "we don’t talk about the hill"
+    "text": "we don’t talk about the hill",
+    "clue": "Someone has painted behind the bleachers: ‘WE DON’T TALK ABOUT THE HILL.’ Under it, smaller: ‘the Lobby does.’",
+    "at": "field"
    }
   },
   "milo": {
@@ -1005,7 +1353,9 @@
     "hear": [
      "ghost"
     ],
-    "text": "AAAH. oh. it’s u. u scared the ghost"
+    "text": "AAAH. oh. it’s u. u scared the ghost",
+    "clue": "A note left in a carrel: ‘3rd floor is haunted. Say GHOST in the Lobby and see who jumps.’",
+    "at": "library"
    }
   },
   "gus": {
@@ -1043,7 +1393,9 @@
      "snack",
      "nacho"
     ],
-    "text": "finally, a person of taste. the corn nuts are in aisle 2. tell them gus sent u"
+    "text": "finally, a person of taste. the corn nuts are in aisle 2. tell them gus sent u",
+    "clue": "Ethan laughs: “Kowalski swears a guy in the Lobby knows where every SNACK on campus is.”",
+    "from": "ethan"
    }
   }
  },
@@ -1749,7 +2101,8 @@
        "rel": [
         "$who",
         {
-         "f": 4
+         "f": 4,
+         "w": 2
         }
        ]
       }

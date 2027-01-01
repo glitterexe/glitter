@@ -2,7 +2,8 @@
 // Test version (channel dev): no offline copy. App (channel live): sw.js keeps every file on the phone and fetches only what changed.
 const App={info:null,
 make(tag,text,parent,f){const e=document.createElement(tag);if(text)e.textContent=text;if(f)e.onclick=f;parent?.append(e);return e},
-banner(text,...buttons){const b=$('banner');b.replaceChildren();b.hidden=false;this.make('span',text,b);for(const[t,f]of[...buttons,['✕',()=>{}]]){const x=this.make('button',t,b,()=>{b.hidden=true;f()});if(t==='✕')x.setAttribute('aria-label','Close')}},
+// A banner says its piece and leaves by itself after a while, unless it is waiting for her (keep).
+banner(text,...buttons){const b=$('banner'),keep=buttons[0]?.[2];b.replaceChildren();b.hidden=false;clearTimeout(this.bye);if(!keep)this.bye=setTimeout(()=>b.hidden=true,9000);this.make('span',text,b);for(const[t,f]of[...buttons,['✕',()=>{}]]){const x=this.make('button',t,b,()=>{b.hidden=true;f()});if(t==='✕')x.setAttribute('aria-label','Close')}},
 async start(){try{this.info=await json('version.json')}catch(e){return}
 $('news').onclick=()=>this.open();const now=this.info.notes[0].version;let seen=null,old=false;
 try{seen=localStorage.getItem('glitter-version');old=!!Object.values(S.books).flat().length||Object.values(S.fits).some(f=>Object.keys(f).length)}catch(e){}
@@ -22,7 +23,7 @@ sw.addEventListener('controllerchange',()=>{if(going)location.reload()});
 try{const reg=await sw.register('sw.js',{updateViaCache:'none'});sw.ready.then(()=>{this.saved=true;this.offline()});
 // A waiting worker means the whole new version is already on the phone, so updating is instant and works offline.
 const offer=async()=>{if(!reg.waiting||!sw.controller)return;let n='';try{n=(await json('version.json?latest')).notes[0].title}catch(e){}
-this.banner('New update ready'+(n?': '+n:'')+' 🎀',['Update',()=>{going=true;reg.waiting?.postMessage('update')}])};
+this.banner('New update ready'+(n?': '+n:'')+' 🎀',['Update',()=>{going=true;reg.waiting?.postMessage('update')},1])};
 const watch=()=>{const w=reg.installing;w?.addEventListener('statechange',()=>{if(w.state==='installed')offer()})};
 offer();watch();reg.addEventListener('updatefound',watch);
 const check=()=>{if(document.visibilityState==='visible')reg.update().then(offer,()=>{})};document.addEventListener('visibilitychange',check);setInterval(check,36e5)}catch(e){console.warn(e)}}};

@@ -1,5 +1,5 @@
 {
- "about": "Where she can go. areas: a part of the map and its spots, in order. spots: name, about, away = what someone’s away message says while they are there, bg = a painted placeholder until there is art (art: true = places/<id>.webp, made by place_art.py; pos = the part of the picture to keep in view when it is cropped, so she stands on the ground; dark = how much to dim a daytime picture in each part of the day), open = [morning, afternoon, evening, late night] if it ever closes, do = what she can do to pass the time there and what she might see, soon = not built yet. Who goes where is at in people.json; what happens there is in story/*.txt.",
+ "about": "Where she can go. areas: a part of the map and its spots, in order. spots: name, about, away = what someone’s away message says while they are there, bg = a painted placeholder until there is art (art: true = places/<id>.webp, made by place_art.py; pos = the part of the picture to keep in view when it is cropped, so she stands on the ground; dark = how much to dim a daytime picture in each part of the day), open = [morning, afternoon, evening, late night] if it ever closes, do = what she can do to pass the time there and what she might see, soon = not built yet. Who goes where is at in people.json; what happens there is in story/*.txt. invite: a place she can only go when she has a plan there (a party); it is not on the map otherwise. with: what two people can do together there (label), how it goes (text, {who}), and the interests it suits (fits): if she has learned that they are into one of those, it goes better.",
  "areas": [
   {
    "id": "westbrook",
@@ -12,7 +12,8 @@
     "field",
     "lot",
     "hall",
-    "radio"
+    "radio",
+    "gym"
    ]
   },
   {
@@ -24,7 +25,8 @@
     "velvet",
     "starlite",
     "spin",
-    "boardwalk"
+    "boardwalk",
+    "lake"
    ]
   }
  ],
@@ -50,7 +52,26 @@
     0,
     0.34,
     0.58
-   ]
+   ],
+   "with": {
+    "label": "Play a round of chess by the fountain",
+    "text": [
+     "You and {who} take the chess table by the fountain. The pieces are mismatched; one bishop is a bottle cap.",
+     "You and {who} sit on the fountain’s edge and narrate what everyone walking past is thinking."
+    ],
+    "fits": [
+     "chess",
+     "history",
+     "traditions",
+     "fashion",
+     "comics",
+     "gachapon",
+     "snowglobes",
+     "pixels",
+     "oldtimes",
+     "philosophy"
+    ]
+   }
   },
   "library": {
    "name": "Hargrove Library",
@@ -73,7 +94,27 @@
     ]
    },
    "art": true,
-   "pos": "50% 74%"
+   "pos": "50% 74%",
+   "with": {
+    "label": "Study side by side",
+    "text": [
+     "You and {who} take a table under a green lamp. Nobody studies for the first ten minutes.",
+     "You and {who} pass one notebook back and forth. Most of it isn’t notes."
+    ],
+    "fits": [
+     "reading",
+     "literature",
+     "philosophy",
+     "psychology",
+     "poetry",
+     "comics",
+     "film",
+     "classics",
+     "thesis",
+     "horror",
+     "history"
+    ]
+   }
   },
   "cafe": {
    "name": "The Sugar Cube Café",
@@ -96,7 +137,27 @@
     ]
    },
    "art": true,
-   "pos": "88% 100%"
+   "pos": "88% 100%",
+   "with": {
+    "label": "Share a booth",
+    "text": [
+     "You and {who} get the corner booth, which never happens. You split a slice of cake with two forks and some diplomacy.",
+     "You and {who} stay until the disco ball is the only light on."
+    ],
+    "fits": [
+     "classical",
+     "games",
+     "comedies",
+     "romcoms",
+     "shopping",
+     "sewing",
+     "grandma",
+     "oldtimes",
+     "altmusic",
+     "music",
+     "film"
+    ]
+   }
   },
   "field": {
    "name": "Wolves Field",
@@ -113,7 +174,22 @@
     ]
    },
    "art": true,
-   "pos": "76% 0%"
+   "pos": "76% 0%",
+   "with": {
+    "label": "Run the bleachers",
+    "text": [
+     "You and {who} race up the bleachers. Somebody wins. It’s contested.",
+     "You and {who} lie on the fifty-yard line and look at nothing."
+    ],
+    "fits": [
+     "football",
+     "fitness",
+     "traditions",
+     "pressure",
+     "games",
+     "roadtrips"
+    ]
+   }
   },
   "lot": {
    "name": "Lot C",
@@ -130,7 +206,26 @@
     ]
    },
    "art": true,
-   "pos": "66% 100%"
+   "pos": "66% 100%",
+   "with": {
+    "label": "Sit on the hood and watch the sky",
+    "text": [
+     "You and {who} sit on a warm hood and watch the lot lights come on one at a time.",
+     "You and {who} share one pair of headphones, an ear each."
+    ],
+    "fits": [
+     "motorcycles",
+     "guitar",
+     "altmusic",
+     "bikes",
+     "drums",
+     "music",
+     "roadtrips",
+     "nights",
+     "parties",
+     "nightlife"
+    ]
+   }
   },
   "hall": {
    "name": "Whitmore Lecture Hall",
@@ -166,6 +261,62 @@
    "name": "The Boardwalk",
    "about": "Photo booths, arcade lights, late pancakes.",
    "soon": true
+  },
+  "lake": {
+   "name": "The Blake Lake House",
+   "about": "Three houses sharing one roof, lanterns all the way down to the water.",
+   "invite": true,
+   "bg": "radial-gradient(circle at 20% 30%,#ffe9a8 0 2%,#ffe9a800 6%),radial-gradient(circle at 50% 24%,#ffc4e4 0 2%,#ffc4e400 6%),radial-gradient(circle at 80% 30%,#ffe9a8 0 2%,#ffe9a800 6%),linear-gradient(#1c1b46,#4a3a78 46%,#2b5d56 46%,#173f3a)",
+   "art": true,
+   "pos": "40% 50%"
+  },
+  "lake_dock": {
+   "name": "The dock",
+   "about": "The end of the Blakes’ dock.",
+   "invite": true,
+   "bg": "radial-gradient(circle at 74% 16%,#fff7d6 0 4%,#fff7d600 12%),linear-gradient(#141338,#3b3a78 50%,#20365f 50%,#101c3a 84%,#6b4a32 84%)",
+   "art": true,
+   "pos": "45% 60%"
+  },
+  "lake_kitchen": {
+   "name": "The Blakes’ kitchen",
+   "about": "A kitchen the size of a tennis court.",
+   "invite": true,
+   "bg": "repeating-linear-gradient(90deg,#f3e7da 0 58px,#e2d2c0 58px 60px) top/100% 52% no-repeat,linear-gradient(#f3e7da 52%,#b98d6a 52% 56%,#8a6a52 56%)",
+   "art": true,
+   "pos": "50% 60%"
+  },
+  "lake_den": {
+   "name": "The den",
+   "about": "Tiff’s territory.",
+   "invite": true,
+   "bg": "radial-gradient(circle at 20% 30%,#ffe9a8 0 2%,#ffe9a800 6%),radial-gradient(circle at 50% 24%,#ffc4e4 0 2%,#ffc4e400 6%),radial-gradient(circle at 80% 30%,#ffe9a8 0 2%,#ffe9a800 6%),linear-gradient(#5a2340,#8a3a5c 58%,#3a1a2c 58%)",
+   "art": true,
+   "pos": "35% 60%"
+  },
+  "gym": {
+   "name": "The Westbrook gym",
+   "about": "A basketball court wearing a cloud costume.",
+   "invite": true,
+   "bg": "radial-gradient(circle at 50% 18%,#fff 0 3%,#fff0 9%),radial-gradient(circle,#ffffffaa 0 2px,#fff0 3px) 0 0/46px 46px,linear-gradient(#2a2a66,#6a5aa8 62%,#c9a06a 62%,#8a6a44)",
+   "art": true,
+   "pos": "52% 50%"
+  },
+  "gym_lounge": {
+   "name": "The punch table",
+   "about": "Three kinds of punch and one very good couch.",
+   "invite": true,
+   "bg": "radial-gradient(circle at 50% 18%,#fff 0 3%,#fff0 9%),radial-gradient(circle,#ffffffaa 0 2px,#fff0 3px) 0 0/46px 46px,linear-gradient(#2a2a66,#6a5aa8 62%,#c9a06a 62%,#8a6a44)",
+   "art": true,
+   "pos": "30% 50%"
+  },
+  "gym_stage": {
+   "name": "The stage",
+   "about": "Where the Snow Queen gets her crown.",
+   "invite": true,
+   "bg": "radial-gradient(circle at 50% 18%,#fff 0 3%,#fff0 9%),radial-gradient(circle,#ffffffaa 0 2px,#fff0 3px) 0 0/46px 46px,linear-gradient(#2a2a66,#6a5aa8 62%,#c9a06a 62%,#8a6a44)",
+   "art": true,
+   "pos": "70% 50%"
   }
  }
 }

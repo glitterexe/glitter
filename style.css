@@ -104,10 +104,32 @@ button.on{background:var(--on);color:var(--on-ink);box-shadow:var(--on-shade)}
 #cast .tall{position:absolute;bottom:4px;left:calc(74% + (var(--i) - (var(--of) - 1)/2)*33cqw);height:var(--h);translate:-50% 0}#cast .tall img{display:block;height:100%;width:auto;max-width:none;filter:drop-shadow(0 3px 5px #0005)}#cast .tall figcaption{position:absolute;left:50%;bottom:4px;translate:-50% 0}
 #cast .in{animation:enter .45s ease-out}@keyframes enter{from{opacity:0;translate:-20% 0}}
 #stage.pair #doll{--h:min(96cqh,138cqw);inset:auto 0 0;height:calc(var(--h)*.95);transform:translateX(-22cqw)!important}#stage.pair::after{top:8px;bottom:auto}@media(max-width:699px){#stage.pair::after{display:none}}.pair #cast figure:not(.tall){position:absolute;left:51%;top:8px;translate:-50% 0;zoom:.7}
-#stage.crowd #doll,.crowd #cast{--h:min(92cqh,112cqw)}#stage.crowd #doll{transform:translateX(-33cqw)!important}.crowd #cast .tall{left:calc(67% + (var(--i) - (var(--of) - 1)/2)*33cqw)}
+#stage.crowd #doll,.crowd #cast{--h:min(92cqh,112cqw)}#stage.crowd #doll{transform:translateX(-33cqw)!important}.crowd #cast .tall{left:calc(64% + (var(--i) - (var(--of) - 1)/2)*min(33cqw,72cqw/var(--of)))}
 #cast figcaption{display:inline-block;margin-top:3px;padding:1px 9px;border:2px solid var(--line);border-radius:10px;background:var(--btn);font:var(--font);font-size:11px;box-shadow:var(--shade)}
 .vn{min-height:96px;cursor:pointer}.vn .old{font-size:12px;opacity:.6}.vn .by{margin-bottom:2px}.vn .by i{font-size:12px;opacity:.8}.vn .now{font-size:16px;line-height:1.4}.tell{font-style:italic}
 .answers{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}#page .answers button{width:100%;text-align:left;border-radius:14px}
+/* ---- a scene that matters (film in life.js): everything else steps aside, and the story is read in a box over the place */
+.cine #top,.cine #banner,.cine #closet{display:none}body.cine{display:flex;max-width:none;padding:0}.cine #stage{flex:1;margin:0;border:0;border-radius:0}.cine #stage::after{display:none}
+.cine #cast,.cine #stage.pair #doll{--h:min(80cqh,138cqw)}.cine #stage.crowd #doll,.cine .crowd #cast{--h:min(78cqh,112cqw)}.cine #cast .tall{bottom:96px}.cine #stage.pair #doll{inset:auto 0 92px}.cine #cast .tall figcaption{display:none}
+#film{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer}
+#film .veil{position:absolute;inset:0;background:#1a0f1f;pointer-events:none;animation:veil .7s ease-out forwards}@keyframes veil{to{opacity:0}}
+.plate{position:absolute;left:50%;top:16%;translate:-50% 0;width:max-content;max-width:86%;padding:10px 24px;border:2px solid var(--line);border-radius:18px;background:var(--bar);color:var(--bar-ink);box-shadow:0 4px 18px #0005;pointer-events:none;animation:plate 2.8s ease-in forwards}.plate b{display:block;font:italic 800 22px Georgia,serif}.plate small{font-size:12px}@keyframes plate{0%{opacity:0}12%,72%{opacity:1}100%{opacity:0}}
+#film .later{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:8px;flex:none;width:40px;height:40px;padding:0;opacity:.9}
+.talk{position:relative;display:flex;flex-direction:column;gap:8px;width:min(100% - 16px,740px);margin:0 auto;padding-bottom:calc(10px + var(--foot))}
+.opts{display:flex;flex-direction:column;gap:6px}.opts button{white-space:normal;text-align:left;border-radius:16px;padding:10px 14px;font-size:14px;line-height:1.3;box-shadow:0 3px 12px #0004}
+.box{display:flex;gap:10px;align-items:flex-start;min-height:96px;box-sizing:border-box;padding:12px 14px;border:3px solid var(--line);border-radius:20px;background:var(--note);color:var(--note-ink);text-align:left;box-shadow:0 4px 18px #0006}
+.box .w{flex:1;min-width:0}.box p{margin:0 0 4px}.box .old{font-size:12px;opacity:.6}.box .by b{font:italic 800 17px Georgia,serif}.box .by i{font-size:12px;opacity:.8}.box .now{font-size:16px;line-height:1.4}
+.mug{flex:none;width:64px;height:64px;border-radius:16px;border:2px solid var(--soft);object-fit:cover}.box .go{align-self:flex-end;animation:nudge .9s ease-in-out infinite alternate}@keyframes nudge{to{translate:4px 0}}
+@media(min-width:700px){.box{min-height:120px;padding:16px 20px}.box .now{font-size:19px}.opts button{font-size:16px;padding:12px 18px}.mug{width:88px;height:88px}}
+/* ---- reading on a phone (PixiePage, chat, calendar): her picture makes way for a slim bar with the time and the doors */
+@media(max-width:699px){.read #stage{flex:none;height:50px;display:flex;align-items:center;gap:6px;padding:0 6px;border-width:2px;border-radius:16px;container-type:normal}.read #doll{display:none}
+.read .side{position:static;flex-flow:row;gap:5px}.read .side button{flex:none;height:36px}.read #wears{order:2}.read #wears .door{width:40px;padding:0;justify-content:center;font-size:0}
+.read #stage::after{position:static;order:1;flex:1;max-width:none;min-width:0;padding:4px 8px;font-size:11px;box-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.read #closet{flex:1;height:auto}.read #grip{height:10px;pointer-events:none}.read #grip::before{display:none}}
+/* things that fold away, and her scrapbook */
+details{margin:6px 0 0}summary{cursor:pointer;font:var(--font);font-size:12px;padding:6px 2px}details.card summary{font-size:14px}
+.mem{position:relative;min-height:64px;padding-left:82px}.mem .shot{position:absolute;left:8px;top:9px;width:64px;height:64px;border:2px solid var(--line);border-radius:12px;display:grid;place-items:center;overflow:hidden}.mem.locked{padding-left:10px;min-height:0;opacity:.6;border-style:dashed}
+@media(min-width:1000px) and (min-height:700px){#page{font-size:16px;padding:12px 16px}#page button{font-size:14px;min-height:40px}.hint,.field b,.line small,.top small{font-size:13px}#page h3{font-size:19px}#kinds button{font-size:14px;height:38px}}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 #stage.wait::after{content:'✨ Loading…';position:absolute;left:0;right:0;bottom:10px;font-size:13px}
 #news.new::after{content:'';position:absolute;right:-1px;top:-2px;width:11px;height:11px;border-radius:50%;background:#ff2f8e;border:2px solid #fff}
@@ -122,7 +144,7 @@ dialog h2{flex:1;margin:0;font:italic 800 21px Georgia,serif}dialog button{min-h
 .note p{margin:6px 0 10px}.note textarea{box-sizing:border-box;width:100%;height:68px;margin:8px 0;padding:8px;border:2px solid var(--soft);border-radius:12px;color:inherit;background:#fff;font:16px/1.3 monospace}
 .pair{display:flex;gap:8px}
 [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){#cast .in{animation:none}#closet,#stage canvas{transition:none}}
+@media(prefers-reduced-motion:reduce){#film .veil,.plate{animation-duration:.01s}.box .go{animation:none}#cast .in{animation:none}#closet,#stage canvas{transition:none}}
 /* iPad, computer or a phone on its side: the closet stands beside her at full height. Same width as SIDE in game.js. */
 @media(min-width:700px){
 body{max-width:none;display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) clamp(330px,44%,560px);column-gap:10px;padding-left:env(safe-area-inset-left,0)}
@@ -133,3 +155,9 @@ body{max-width:none;display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,
 @media(min-width:1000px) and (min-height:700px){#cats{gap:6px}#cats button{height:58px;font-size:13px}#cats svg{width:28px;height:28px}#items{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}}
 /* wide cards (her place, themes) sit two to a row beside her on an iPad */
 @media(min-width:700px){.life #items,#items:has(.theme){grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.cine #cast{justify-content:flex-start}
+#items button.now{grid-column:1/-1;aspect-ratio:auto;display:grid;justify-content:stretch;gap:2px;text-align:left;padding:9px 12px}.now b{font:var(--font);font-style:italic;font-size:15px}.now span{font-size:12px;opacity:.85}
+.leaf{background:repeating-linear-gradient(#fff0 0 23px,#f3b7d455 23px 24px),var(--card,#fff);line-height:24px}.leaf p{margin:0}
+.goal{margin:6px 0}.goal small{display:block;opacity:.7;padding-left:1.3em}.goal.done{opacity:.55;text-decoration:line-through}
+.year{text-align:center}.year>:nth-child(2){display:block;margin:6px auto;width:max-content;position:relative}.year .best{font:var(--font);font-style:italic;font-size:17px;margin:6px 0}.sig{position:relative;padding-left:60px;min-height:56px}.sig>:first-child{position:absolute;left:10px;top:9px}.sig p{margin:2px 0}.sig p:first-of-type{font-style:italic}
