@@ -505,6 +505,11 @@
   "aquarium": {
    "label": "Fish tank",
    "soon": true
+  },
+  "themes": {
+   "label": "Themes",
+   "go": "themes",
+   "icon": "M3 4h18v16H3zM5 6v9l4-4 3.500 3.500L15 12l4 4V6zM15.500 7a1.700 1.700 0 1 1 0 3.400 1.700 1.700 0 0 1 0-3.400z"
   }
  },
  "homes": {
@@ -514,6 +519,7 @@
    "things": [
     "closet",
     "vanity",
+    "themes",
     "computer",
     "phone",
     "bed",
@@ -531,6 +537,7 @@
    "things": [
     "closet",
     "vanity",
+    "themes",
     "computer",
     "phone",
     "bed",
@@ -548,6 +555,7 @@
    "things": [
     "closet",
     "vanity",
+    "themes",
     "computer",
     "phone",
     "bed",

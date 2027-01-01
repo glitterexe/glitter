@@ -1,5 +1,5 @@
 {
- "about": "Where she can go. areas: a part of the map and its spots, in order. spots: name, about, away = what someone’s away message says while they are there, bg = a painted placeholder until there is art (art: true = use places/<id>.webp instead), open = [morning, afternoon, evening, late night] if it ever closes, do = what she can do to pass the time there and what she might see, soon = not built yet. Who goes where is at in people.json; what happens there is in story/*.txt.",
+ "about": "Where she can go. areas: a part of the map and its spots, in order. spots: name, about, away = what someone’s away message says while they are there, bg = a painted placeholder until there is art (art: true = places/<id>.webp, made by place_art.py; pos = the part of the picture to keep in view when it is cropped, so she stands on the ground; dark = how much to dim a daytime picture in each part of the day), open = [morning, afternoon, evening, late night] if it ever closes, do = what she can do to pass the time there and what she might see, soon = not built yet. Who goes where is at in people.json; what happens there is in story/*.txt.",
  "areas": [
   {
    "id": "westbrook",
@@ -42,7 +42,15 @@
      "A chess game at the far table ends with a handshake and one very long silence.",
      "The fountain has exactly one rubber duck in it. Nobody knows who keeps replacing it."
     ]
-   }
+   },
+   "art": true,
+   "pos": "50% 72%",
+   "dark": [
+    0,
+    0,
+    0.34,
+    0.58
+   ]
   },
   "library": {
    "name": "Hargrove Library",
@@ -63,11 +71,13 @@
      "A cart of returns squeaks past. Every book on it is about chess.",
      "Somewhere above you, a person is trying extremely hard not to laugh."
     ]
-   }
+   },
+   "art": true,
+   "pos": "50% 74%"
   },
   "cafe": {
    "name": "The Sugar Cube Café",
-   "about": "Mismatched mugs, a chalkboard menu and a corner table that is somehow always taken.",
+   "about": "Neon, red booths, a disco ball and a corner table that is somehow always taken.",
    "away": "at the sugar cube. getting coffee",
    "open": [
     1,
@@ -84,7 +94,9 @@
      "Someone at the counter orders a hot chocolate with extra marshmallows, very quietly.",
      "The corner table opens up for exactly nine seconds."
     ]
-   }
+   },
+   "art": true,
+   "pos": "88% 100%"
   },
   "field": {
    "name": "Wolves Field",
@@ -99,22 +111,26 @@
      "Number eleven throws one that hangs in the air so long somebody claps.",
      "A coach yells a word you’re fairly sure is not a football term."
     ]
-   }
+   },
+   "art": true,
+   "pos": "76% 0%"
   },
   "lot": {
    "name": "Lot C",
-   "about": "The far parking lot. Cracked lines, one working streetlight, and a view of the whole sky.",
+   "about": "The far parking lot. Cracked lines, puddles, and a view of the whole sky.",
    "away": "in lot c. don’t ask",
    "bg": "repeating-linear-gradient(90deg,#fff0 0 70px,#ffffff55 70px 74px) bottom/100% 30% no-repeat,linear-gradient(#3b2f63,#c96a8f 50%,#f4a56b 58%,#3d3d48 58%,#2b2b33)",
    "do": {
     "label": "Sit on the curb for a while",
     "text": [
-     "The streetlight flickers twice and holds. Someone has drawn a tiny crown on it in marker.",
+     "A streetlight flickers twice and holds. Someone has drawn a tiny crown on the pillar in marker.",
      "A truck with a Wolves sticker idles by the exit for a long time, then leaves.",
      "You can hear a guitar from somewhere. Just four notes, over and over, getting better.",
      "The sky does the thing where it’s three colors at once."
     ]
-   }
+   },
+   "art": true,
+   "pos": "66% 100%"
   },
   "hall": {
    "name": "Whitmore Lecture Hall",

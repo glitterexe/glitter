@@ -100,10 +100,13 @@ function themeCard(t,on){const b=el('items','',()=>{Object.assign(room(),{theme:
 function icon(d){const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS(s.namespaceURI,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');p.setAttribute('d',d);p.setAttribute('fill-rule','evenodd');s.append(p);return s}
 // Trying a new piece on: its dot goes and it slides to its regular spot. If she already has it on, she keeps it on.
 function tap(c,id){const first=isNew(id);if(first){S.met.push(tag(id));slide=!matchMedia('(prefers-reduced-motion:reduce)').matches}if(first&&Object.values(S.fits[who]).includes(id))render();else wear(c,id)}
+// The theme cards, or the plain backdrops. The closet's Themes rack and the Themes button in her place both show these.
+function looks(kind){if(kind==='themes'){for(const t of THEMES)themeCard(t,t.id===dressed);const b=themeCard({name:SOON+'\ncoming soon ✨'});b.disabled=true}
+else BG.forEach((g,i)=>{const b=el('items',i===room().bg?'✓':'',()=>{room().bg=i;render()});b.style.background=g;b.setAttribute('aria-label',i?'Backdrop '+i:'The theme’s own backdrop')})}
 const spots=()=>new Map([...$('items').children].map(b=>[b.dataset.id,[b.offsetLeft,b.offsetTop]]));
 function render(){const life=Life.on&&!Beauty.on;if(!life)for(const id of news(cat))if(!S.peek.includes(tag(id)))S.peek.push(tag(id));Save.write(S);const from=slide&&spots();slide=false;
 const fit=S.fits[who],worn=Object.values(fit),kinds=$('kinds').scrollLeft,at=$('items').scrollTop,pg=$('page').scrollTop;
-for(const i of['dolls','acts','wears','cats','kinds','items','page'])$(i).replaceChildren();$('cast')?.remove();$('page').hidden=true;$('items').hidden=false;document.body.classList.toggle('life',life);
+for(const i of['dolls','acts','wears','cats','kinds','items','page'])$(i).replaceChildren();$('cast')?.remove();if(!life)$('stage').classList.remove('pair','crowd');$('page').hidden=true;$('items').hidden=false;document.body.classList.toggle('life',life);
 for(const n in DOLLS)el('dolls',DOLLS[n].name,()=>{who=n;render()},n===who);
 decorate();const drawn=layers(who,fit);$('stage').style.background=BG[room().bg];
 // Outside the closet and the vanity, her world has the screen: see life.js.
@@ -131,8 +134,7 @@ const tabs=Object.keys(CATS).filter(c=>!CATS[c]||CATS[c].length);$('cats').style
 for(const c of tabs){const b=el('cats',RACK[c].label||c,()=>{cat=c;kind='';if(size==='down')resize('mid');render()},c===cat);b.prepend(icon(RACK[c].icon));if(news(c).some(id=>!S.peek.includes(tag(id)))){b.classList.add('new');b.setAttribute('aria-label',b.textContent+', new')}}
 const filters=(K,G)=>{for(const g of G)el('kinds',g?K[g]:'All',()=>{kind=g;render()},g===kind)};
 if(cat==='Backdrop'){const K=RACK[cat].kinds;if(!K[kind])kind='themes';filters(K,Object.keys(K));
-if(kind==='themes'){for(const t of THEMES)themeCard(t,t.id===dressed);const b=themeCard({name:SOON+'\ncoming soon ✨'});b.disabled=true}
-else BG.forEach((g,i)=>{const b=el('items',i===room().bg?'✓':'',()=>{room().bg=i;render()});b.style.background=g;b.setAttribute('aria-label',i?'Backdrop '+i:'The theme’s own backdrop')})}
+looks(kind)}
 else if(cat==='Lookbook'){S.books[who].forEach((f,i)=>el('items','Look '+(i+1),()=>dress(f)));
 if(S.books[who].length)el('items','Delete last',()=>{S.books[who].pop();render()});else note('Tap ♡ beside her to keep a look.')}
 else{const{kinds:K={},soon={}}=RACK[cat],ids=shelf(cat),of=id=>ITEM[id].catalogGroup,G=Object.keys(K).filter(g=>soon[g]||ids.some(i=>of(i)===g));if(!G.includes(kind))kind='';
@@ -162,7 +164,7 @@ addEventListener('pointerup',end);addEventListener('pointercancel',end);
 pull.addEventListener('click',e=>{if(moved){moved=false;e.stopPropagation();e.preventDefault()}},true);
 $('grip').onclick=()=>resize({down:'mid',mid:'up',up:'mid'}[size])}
 const json=u=>fetch(u).then(r=>{if(!r.ok)throw u;return r.json()});
-Promise.all(['game.json','wardrobe.json','atlas.json','themes.json','beauty.json','beauty/faces.json','world.json','people.json','social.json','talk.json','story.json','places.json','scenes.json'].map(json)).then(([g,w,a,t,b,f,...life])=>{World.load(...life);THEMES=t.themes;SOON=t.soon;
+Promise.all(['game.json','wardrobe.json','atlas.json','themes.json','beauty.json','beauty/faces.json','beauty/shapes.json','world.json','people.json','social.json','talk.json','story.json','places.json','scenes.json'].map(json)).then(([g,w,a,t,b,f,own,...life])=>{World.load(...life);THEMES=t.themes;SOON=t.soon;
 for(const d of g.dolls)DOLLS[d.id]=d;for(const r of g.racks){RACK[r.id]=r;CATS[r.id]=[]}for(const t in g.tabs){RACK[t]=g.tabs[t];CATS[t]=null}BG=g.backdrops;
-ATLAS=a.atlases;SPR=a.sprites;Beauty.load(b,f);for(const i of w.items){ITEM[i.id]=i;(CATS[i.cat]??=[]).push(i.id)}
+ATLAS=a.atlases;SPR=a.sprites;Beauty.load(b,f,own);for(const i of w.items){ITEM[i.id]=i;(CATS[i.cat]??=[]).push(i.id)}
 S=Save.load(Object.keys(DOLLS));S.peek??=[];S.met??=Object.keys(ITEM).map(id=>Save.first?tag(id):id);World.start(Object.keys(DOLLS),who);Life.on=S.at!=='closet';if(World.W.scene){who=World.W.scene.g;Life.on=true;Life.tab='out'}resize('mid');render();App.start();new ResizeObserver(()=>{if(Beauty.close&&scene)paint(Beauty.frame())}).observe($('stage'))}).catch(e=>{console.error(e);$('stage').textContent='The wardrobe did not load. Please reopen the game.'});
