@@ -230,6 +230,10 @@
   "sorry": [
    "hey. that was mean of me. i’m sorry",
    "i’m sorry about before. really"
+  ],
+  "cheers": [
+   "{who} holds the glass up to you from across the room and doesn’t look away first.",
+   "{who} looks at the drink, then around, then at you. “…From her?”"
   ]
  },
  "moods": [

@@ -1,5 +1,5 @@
 {
- "about": "Where she can go. areas: a part of the map and its spots, in order. spots: name, about, away = what someone’s away message says while they are there, bg = a painted placeholder until there is art (art: true = places/<id>.webp, made by place_art.py; pos = the part of the picture to keep in view when it is cropped, so she stands on the ground; dark = how much to dim a daytime picture in each part of the day), open = [morning, afternoon, evening, late night] if it ever closes, wear = the look the place calls for (an occasion in world.json; people notice, see fit in world.js), do = what she can do to pass the time there and what she might see, soon = not built yet. Who goes where is at in people.json; what happens there is in story/*.txt. invite: a place she can only go when she has a plan there (a party); it is not on the map otherwise. with: what two people can do together there (label), how it goes (text, {who}), and the interests it suits (fits): if she has learned that they are into one of those, it goes better.",
+ "about": "Where she can go. areas: a part of the map and its spots, in order. spots: name, about, away = what someone’s away message says while they are there, bg = a painted placeholder until there is art (art: true = places/<id>.webp, made by place_art.py; pos = the part of the picture to keep in view when it is cropped, so she stands on the ground; dark = how much to dim a daytime picture in each part of the day), open = [morning, afternoon, evening, late night] if it ever closes, wear = the look the place calls for (an occasion in world.json; people notice, see fit in world.js), do = what she can do to pass the time there and what she might see, soon = not built yet. Who goes where is at in people.json; what happens there is in story/*.txt. invite: a place she can only go when she has a plan there (a party); it is not on the map otherwise. with: what two people can do together there (label), how it goes (text, {who}), and the interests it suits (fits): if she has learned that they are into one of those, it goes better. Rooms: a room is a spot with in (the place it belongs to); rooms on the place lists the ones she can walk between (tab = the button), seats says who sits where. to + enter + no = a door: the first line of enter that fits lets her through. menu = drinks (price in gems, zero = no alcohol, fx = effects, love = who likes being sent one, clue = may hide one). art can name another spot’s picture.",
  "areas": [
   {
    "id": "westbrook",
@@ -249,7 +249,7 @@
   },
   "velvet": {
    "name": "The Velvet Room",
-   "about": "A black door under a pink neon V. Red velvet to the ceiling, one disco ball, and a corner booth that is always taken.",
+   "about": "The dance floor glows, the disco ball does the work of ten, and everybody is looking at everybody.",
    "away": "at the velvet room. can’t hear u",
    "open": [
     0,
@@ -259,13 +259,13 @@
    ],
    "bg": "radial-gradient(circle at 50% 14%,#fff 0 2%,#ffd1f0 3%,#ff7ac800 11%),radial-gradient(circle,#ff9ad966 0 2px,#fff0 3px) 0 0/52px 52px,linear-gradient(#2a0620,#6e1245 46%,#a3195f 62%,#1c0416 62%,#3a0a2a)",
    "do": {
-    "label": "Watch the room from the bar",
+    "label": "Dance till the song ends",
     "text": [
+     "The floor lights up where you step. You start stepping on the beat, and then the beat starts waiting for you.",
+     "You dance with a girl you’ve never met like you’ve known her since fourth grade. You never get her name.",
      "The DJ plays the same song twice and everybody pretends it’s a remix.",
-     "A girl in a feather boa loses the boa, finds a better boa, and leaves with both.",
-     "Cruz crosses the whole floor without finishing a single conversation. Everybody he leaves looks pleased.",
-     "The man with the clipboard lets in a guy in a suit and turns away a guy in the same suit.",
-     "Somebody at the next table is telling a secret, loudly, to be heard over the music."
+     "Somebody makes a circle. Somebody pushes you into the circle. You do fine in the circle.",
+     "The disco ball catches your outfit and throws it all over the ceiling."
     ]
    },
    "with": {
@@ -284,7 +284,18 @@
      "family"
     ]
    },
-   "wear": "club"
+   "wear": "club",
+   "art": true,
+   "pos": "50% 60%",
+   "tab": "Dance floor",
+   "rooms": [
+    "velvet_bar",
+    "velvet_vip"
+   ],
+   "seats": {
+    "cruz": "velvet_lounge",
+    "tiff": "velvet_lounge"
+   }
   },
   "starlite": {
    "name": "Starlite Video",
@@ -317,7 +328,8 @@
    "bg": "radial-gradient(circle at 74% 16%,#fff7d6 0 4%,#fff7d600 12%),linear-gradient(#141338,#3b3a78 50%,#20365f 50%,#101c3a 84%,#6b4a32 84%)",
    "art": true,
    "pos": "45% 60%",
-   "wear": "party"
+   "wear": "party",
+   "in": "lake"
   },
   "lake_kitchen": {
    "name": "The Blakes’ kitchen",
@@ -326,7 +338,8 @@
    "bg": "repeating-linear-gradient(90deg,#f3e7da 0 58px,#e2d2c0 58px 60px) top/100% 52% no-repeat,linear-gradient(#f3e7da 52%,#b98d6a 52% 56%,#8a6a52 56%)",
    "art": true,
    "pos": "50% 60%",
-   "wear": "party"
+   "wear": "party",
+   "in": "lake"
   },
   "lake_den": {
    "name": "The den",
@@ -335,7 +348,8 @@
    "bg": "radial-gradient(circle at 20% 30%,#ffe9a8 0 2%,#ffe9a800 6%),radial-gradient(circle at 50% 24%,#ffc4e4 0 2%,#ffc4e400 6%),radial-gradient(circle at 80% 30%,#ffe9a8 0 2%,#ffe9a800 6%),linear-gradient(#5a2340,#8a3a5c 58%,#3a1a2c 58%)",
    "art": true,
    "pos": "35% 60%",
-   "wear": "party"
+   "wear": "party",
+   "in": "lake"
   },
   "gym": {
    "name": "The Westbrook gym",
@@ -353,7 +367,8 @@
    "bg": "radial-gradient(circle at 50% 18%,#fff 0 3%,#fff0 9%),radial-gradient(circle,#ffffffaa 0 2px,#fff0 3px) 0 0/46px 46px,linear-gradient(#2a2a66,#6a5aa8 62%,#c9a06a 62%,#8a6a44)",
    "art": true,
    "pos": "30% 50%",
-   "wear": "formal"
+   "wear": "formal",
+   "in": "gym"
   },
   "gym_stage": {
    "name": "The stage",
@@ -362,7 +377,8 @@
    "bg": "radial-gradient(circle at 50% 18%,#fff 0 3%,#fff0 9%),radial-gradient(circle,#ffffffaa 0 2px,#fff0 3px) 0 0/46px 46px,linear-gradient(#2a2a66,#6a5aa8 62%,#c9a06a 62%,#8a6a44)",
    "art": true,
    "pos": "70% 50%",
-   "wear": "formal"
+   "wear": "formal",
+   "in": "gym"
   },
   "gym_steps": {
    "name": "The gym steps",
@@ -371,7 +387,8 @@
    "bg": "radial-gradient(circle at 50% 18%,#fff 0 3%,#fff0 9%),radial-gradient(circle,#ffffffaa 0 2px,#fff0 3px) 0 0/46px 46px,linear-gradient(#2a2a66,#6a5aa8 62%,#c9a06a 62%,#8a6a44)",
    "art": true,
    "pos": "50% 50%",
-   "wear": "formal"
+   "wear": "formal",
+   "in": "gym"
   },
   "home": {
    "name": "Your place",
@@ -379,6 +396,218 @@
    "invite": true,
    "wear": "cozy",
    "bg": "radial-gradient(circle,#fff3b8 0 3px,#ffe9a000 6px) 0 7%/54px 38px repeat-x,radial-gradient(ellipse at 50% 100%,#ffffff55 0 30%,#fff0 60%),linear-gradient(#f7cfe6 0 66%,#fff7fb 66% 67.500%,#e2b08c 67.500% 100%)"
+  },
+  "velvet_bar": {
+   "in": "velvet",
+   "invite": true,
+   "art": true,
+   "wear": "club",
+   "bg": "radial-gradient(circle at 50% 14%,#fff 0 2%,#ffd1f0 3%,#ff7ac800 11%),radial-gradient(circle,#ff9ad966 0 2px,#fff0 3px) 0 0/52px 52px,linear-gradient(#2a0620,#6e1245 46%,#a3195f 62%,#1c0416 62%,#3a0a2a)",
+   "name": "The bar",
+   "tab": "The bar",
+   "about": "Chrome, pink light and a wall of bottles nobody can pronounce. The bartender remembers faces, not names.",
+   "pos": "42% 50%",
+   "do": {
+    "label": "Watch the room from the bar",
+    "text": [
+     "A girl in a feather boa loses the boa, finds a better boa, and leaves with both.",
+     "Cruz crosses the whole floor without finishing a single conversation. Everybody he leaves looks pleased.",
+     "The man with the clipboard lets in a guy in a suit and turns away a guy in the same suit.",
+     "Somebody at the next table is telling a secret, loudly, to be heard over the music.",
+     "The bartender polishes one glass the entire time you’re there. It was clean when she started."
+    ]
+   },
+   "menu": [
+    {
+     "id": "shirley",
+     "icon": "🍒",
+     "label": "Shirley Temple, extra cherries",
+     "price": 3,
+     "zero": true,
+     "text": [
+      "It comes with five cherries and no judgment. You eat the cherries first, like an adult.",
+      "The bartender slides it over. “Classic,” she says, and she means you."
+     ],
+     "fx": [
+      {
+       "rep": {
+        "sweet": 1
+       }
+      }
+     ],
+     "love": [
+      "cruz"
+     ]
+    },
+    {
+     "id": "rose",
+     "icon": "🌹",
+     "label": "The Velvet Rose",
+     "price": 6,
+     "text": [
+      "Pink, cold, with a petal floating on top. It tastes like being looked at from across a room.",
+      "There’s lipstick on the rim before you even pick it up. It’s painted on. It’s a whole thing here."
+     ],
+     "fx": [
+      {
+       "rep": {
+        "flirty": 1
+       }
+      }
+     ],
+     "love": [
+      "tiff"
+     ]
+    },
+    {
+     "id": "midnight",
+     "icon": "🖤",
+     "label": "After Midnight",
+     "price": 6,
+     "text": [
+      "Black as a phone screen, with one silver star at the bottom. You have to finish it to see the star.",
+      "It smokes. Nobody explains why it smokes. You hold it like you ordered it on purpose."
+     ],
+     "fx": [
+      {
+       "rep": {
+        "bold": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "disco",
+     "icon": "🪩",
+     "label": "Disco Nap",
+     "price": 5,
+     "zero": true,
+     "text": [
+      "Espresso, vanilla and edible glitter. You can hear colors, and they’re all pink.",
+      "“That’s three shots,” the bartender says, after you’ve finished it."
+     ],
+     "fx": [
+      {
+       "rep": {
+        "funny": 1
+       }
+      }
+     ],
+     "love": [
+      "tiff"
+     ]
+    },
+    {
+     "id": "bubbles",
+     "icon": "🫧",
+     "label": "Mystery bubbles",
+     "price": 4,
+     "zero": true,
+     "clue": true,
+     "text": [
+      "No label. The bartender writes something on the napkin, folds it, and sets your glass on top.",
+      "It changes color twice. The bartender watches your face the whole time, like she’s got money on it."
+     ],
+     "fx": [
+      {
+       "rep": {
+        "deep": 1
+       }
+      }
+     ]
+    },
+    {
+     "id": "water",
+     "icon": "💧",
+     "label": "Water, like you mean it",
+     "price": 0,
+     "zero": true,
+     "text": [
+      "You order water with so much confidence that the guy next to you orders one too.",
+      "It comes in a martini glass with an olive. The bartender winks. Nobody will ever know."
+     ],
+     "fx": [],
+     "love": [
+      "cruz"
+     ]
+    }
+   ]
+  },
+  "velvet_vip": {
+   "in": "velvet",
+   "invite": true,
+   "art": true,
+   "wear": "club",
+   "bg": "radial-gradient(circle at 50% 14%,#fff 0 2%,#ffd1f0 3%,#ff7ac800 11%),radial-gradient(circle,#ff9ad966 0 2px,#fff0 3px) 0 0/52px 52px,linear-gradient(#2a0620,#6e1245 46%,#a3195f 62%,#1c0416 62%,#3a0a2a)",
+   "name": "The VIP door",
+   "tab": "VIP lounge",
+   "about": "A rope, a pink neon V, and a man in a black suit who has never been surprised. Behind him: the good couches.",
+   "pos": "62% 50%",
+   "to": "velvet_lounge",
+   "enter": [
+    {
+     "if": {
+      "flag": [
+       "entourage@{g}"
+      ]
+     },
+     "text": "“Miss Vale’s table,” he says into his collar, and the rope is already open."
+    },
+    {
+     "if": {
+      "rel": [
+       "cruz",
+       "f",
+       16,
+       null
+      ]
+     },
+     "text": "“Cruz said you might come by,” he says. He doesn’t check the clipboard. That’s how you know."
+    },
+    {
+     "if": {
+      "dressed": "club"
+     },
+     "text": "He looks at your outfit for exactly one second. The rope comes off its hook."
+    }
+   ],
+   "no": "He looks at your outfit. He looks at the clipboard. “Not tonight,” he says, and he’s almost nice about it. Glam or dark gets you in, or knowing somebody does."
+  },
+  "velvet_lounge": {
+   "in": "velvet",
+   "invite": true,
+   "art": true,
+   "wear": "club",
+   "bg": "radial-gradient(circle at 50% 14%,#fff 0 2%,#ffd1f0 3%,#ff7ac800 11%),radial-gradient(circle,#ff9ad966 0 2px,#fff0 3px) 0 0/52px 52px,linear-gradient(#2a0620,#6e1245 46%,#a3195f 62%,#1c0416 62%,#3a0a2a)",
+   "name": "The VIP lounge",
+   "about": "Red velvet to the ceiling, a lamp like a skirt, and the corner booth that’s always taken. Cruz holds court here.",
+   "pos": "62% 60%",
+   "door": "velvet_vip",
+   "do": {
+    "label": "Sink into the velvet and listen",
+    "text": [
+     "Two booths over, somebody says a name, sees you, and says a different name.",
+     "Someone famous-ish walks through. Everybody works very hard at not looking.",
+     "The fur throw on the couch is worth more than your textbooks. You put your feet under it anyway.",
+     "The music’s quieter in here. That’s the real luxury. That, and the tiny olives."
+    ]
+   }
+  },
+  "velvet_office": {
+   "in": "velvet",
+   "invite": true,
+   "art": "velvet_lounge",
+   "wear": "club",
+   "bg": "radial-gradient(circle at 50% 14%,#fff 0 2%,#ffd1f0 3%,#ff7ac800 11%),radial-gradient(circle,#ff9ad966 0 2px,#fff0 3px) 0 0/52px 52px,linear-gradient(#2a0620,#6e1245 46%,#a3195f 62%,#1c0416 62%,#3a0a2a)",
+   "name": "The back office",
+   "about": "Staff only.",
+   "pos": "100% 0%",
+   "dark": [
+    0.55,
+    0.55,
+    0.55,
+    0.55
+   ]
   }
  }
 }

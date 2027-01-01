@@ -1,5 +1,5 @@
 {
- "about": "Who lives on PixiePage. Everyone here is an adult. romance: can fall for a girl. photo: their profile picture and pics: their photos, in people/<id>/ (people_art.py cuts them from the sheets). feels: can be hurt, confront her and unfriend her (needs confront lines in talk.json). nick: what friends call them. look: for anyone without their own art, a face and a hairstyle from the kit: {kit f or m, face 1-8, hair 1-12}. extra: a Lobby regular (she can restyle their hair). style: how good their outfits are, 0-100, and fits: posts outfits for style battles. doll: her character model once it exists (until then her photo is a placeholder). likes: how much each way of talking lands (1 = normal, above 1 = loves it, below 0 = hates it). pace: the trust they need before flirting feels okay. taste: outfit styles they love (see vibes in world.json). online: chance to be on in the morning, afternoon, evening, late night. chatty / talky: how often they post / comment. open: familiarity they need before adding a friend. interests: hide = familiarity before it shows on their page. bday: [month, day]. bonds: how two people feel about each other when the world starts: aff (affection), rom (romance), ten (tension); the world moves them from there. New person = an entry here plus their words in social.json and talk.json. at = the chance they are at each spot (places.json) in each part of the day, in order of preference; secret = spots they would rather nobody knew about. moods = how they can wake up: w = how often (wd = on certain weekdays), text = what she can tell once they are friends, tones = how much more or less each way of talking lands that day. gossip = posts about who was seen with whom. body = the full-body picture shown in scenes, made by body_art.py (\"\" = everywhere, or one for a spot). tall = how tall they stand next to the boys. faces = their expressions in scenes: one see-through strip, people/<id>/faces.webp (bust_art.py makes it, the round profile picture and these bodies), `across` in a row and named in order in `list`. A line in story/*.txt picks one: dex (low) [hurt]: words. Lines without one use `when`: how her last words landed (love = great, and he is falling for her; great, ok, bad, toofast), else sore (a lot unfinished between them), late (late at night), the mood he woke up in, or usual (or the first in the list). gifts = what they love to be given and what falls flat (gifts in world.json); anything that suits an interest of theirs goes over well. fans = followers to begin with; clout = how much a girl’s follower count draws them to her posts (+) or puts them off (-); rival = enters style battles often and takes losing badly; wary = {flag: how much less her kind words land once that flag is hers}. soft = nice to everyone, so being mean to them brings people out to defend them. hears = their page shows what people are saying about her.",
+ "about": "Who lives on PixiePage. Everyone here is an adult. romance: can fall for a girl. photo: their profile picture and pics: their photos, in people/<id>/ (people_art.py cuts them from the sheets). feels: can be hurt, confront her and unfriend her (needs confront lines in talk.json). nick: what friends call them. look: for anyone without their own art, a face and a hairstyle from the kit: {kit f or m, face 1-8, hair 1-12}. extra: a Lobby regular (she can restyle their hair). style: how good their outfits are, 0-100, and fits: posts outfits for style battles. doll: her character model once it exists (until then her photo is a placeholder). likes: how much each way of talking lands (1 = normal, above 1 = loves it, below 0 = hates it). pace: the trust they need before flirting feels okay. taste: outfit styles they love (see vibes in world.json). online: chance to be on in the morning, afternoon, evening, late night. chatty / talky: how often they post / comment. open: familiarity they need before adding a friend. interests: hide = familiarity before it shows on their page. bday: [month, day]. bonds: how two people feel about each other when the world starts: aff (affection), rom (romance), ten (tension); the world moves them from there. New person = an entry here plus their words in social.json and talk.json. at = the chance they are at each spot (places.json) in each part of the day, in order of preference; secret = spots they would rather nobody knew about. moods = how they can wake up: w = how often (wd = on certain weekdays), text = what she can tell once they are friends, tones = how much more or less each way of talking lands that day. gossip = posts about who was seen with whom. body = the full-body picture shown in scenes, made by body_art.py (\"\" = everywhere, or one for a spot). tall = how tall they stand next to the boys. faces = their expressions in scenes: one see-through strip, people/<id>/faces.webp (bust_art.py makes it, the round profile picture and these bodies), `across` in a row and named in order in `list`. A line in story/*.txt picks one: dex (low) [hurt]: words. Lines without one use `when`: how her last words landed (love = great, and he is falling for her; great, ok, bad, toofast), else sore (a lot unfinished between them), late (late at night), the mood he woke up in, or usual (or the first in the list). gifts = what they love to be given and what falls flat (gifts in world.json); anything that suits an interest of theirs goes over well. fans = followers to begin with; clout = how much a girl’s follower count draws them to her posts (+) or puts them off (-); rival = enters style battles often and takes losing badly; wary = {flag: how much less her kind words land once that flag is hers}. soft = nice to everyone, so being mean to them brings people out to defend them. hears = their page shows what people are saying about her. body = their full-body pictures: one for everywhere (\"\"), others for a place (its id, which also covers its rooms) or a day of the week (wd0 = Sunday). A list takes turns, a different one each day.",
  "people": {
   "pixie": {
    "name": "Pixie",
@@ -222,10 +222,7 @@
    },
    "body": {
     "": "body",
-    "gym": "formal",
-    "gym_lounge": "formal",
-    "gym_stage": "formal",
-    "gym_steps": "formal"
+    "gym": "formal"
    },
    "faces": {
     "across": 6,
@@ -413,10 +410,7 @@
    },
    "body": {
     "": "body",
-    "gym": "formal",
-    "gym_lounge": "formal",
-    "gym_stage": "formal",
-    "gym_steps": "formal"
+    "gym": "formal"
    },
    "faces": {
     "across": 6,
@@ -606,10 +600,7 @@
    "body": {
     "": "body",
     "field": "field",
-    "gym": "formal",
-    "gym_lounge": "formal",
-    "gym_stage": "formal",
-    "gym_steps": "formal"
+    "gym": "formal"
    },
    "faces": {
     "across": 6,
@@ -882,7 +873,21 @@
    "hears": true,
    "photo": "a",
    "body": {
-    "": "body"
+    "": [
+     "casual",
+     "prep",
+     "body"
+    ],
+    "wd0": "lounge",
+    "velvet": [
+     "body",
+     "night",
+     "venue",
+     "power",
+     "suit"
+    ],
+    "lake": "lounge",
+    "gym": "ball"
    },
    "tall": 1.02,
    "pics": [
@@ -892,7 +897,7 @@
     "p4"
    ],
    "faces": {
-    "across": 3,
+    "across": 6,
     "list": [
      "smug",
      "excited",
@@ -902,7 +907,10 @@
      "scheming",
      "innocent",
      "worried",
-     "calm"
+     "calm",
+     "whisper",
+     "sideeye",
+     "tongue"
     ],
     "when": {
      "usual": "calm",
@@ -911,7 +919,7 @@
      "ok": "smug",
      "bad": "annoyed",
      "toofast": "innocent",
-     "sore": "worried",
+     "sore": "sideeye",
      "late": "scheming"
     }
    }
@@ -1026,8 +1034,7 @@
    "photo": "a",
    "body": {
     "": "body",
-    "lake": "lace",
-    "lake_den": "lace"
+    "lake": "lace"
    },
    "tall": 0.95,
    "gifts": {

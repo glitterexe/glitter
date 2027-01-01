@@ -8,6 +8,13 @@ for(const e of W.cal)if(e.scene&&e.t===W.t&&e.state==='yes')W.at[e.who]=e.place}
 there(s){return this.ids.filter(n=>this.W.at[n]===s)},
 // She goes somewhere (nothing = home). Once each part of the day, a chance meeting may be waiting there.
 go(g,s){const me=this.W.me[g];if(this.spots[s]?.invite)s=null;me.at=s||null;if(s&&!me.been.includes(s))me.been.push(s);if(!s||this.W.scene||me.came===s+this.W.t)return;me.came=s+this.W.t;const c=this.open(g,s,'chance').find(i=>this.rnd()<(this.scenes[i].chance??.6));if(c)this.play(g,c)},
+// Rooms inside a place (in, rooms, seats, door in places.json): which one she is in, who is in it, and walking up to a door that not everybody gets through. Returns what she is told there.
+room(g){const me=this.W.me[g];return me.at&&this.spots[me.room]?.in===me.at?me.room:me.at},
+around(s,room){const seat=this.spots[s].seats||{};return this.there(s).filter(n=>!seat[n]||seat[n]===room)},
+knock(g,door){const d=this.spots[door],ok=d.enter.find(q=>this.test(q.if,{g}));if(ok)this.W.me[g].room=d.to;return ok?ok.text:d.no},
+// A drink from a menu, for herself or sent to someone in the building: one order each part of the day. It lands better if it is one they like (love).
+order(g,d,n){const W=this.W,me=W.me[g],ps=n&&this.P[n];if(me.sip===W.t||!this.spend(d.price))return'';me.sip=W.t;if(!n){this.run(d.fx,{g});return this.pick(d.text)+(d.clue?this.clue(g,me.at)||' The napkin says “ask again tomorrow.”':'')}
+const r=W.rel[g][n],hit=d.love?.includes(n);this.bump(r,{w:hit?5:3,f:2,a:ps.romance&&this.stage(g,n)?1:0});r.mem.drink=W.t;return this.fill(this.pick(this.lines[n]?.cheers||this.say.cheers),{g,who:n})+(hit?' ✧ That’s one of '+this.first(n)+'’s favorites.':'')},
 // Staying a while passes the time. Whoever is around gets a little more used to her.
 // Doing something together (with in places.json). It goes better when she remembers what they are into: that is what knowing someone is for.
 hang(g,n,s,date){const W=this.W,r=W.rel[g][n],A=this.spots[s].with,p=this.P[n],hit=p.interests.find(i=>A.fits.includes(i.id)&&r.know.includes(i.id)),L=this.lines[n]?.with?.[s];
@@ -15,7 +22,7 @@ r.mem.did=W.t;this.did(g,'together');this.met(g,n);this.bump(r,hit?{w:4,t:3,f:2,
 const t=this.fill(this.pick(A.text),{g,who:n})+(L?' “'+L[hit?1:0]+'”':'')+(hit?' ✧ You remembered '+this.first(n)+' is into '+this.interests[hit.id]+', and it showed.':'')+(hit||this.rnd()<.5?this.clue(g,n):'');if(!date){r.said.hang=r.said.irl=W.t;this.pass(g)}return t},
 // A clue for one of the Lobby's secret words (clue in world.json eggs and in the regulars' egg lines): found by lingering somewhere or from a friend, and kept in her diary.
 clue(g,src){const W=this.W,C=W.clues??={},e=this.hidden.find(e=>(e.at===src||e.from===src)&&C[e.id]==null&&W.eggs[e.id]==null);if(!e)return'';C[e.id]=W.t;this.note(g,'✎ A clue about the Lobby went in your diary',['room','diary','secrets']);return' '+e.clue},
-linger(g,s){this.did(g,'linger');for(const n of this.there(s))this.bump(this.W.rel[g][n],{f:1});this.pass(g);return this.pick(this.spots[s].do.text)+(this.rnd()<.6?this.clue(g,s):'')},
+linger(g,s,room=s){this.did(g,'linger');for(const n of this.there(s))this.bump(this.W.rel[g][n],{f:1});this.pass(g);return this.pick((this.spots[room].do||this.spots[s].do).text)+(this.rnd()<.6?this.clue(g,s):'')},
 // A choice said a certain way lands on whoever she is talking to just then: the person the scene is about if they are there, otherwise the first one in front of her.
 // A scene all three girls are in (shared) happens once, whoever is being played.
 // ---- replays: any scene with a title that one of the girls has lived through. Nothing in a replay counts, and whatever she was in the middle of (re: where she was, the scene she left) is there afterwards.
@@ -43,7 +50,7 @@ look(g,n,how){const F=this.P[n]?.faces?.when;return F?(how==='great'&&this.W.rel
 options(){const sc=this.W.scene,nd=this.scenes[sc.id].nodes[sc.at];return sc.i>=sc.lines.length-1?(nd.choices||[]).filter((o,i)=>!sc.picked?.includes(sc.at+'/'+i)&&this.test(o.if,{g:sc.g,who:sc.who})):[]},
 tap(){const sc=this.W.scene;if(!sc)return;if(sc.i<sc.lines.length-1)return void sc.i++;if(this.options().length)return;const to=this.way(this.scenes[sc.id].nodes[sc.at].go,{g:sc.g,who:sc.who});to?this.show(to):this.finish()},
 choice(o){const sc=this.W.scene,x={g:sc.g,who:sc.who,re:sc.re},nd=this.scenes[sc.id].nodes[sc.at];if(nd.limit){(sc.hub??={})[sc.at]=(sc.hub[sc.at]||0)+1;(sc.picked??=[]).push(sc.at+'/'+nd.choices.indexOf(o))}sc.said=o.text;const r=this.W.rel[sc.g][sc.who],small=this.scenes[sc.id].kind==='generic',first=!small||r.said.small!==this.day;if(small)r.said.small=this.day;sc.how=o.tone&&first&&!sc.re?this.react(sc.g,o.to||(sc.cast.includes(sc.who)||!this.P[sc.cast[0]]?sc.who:sc.cast[0]),o.tone):'';this.run(o.fx,x);const to=this.way(sc.how==='toofast'&&o.cold||o.go,x);to?this.show(to):this.finish()},
-finish(){const W=this.W,sc=W.scene;W.scene=null;if(sc.re){W.me[sc.g].at=sc.re.at||null;W.scene=sc.re.held||null;return}for(const i in this.mems)if(this.mems[i].saw===sc.id)this.hold(sc.g,i);if(this.spots[sc.place]?.invite)W.me[sc.g].at=null;for(const n of sc.cast){const r=W.rel[sc.g][n];if(!r)continue;this.met(sc.g,n);r.said.irl=W.t;this.bump(r,{f:2});if(!r.know.includes('@'+sc.place))r.know.push('@'+sc.place)}
+finish(){const W=this.W,sc=W.scene;W.scene=null;if(sc.re){W.me[sc.g].at=sc.re.at||null;W.scene=sc.re.held||null;return}for(const i in this.mems)if(this.mems[i].saw===sc.id)this.hold(sc.g,i);if(this.spots[sc.place]?.invite){const q=this.spots[sc.place].in,me=W.me[sc.g];me.at=q&&!this.spots[q].invite?q:null;me.room=this.spots[sc.place].door||this.spots[q]?.rooms?.includes(sc.place)?sc.place:null}for(const n of sc.cast){const r=W.rel[sc.g][n];if(!r)continue;this.met(sc.g,n);r.said.irl=W.t;this.bump(r,{f:2});if(!r.know.includes('@'+sc.place))r.know.push('@'+sc.place)}
 if(this.scenes[sc.id].kind==='date')this.seen(sc.g,sc.who,sc.place)},
 // A date is seen: anyone else there who likes her remembers it, and a gossip may post about it.
 seen(g,n,s){const W=this.W;for(const o of this.there(s))if(o!==n&&this.P[o].romance&&W.rel[g][o].a>=30){W.rel[g][o].mem.sawwith=W.t;this.bump(W.rel[g][o],{u:6})}

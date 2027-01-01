@@ -14,6 +14,8 @@ suited(fit){return Object.keys(this.occasionNames).filter(o=>this.right(fit,o))}
 // Right for an occasion: the style she mostly reads as suits it, or something she has on was made for it (ranges in world.json). The closet's filter asks the same of one piece.
 right(fit,o){return this.occasions[o].includes(this.top(fit))||Object.values(fit).some(i=>this.ranges[ITEM[i]?.line]?.for.includes(o))},
 code(s){return this.occasions[this.spots[s]?.wear]||[]},
+// What someone else turns up in (body in people.json): their look for this place, or the place a room is in, or this day of the week, or any day. A list takes turns, one a day.
+body(n,s){const B=this.P[n]?.body;if(!B)return'';const L=[].concat(B[s]||B[this.spots[s]?.in]||B['wd'+this.date().wd]||B['']);return L[this.day%L.length]},
 wearing(g){return this.vibes[this.top(S.fits[g])]?.name||'nothing special'},
 suits(g,s){const o=this.spots[s]?.wear;return!o||this.test({dressed:o},{g})},
 fit(g,n,s){const r=this.W.rel[g][n],me=this.W.me[g];if(!r||r.said.fit===this.day)return'';r.said.fit=this.day;const o=this.spots[s]?.wear,st=o?this.level(S.fits[g],{event:o}):-1,like=this.taste(n,S.fits[g]),v=(st>1?1:st?0:-1)+(like>=1?1:like<.45?-1:0);
