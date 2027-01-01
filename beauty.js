@@ -87,7 +87,7 @@ if(p==='presets'){const me=this.split(m,true),paint=this.split(m,false);for(cons
 const pill=(t,on,f)=>el('kinds',t,f,on).setAttribute('aria-pressed',!!on),all=this.group(p),cards=this.parts[p].cards;
 // Her features: a picture of each, and her own to go back to. Lip shape sits beside the lip colours.
 if(all.some(k=>this.parts[k].pick)&&all.length>1)for(const k of all){const on=(this.section||p)===k;pill(this.parts[k].pick?this.parts[k].cards:'Color',on,()=>{this.section=k;render()})}
-const go_=this.parts[this.section||p].pick?this.section||p:'';if(go_){const q=this.parts[go_],view=q.pick==='lips'?this.lip:q.pick==='eyes'?this.pair:this.eye;const{[go_]:_,...rest}=m;card('Her own',rest,!m[go_],()=>this.set(rest),view);for(const s in q.styles){const v={...rest,[go_]:{style:s}};card(q.styles[s].label,v,m[go_]?.style===s,()=>this.set(v),view)}return}
+const go_=this.parts[this.section||p]?.pick?this.section||p:'';if(go_){const q=this.parts[go_],view=q.pick==='lips'?this.lip:q.pick==='eyes'?this.pair:this.eye;const{[go_]:_,...rest}=m;card('Her own',rest,!m[go_],()=>this.set(rest),view);for(const s in q.styles){const v={...rest,[go_]:{style:s}};card(q.styles[s].label,v,m[go_]?.style===s,()=>this.set(v),view)}return}
 if(all.some(k=>this.parts[k].pick)&&!cards)App.make('i','',$('kinds'));
 // Shapes with pictures get a section each, and share one for colour.
 if(cards){const go=this.section||=p;for(const k of[...all,'color'])pill(this.parts[k]?.cards||'Color',go===k,()=>{this.section=k;render()});

@@ -14,7 +14,7 @@ World.tabs[t.go]?Life.open(t.go):Life.open('room',[].concat(t.go))},
 saves(g,box){const mk=Life.mk,L=Save.list(),free=L.includes(null),play=n=>{Save.write(S);this.sure=0;begin(n);App.banner('Game '+n+' is open ✧')};
 mk('p','hint','You can have '+Save.SLOTS+' games at once. Each one saves by itself and has its own story, gems and outfits.',box);
 L.forEach((s,i)=>{const n=i+1,now=n===Save.n,c=mk('section','card slotcard',0,box),W=s?.world,x=DOLLS[s?.who]?s.who:g;mk('h3',0,'Game '+n+(now?' · playing now':''),c);if(!s)return void mk('p','hint','Empty',c);
-mk('p',0,(W?World.date(W.t).text+' · '+(W.me[x]?.fans||0).toLocaleString('en-US')+' followers · '+W.gems+' 💎':'Day one')+' · '+Object.values(s.books||{}).flat().length+' saved looks',c);const r=mk('div','chips',0,c);
+mk('p',0,(W?World.date(W.t).text+' · '+(W.me[x]?.fans||0).toLocaleString('en-US')+' followers · '+W.gems+' 💎':'Day one')+' · '+(k=>k+' saved look'+(k===1?'':'s'))(Object.values(s.books||{}).flat().length),c);const r=mk('div','chips',0,c);
 if(this.sure===n){mk('span',0,'Delete this whole game? It can’t come back.',r);mk('button',0,'Yes, delete it',r,()=>{Save.drop(n);this.sure=0;render()});return void mk('button','on','Keep it',r,()=>{this.sure=0;render()})}
 if(!now){mk('button','on','Play ▸',r,()=>play(n));mk('button',0,'Delete',r,()=>{this.sure=n;render()})}else mk('span','hint','To delete this one, open another game first.',r)});
 const c=mk('section','card',0,box);mk('h3',0,'Start a new game ✧',c);if(!free)return void mk('p',0,'All '+Save.SLOTS+' games are in use. Delete one to start over.',c);
