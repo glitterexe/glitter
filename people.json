@@ -1033,8 +1033,20 @@
    },
    "photo": "a",
    "body": {
-    "": "body",
-    "lake": "lace"
+    "": [
+     "day",
+     "heiress",
+     "body"
+    ],
+    "wd0": "casual",
+    "velvet": [
+     "club",
+     "party",
+     "after",
+     "body"
+    ],
+    "lake": "lace",
+    "gym": "ball"
    },
    "tall": 0.95,
    "gifts": {
