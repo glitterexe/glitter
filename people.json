@@ -1,5 +1,5 @@
 {
- "about": "Who lives on PixiePage. Everyone here is an adult. romance: can fall for a girl. photo: their profile picture and pics: their photos, in people/<id>/ (people_art.py cuts them from the sheets). feels: can be hurt, confront her and unfriend her (needs confront lines in talk.json). nick: what friends call them. look: for anyone without their own art, a face and a hairstyle from the kit: {kit f or m, face 1-8, hair 1-12}. extra: a Lobby regular (she can restyle their hair). style: how good their outfits are, 0-100, and fits: posts outfits for style battles. doll: her character model once it exists (until then her photo is a placeholder). likes: how much each way of talking lands (1 = normal, above 1 = loves it, below 0 = hates it). pace: the trust they need before flirting feels okay. taste: outfit styles they love (see vibes in world.json). online: chance to be on in the morning, afternoon, evening, late night. chatty / talky: how often they post / comment. open: familiarity they need before adding a friend. interests: hide = familiarity before it shows on their page. bday: [month, day]. bonds: how two people feel about each other when the world starts: aff (affection), rom (romance), ten (tension); the world moves them from there. New person = an entry here plus their words in social.json and talk.json. at = the chance they are at each spot (places.json) in each part of the day, in order of preference; secret = spots they would rather nobody knew about. moods = how they can wake up: w = how often (wd = on certain weekdays), text = what she can tell once they are friends, tones = how much more or less each way of talking lands that day. gossip = posts about who was seen with whom. body = the full-body picture shown in scenes, made by body_art.py (\"\" = everywhere, or one for a spot). faces = their expressions in the dialogue box (people/<id>/face-<name>.webp, cut by body_art.py): the first one is the everyday face, and each other one shows when one of its words appears in how a line is said.",
+ "about": "Who lives on PixiePage. Everyone here is an adult. romance: can fall for a girl. photo: their profile picture and pics: their photos, in people/<id>/ (people_art.py cuts them from the sheets). feels: can be hurt, confront her and unfriend her (needs confront lines in talk.json). nick: what friends call them. look: for anyone without their own art, a face and a hairstyle from the kit: {kit f or m, face 1-8, hair 1-12}. extra: a Lobby regular (she can restyle their hair). style: how good their outfits are, 0-100, and fits: posts outfits for style battles. doll: her character model once it exists (until then her photo is a placeholder). likes: how much each way of talking lands (1 = normal, above 1 = loves it, below 0 = hates it). pace: the trust they need before flirting feels okay. taste: outfit styles they love (see vibes in world.json). online: chance to be on in the morning, afternoon, evening, late night. chatty / talky: how often they post / comment. open: familiarity they need before adding a friend. interests: hide = familiarity before it shows on their page. bday: [month, day]. bonds: how two people feel about each other when the world starts: aff (affection), rom (romance), ten (tension); the world moves them from there. New person = an entry here plus their words in social.json and talk.json. at = the chance they are at each spot (places.json) in each part of the day, in order of preference; secret = spots they would rather nobody knew about. moods = how they can wake up: w = how often (wd = on certain weekdays), text = what she can tell once they are friends, tones = how much more or less each way of talking lands that day. gossip = posts about who was seen with whom. body = the full-body picture shown in scenes, made by body_art.py (\"\" = everywhere, or one for a spot). tall = how tall they stand next to the boys. faces = their expressions in scenes: one see-through strip, people/<id>/faces.webp (bust_art.py makes it, the round profile picture and these bodies), `across` in a row and named in order in `list`. A line in story/*.txt picks one: dex (low) [hurt]: words. Lines without one use `when`: how her last words landed (love = great, and he is falling for her; great, ok, bad, toofast), else sore (a lot unfinished between them), late (late at night), the mood he woke up in, or usual (or the first in the list). gifts = what they love to be given and what falls flat (gifts in world.json); anything that suits an interest of theirs goes over well. fans = followers to begin with; clout = how much a girl’s follower count draws them to her posts (+) or puts them off (-); rival = enters style battles often and takes losing badly; wary = {flag: how much less her kind words land once that flag is hers}. soft = nice to everyone, so being mean to them brings people out to defend them. hears = their page shows what people are saying about her.",
  "people": {
   "pixie": {
    "name": "Pixie",
@@ -70,7 +70,8 @@
    "open": 0,
    "judge": true,
    "page": true,
-   "doll": null
+   "doll": null,
+   "fans": 9400
   },
   "dex": {
    "name": "Dex Valentine",
@@ -220,30 +221,66 @@
     }
    },
    "body": {
-    "": "body"
+    "": "body",
+    "gym": "formal",
+    "gym_lounge": "formal",
+    "gym_stage": "formal",
+    "gym_steps": "formal"
    },
    "faces": {
-    "neutral": [],
-    "smirk": [
-     "smil",
+    "across": 6,
+    "list": [
+     "neutral",
+     "soft",
+     "happy",
+     "amused",
      "laugh",
-     "grin",
-     "pleased",
-     "amus",
-     "crooked",
-     "almost"
+     "tease",
+     "smug",
+     "skeptic",
+     "think",
+     "surprised",
+     "shock",
+     "fluster",
+     "embarrassed",
+     "worried",
+     "sad",
+     "tired",
+     "annoyed",
+     "angry",
+     "hurt",
+     "love",
+     "affection",
+     "determined",
+     "defensive",
+     "confused"
     ],
-    "annoyed": [
-     "flat",
-     "low",
-     "jaw",
-     "even",
-     "serious",
-     "shut",
-     "cold",
-     "quietly"
+    "when": {
+     "love": "love",
+     "great": "amused",
+     "ok": "soft",
+     "bad": "annoyed",
+     "toofast": "skeptic",
+     "restless": "skeptic",
+     "raw": "sad",
+     "wired": "happy",
+     "sore": "annoyed",
+     "late": "tired"
+    }
+   },
+   "gifts": {
+    "love": [
+     "strings",
+     "horror",
+     "keychain"
+    ],
+    "no": [
+     "plush",
+     "rose"
     ]
-   }
+   },
+   "fans": 330,
+   "clout": -0.3
   },
   "marshall": {
    "name": "Marshall Valentine",
@@ -375,43 +412,56 @@
     }
    },
    "body": {
-    "": "body"
+    "": "body",
+    "gym": "formal",
+    "gym_lounge": "formal",
+    "gym_stage": "formal",
+    "gym_steps": "formal"
    },
    "faces": {
-    "neutral": [],
-    "amused": [
+    "across": 6,
+    "list": [
+     "neutral",
+     "soft",
      "laugh",
-     "smile",
-     "amus",
-     "dry"
+     "think",
+     "wry",
+     "surprised",
+     "shy",
+     "annoyed",
+     "overwhelmed",
+     "fond",
+     "lofty",
+     "tired"
     ],
-    "think": [
-     "paus",
-     "consider",
+    "when": {
+     "love": "fond",
+     "great": "soft",
+     "ok": "wry",
+     "bad": "annoyed",
+     "toofast": "shy",
+     "sore": "annoyed",
+     "late": "tired",
+     "wired": "overwhelmed",
+     "brittle": "shy"
+    }
+   },
+   "gifts": {
+    "love": [
      "pen",
-     "studying",
-     "adjust",
-     "precis"
+     "book",
+     "tea"
     ],
-    "stress": [
-     "fast",
-     "horrified",
-     "stiff",
-     "stand",
-     "white"
-    ],
-    "soft": [
-     "quiet",
-     "gentl",
-     "not looking",
-     "relieved",
-     "nodding",
-     "straighten"
-    ],
-    "away": [
-     "evenly",
-     "glasses"
+    "no": [
+     "plush",
+     "gloss"
     ]
+   },
+   "fans": 90,
+   "clout": -0.5,
+   "wary": {
+    "entourage": 0.75,
+    "bully": 0.55
    }
   },
   "ethan": {
@@ -555,11 +605,69 @@
    },
    "body": {
     "": "body",
-    "field": "field"
+    "field": "field",
+    "gym": "formal",
+    "gym_lounge": "formal",
+    "gym_stage": "formal",
+    "gym_steps": "formal"
    },
    "faces": {
-    "neutral": []
-   }
+    "across": 6,
+    "list": [
+     "startled",
+     "awkward",
+     "giggle",
+     "wink",
+     "brow",
+     "sideeye",
+     "jealous",
+     "hurt",
+     "sorry",
+     "guilty",
+     "defensive",
+     "frustrated",
+     "overwhelmed",
+     "relieved",
+     "proud",
+     "impressed",
+     "love",
+     "dreamy",
+     "sleepy",
+     "laugh",
+     "serious",
+     "smile",
+     "vulnerable",
+     "worried"
+    ],
+    "when": {
+     "usual": "smile",
+     "love": "love",
+     "great": "impressed",
+     "ok": "smile",
+     "bad": "hurt",
+     "toofast": "awkward",
+     "nervous": "worried",
+     "flat": "vulnerable",
+     "sore": "jealous",
+     "late": "sleepy"
+    }
+   },
+   "gifts": {
+    "love": [
+     "cocoa",
+     "photo",
+     "plush"
+    ],
+    "no": [
+     "horror"
+    ]
+   },
+   "fans": 540,
+   "clout": 0.3,
+   "wary": {
+    "bully": 0.75
+   },
+   "soft": true
   },
   "julian": {
    "name": "Julian Park",
@@ -635,6 +743,20 @@
      0.3,
      0
     ]
+   },
+   "gifts": {
+    "love": [
+     "film",
+     "photo",
+     "horror"
+    ],
+    "no": [
+     "gloss"
+    ]
+   },
+   "fans": 190,
+   "wary": {
+    "bully": 0.85
    }
   },
   "cruz": {
@@ -705,17 +827,30 @@
     "courtyard": [
      0,
      0.4,
-     0.4,
-     0.2
-    ],
-    "lot": [
-     0,
-     0,
      0.2,
-     0.4
+     0
+    ],
+    "velvet": [
+     0,
+     0,
+     0.65,
+     0.85
     ]
    },
-   "gossip": true
+   "gossip": true,
+   "gifts": {
+    "love": [
+     "snowglobe",
+     "perfume",
+     "rose"
+    ],
+    "no": [
+     "book"
+    ]
+   },
+   "fans": 860,
+   "clout": 0.8,
+   "hears": true
   },
   "tiff": {
    "name": "Tiffany Vale",
@@ -775,12 +910,7 @@
    },
    "doll": null,
    "feels": true,
-   "look": {
-    "kit": "f",
-    "face": 5,
-    "hair": 2
-   },
-   "style": 90,
+   "style": 97,
    "fits": true,
    "at": {
     "cafe": [
@@ -794,9 +924,67 @@
      0.3,
      0.2,
      0
+    ],
+    "velvet": [
+     0,
+     0,
+     0.25,
+     0.35
     ]
    },
-   "gossip": true
+   "gossip": true,
+   "faces": {
+    "across": 6,
+    "list": [
+     "neutral",
+     "smirk",
+     "laugh",
+     "flirty",
+     "surprised",
+     "amused",
+     "annoyed",
+     "judging",
+     "bored",
+     "excited",
+     "think",
+     "sassy"
+    ],
+    "when": {
+     "love": "excited",
+     "great": "amused",
+     "ok": "smirk",
+     "bad": "annoyed",
+     "toofast": "judging",
+     "sore": "judging",
+     "late": "bored"
+    }
+   },
+   "photo": "a",
+   "body": {
+    "": "body",
+    "lake": "lace",
+    "lake_den": "lace"
+   },
+   "tall": 0.95,
+   "gifts": {
+    "love": [
+     "thread",
+     "gloss",
+     "perfume"
+    ],
+    "no": [
+     "cocoa",
+     "frog"
+    ]
+   },
+   "pics": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "fans": 1480,
+   "clout": 0.3,
+   "rival": true
   },
   "nori": {
    "name": "Nori Tanaka",
@@ -854,11 +1042,6 @@
    ],
    "doll": null,
    "feels": true,
-   "look": {
-    "kit": "f",
-    "face": 6,
-    "hair": 8
-   },
    "style": 66,
    "fits": true,
    "at": {
@@ -874,7 +1057,55 @@
      0,
      0
     ]
-   }
+   },
+   "faces": {
+    "across": 6,
+    "list": [
+     "shy",
+     "happy",
+     "fluster",
+     "ramble",
+     "focused",
+     "curious"
+    ],
+    "when": {
+     "usual": "curious",
+     "love": "fluster",
+     "great": "happy",
+     "ok": "curious",
+     "bad": "shy",
+     "toofast": "fluster",
+     "sore": "shy",
+     "late": "shy"
+    }
+   },
+   "photo": "a",
+   "body": {
+    "": "body"
+   },
+   "tall": 0.9,
+   "gifts": {
+    "love": [
+     "frog",
+     "pen",
+     "plush"
+    ],
+    "no": [
+     "horror"
+    ]
+   },
+   "pics": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "fans": 160,
+   "clout": 0.2,
+   "wary": {
+    "entourage": 0.8,
+    "bully": 0.5
+   },
+   "soft": true
   },
   "mika": {
    "name": "Mika Reyes",
@@ -930,11 +1161,6 @@
    ],
    "doll": null,
    "feels": true,
-   "look": {
-    "kit": "f",
-    "face": 3,
-    "hair": 10
-   },
    "style": 62,
    "fits": true,
    "at": {
@@ -950,6 +1176,57 @@
      0.2,
      0
     ]
+   },
+   "faces": {
+    "across": 6,
+    "list": [
+     "neutral",
+     "smirk",
+     "laugh",
+     "focused",
+     "annoyed",
+     "skeptic",
+     "surprised",
+     "flirty",
+     "bored",
+     "think",
+     "rival",
+     "soft"
+    ],
+    "when": {
+     "love": "soft",
+     "great": "laugh",
+     "ok": "smirk",
+     "bad": "annoyed",
+     "toofast": "skeptic",
+     "sore": "rival",
+     "late": "bored"
+    }
+   },
+   "photo": "a",
+   "body": {
+    "": "body"
+   },
+   "tall": 0.95,
+   "gifts": {
+    "love": [
+     "sticks",
+     "strings",
+     "keychain"
+    ],
+    "no": [
+     "perfume"
+    ]
+   },
+   "pics": [
+    "p1",
+    "p2"
+   ],
+   "fans": 270,
+   "clout": -0.2,
+   "wary": {
+    "entourage": 0.85,
+    "bully": 0.85
    }
   },
   "theo": {
@@ -1010,7 +1287,13 @@
     "kit": "m",
     "face": 7,
     "hair": 7
-   }
+   },
+   "fans": 410,
+   "clout": 0.1,
+   "wary": {
+    "bully": 0.7
+   },
+   "soft": true
   },
   "coco": {
    "name": "Coco",
@@ -1043,7 +1326,10 @@
    "open": 0,
    "style": 50,
    "fits": true,
-   "doll": null
+   "doll": null,
+   "fans": 70,
+   "clout": 0.6,
+   "soft": true
   },
   "wren": {
    "name": "Wren",
@@ -1076,7 +1362,8 @@
    "open": 0,
    "style": 46,
    "fits": true,
-   "doll": null
+   "doll": null,
+   "fans": 40
   },
   "opal": {
    "name": "Opal",
@@ -1109,7 +1396,9 @@
    "open": 0,
    "style": 52,
    "fits": true,
-   "doll": null
+   "doll": null,
+   "fans": 120,
+   "clout": 0.4
   },
   "violet": {
    "name": "Violet",
@@ -1142,7 +1431,9 @@
    "open": 0,
    "style": 55,
    "fits": true,
-   "doll": null
+   "doll": null,
+   "fans": 66,
+   "clout": 0.2
   },
   "bash": {
    "name": "Bash",
@@ -1173,7 +1464,9 @@
    "chatty": 0.1,
    "talky": 0.3,
    "open": 0,
-   "doll": null
+   "doll": null,
+   "fans": 31,
+   "clout": 0.5
   },
   "kev": {
    "name": "Kev",
@@ -1204,7 +1497,9 @@
    "chatty": 0.1,
    "talky": 0.3,
    "open": 0,
-   "doll": null
+   "doll": null,
+   "fans": 45,
+   "clout": 0.3
   },
   "milo": {
    "name": "Milo",
@@ -1235,7 +1530,8 @@
    "chatty": 0.1,
    "talky": 0.3,
    "open": 0,
-   "doll": null
+   "doll": null,
+   "fans": 13
   },
   "gus": {
    "name": "Gus",
@@ -1266,7 +1562,9 @@
    "chatty": 0.1,
    "talky": 0.3,
    "open": 0,
-   "doll": null
+   "doll": null,
+   "fans": 58,
+   "clout": 0.1
   },
   "whispers": {
    "age": 0,
@@ -1290,7 +1588,8 @@
    ],
    "chatty": 0.3,
    "talky": 0,
-   "page": true
+   "page": true,
+   "hears": true
   }
  },
  "bonds": [
@@ -1299,7 +1598,8 @@
    "mika",
    {
     "aff": 70,
-    "ten": 15
+    "ten": 15,
+    "rom": 25
    }
   ],
   [
@@ -1328,7 +1628,8 @@
    "julian",
    "nori",
    {
-    "aff": 65
+    "aff": 65,
+    "rom": 35
    }
   ],
   [
@@ -1392,14 +1693,6 @@
    "nori",
    {
     "aff": 40
-   }
-  ],
-  [
-   "nori",
-   "mika",
-   {
-    "aff": 55,
-    "rom": 35
    }
   ],
   [
@@ -1496,6 +1789,13 @@
    "mika",
    {
     "aff": 40
+   }
+  ],
+  [
+   "nori",
+   "mika",
+   {
+    "aff": 60
    }
   ]
  ]

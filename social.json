@@ -1,5 +1,5 @@
 {
- "about": "What people post on PixiePage. status: their own updates, used one by one in a random order (a line may have its own if, like the ones in story.json). away: their away messages. comment: what they write under a post. nice = they like the person, tease = friendly, shade = tension, flirt = sparks, love = an outfit in their taste. {name} = whose post it is. A status may have pic = one of their photos. fit: what they write with an outfit post; battle: what they say when they lost or won a style battle. reply: what they answer when she comments: great = it landed, ok, bad = it hurt, cold = she flirted too soon. spotted: what a gossip posts after she is seen on a date ({me}, {who}, {place}).",
+ "about": "What people post on PixiePage. status: their own updates, used one by one in a random order (a line may have its own if, like the ones in story.json). away: their away messages. comment: what they write under a post. nice = they like the person, tease = friendly, shade = tension, flirt = sparks, love = an outfit in their taste. {name} = whose post it is. A status may have pic = one of their photos. fit: what they write with an outfit post; battle: what they say when they lost or won a style battle. reply: what they answer when she comments: great = it landed, ok, bad = it hurt, cold = she flirted too soon. spotted: what a gossip posts after she is seen on a date ({me}, {who}, {place}). comment pools also: snark (a rival picking at her outfit posts), pet (the same rival once she is in her entourage), famous (used now and then once she has a following). sore = what a rival posts after losing a style battle. battle.X.bow = when she lets them win. reply: sweet, funny, flirty, bold, shady, mean, sorry and ask answer the way she said it; about = subjects (on = words) they have their own answer for, nice or mean; great/ok/bad/cold are the fallbacks and what they say in person. hear: words that decide how a typed comment lands. defend, stir and cheer: who steps in when she is mean. word: what people say about her (shown on pages with hears).",
  "status": {
   "pixie": [
    "✧ welcome to all the new faces on PixiePage! be nice or be gone ✧",
@@ -114,7 +114,8 @@
    "pixel art of the day: a tiny strawberry. her name is Strawberry",
    "saw Static Kiss practice thru the garage door. the drummer is so cool. anyway",
    "it’s raining and i have tea and nowhere to be ✧",
-   "if u ever want a custom layout just ask. i mean it. please ask"
+   "if u ever want a custom layout just ask. i mean it. please ask",
+   "the wind blew my hair in slow motion for like 20 seconds and there were flower petals. it’s january?? anyway good morning ♡"
   ],
   "mika": [
    "delivered 31 packages on a bike today. my legs are a weapon",
@@ -175,7 +176,7 @@
    },
    "mom’s sunday dinner > everything. bringing half the o-line. sorry mom",
    "coach says ‘leaders eat last’. coach has never seen the o-line eat",
-   "sometimes i drive past the old street just 2 see if the treehouse is still up. it is",
+   "sometimes i drive past the old street just 2 look at it. the mailbox is still dented. that was me",
    "thanks 4 all the messages. i read them all. i’m bad at replying. working on it"
   ],
   "marshall": [
@@ -272,6 +273,18 @@
    },
    {
     "text": "overheard in lot c: “it’s not a tambourine band.” “it could be.” developing story",
+    "if": {
+     "flag": [
+      "whispers_on"
+     ],
+     "no": [
+      "whispers_end",
+      "whispers_kind"
+     ]
+    }
+   },
+   {
+    "text": "seen at lot c: a certain guitarist walking his drummer 2 her van. again. just friends, we’re sure ✧",
     "if": {
      "flag": [
       "whispers_on"
@@ -504,6 +517,15 @@
    "love": [
     "...ok who let u look like that",
     "that fit goes hard. don’t let it go 2 ur head"
+   ],
+   "famous": [
+    "oh look. it’s miss popular",
+    "do i need a wristband 2 comment here now",
+    "ur getting famous. gross. (nice pic)"
+   ],
+   "bully": [
+    "there she is. public enemy #1",
+    "villain era looks good on u"
    ]
   },
   "julian": {
@@ -526,6 +548,9 @@
    "love": [
     "That’s a costume design award, actually.",
     "The framing, the colors. Fine. It’s good. It’s very good."
+   ],
+   "bully": [
+    "Every story needs an antagonist. Good costume."
    ]
   },
   "cruz": {
@@ -548,6 +573,14 @@
    "love": [
     "VIP. no line. no cover. that outfit gets u in anywhere",
     "ok gorgeous we see u"
+   ],
+   "famous": [
+    "numbers look good on u ;)",
+    "i knew u before the comments section did. remember that",
+    "every promoter in this city just asked me who u are"
+   ],
+   "bully": [
+    "the whole campus is talking & u look like THIS. perfect timing"
    ]
   },
   "tiff": {
@@ -566,6 +599,28 @@
    "love": [
     "...who told u about that combo. it’s good. i’m mad",
     "ok that’s a LOOK. i said what i said"
+   ],
+   "snark": [
+    "oh we’re doing THAT skirt. ok!",
+    "it’s giving “got dressed in the car” ✧",
+    "brave. i mean that in the bad way",
+    "i’d have gone with shoes that match. but i’m me",
+    "cute!! for a tuesday"
+   ],
+   "pet": [
+    "that’s my girl. (the earrings are wrong. fix it before lunch)",
+    "see what happens when u listen 2 me ✧",
+    "ok who taught u that. it was me. ur welcome",
+    "approved. barely. sit with us"
+   ],
+   "famous": [
+    "enjoy the numbers babe. they’re fickle ✧",
+    "oh she has FANS now",
+    "i remember when this page had 12 followers. i was one. as research"
+   ],
+   "bully": [
+    "ignore the haters. i used 2 be one of urs",
+    "ppl only talk abt ppl worth talking abt babe"
    ]
   },
   "nori": {
@@ -588,6 +643,14 @@
    "love": [
     "CAN I DRAW THIS OUTFIT. pls",
     "the colors!!! saving this 4 reference ♡"
+   ],
+   "famous": [
+    "so many hearts!! u deserve all of them ♡",
+    "i’m going 2 say i knew u when"
+   ],
+   "bully": [
+    "cute top",
+    "looks nice. (is it ok if i comment)"
    ]
   },
   "mika": {
@@ -610,6 +673,12 @@
    "love": [
     "that outfit could start a mosh pit. respect",
     "ok u look SICK"
+   ],
+   "famous": [
+    "don’t let it go 2 ur head. (it’s a good pic)"
+   ],
+   "bully": [
+    "nice fit. shame abt the comments section"
    ]
   },
   "theo": {
@@ -632,6 +701,9 @@
    "love": [
     "that look has a soundtrack. something with strings.",
     "effortless. really."
+   ],
+   "bully": [
+    "you look well. be well, too."
    ]
   },
   "ethan": {
@@ -654,6 +726,15 @@
    "love": [
     "WOW. ok. who is this and what did you do with the kid from down the street",
     "you look amazing. like, seriously"
+   ],
+   "famous": [
+    "FAMOUS GIRL!! remember us",
+    "coach asked if i know u. i said “kind of” like an idiot",
+    "ur page is blowing up!! proud of u"
+   ],
+   "bully": [
+    "haha who’s in trouble today",
+    "cute!! be nice 2 ppl tho ok?"
    ]
   },
   "marshall": {
@@ -676,6 +757,14 @@
    "love": [
     "Objectively, that is a very good outfit. I’m being objective.",
     "Composition, palette, confidence. Full marks."
+   ],
+   "famous": [
+    "I liked this before the other four hundred people did. For the record.",
+    "Your comment section has become a small city. I preferred the village."
+   ],
+   "bully": [
+    "The outfit is kinder than its owner has been lately.",
+    "Well dressed. I have other notes."
    ]
   },
   "whispers": {
@@ -685,6 +774,11 @@
    "love": [
     "✧ FEATURED LOOK ✧ this is the trend done right",
     "✧ GLOSS PICK ✧ everyone take notes"
+   ]
+  },
+  "coco": {
+   "bully": [
+    "pls don’t yell at gerald. cute shoes"
    ]
   }
  },
@@ -703,6 +797,16 @@
    ],
    "cold": [
     "married 2 the server!! ✧"
+   ],
+   "sweet": [
+    "✧ ur getting a gold star on ur page ✧"
+   ],
+   "mean": [
+    "hey. be nice or be gone. i built this place & i can un-build ur cursor",
+    "✧ this is ur one warning ✧"
+   ],
+   "shady": [
+    "i saw that ✧"
    ]
   },
   "gloss": {
@@ -717,6 +821,15 @@
    ],
    "cold": [
     "we are a magazine"
+   ],
+   "sweet": [
+    "✧ the editors blush ✧"
+   ],
+   "mean": [
+    "the editors have seen this. the editors remember"
+   ],
+   "shady": [
+    "✧ noted. filed. cross-referenced ✧"
    ]
   },
   "dex": {
@@ -735,6 +848,79 @@
    "cold": [
     "easy, tiger",
     "lol. slow down"
+   ],
+   "sweet": [
+    "gross. thx",
+    "don’t be nice 2 me i won’t know what 2 do w my hands",
+    "…ok. that was cool of u. shut up"
+   ],
+   "funny": [
+    "ok that’s good",
+    "i exhaled thru my nose. that’s the highest award i give"
+   ],
+   "flirty": [
+    "…",
+    "careful. i’ll write a song abt it & it’ll be bad"
+   ],
+   "bold": [
+    "finally. someone with a spine",
+    "ok trouble. i see u"
+   ],
+   "shady": [
+    "ha. ok that was mean. do another one",
+    "wow. right in the bad decisions",
+    "u been practicing that in the mirror or"
+   ],
+   "mean": [
+    "ok. that one landed. nice aim",
+    "damn. did i run over ur dog",
+    "cool. i’ve had worse from my own brother. b4 breakfast"
+   ],
+   "sorry": [
+    "it’s whatever. i’ve said worse 2 the amp",
+    "we’re good. don’t make it a thing"
+   ],
+   "ask": [
+    "yeah. no. maybe. ask me at the lot",
+    "that’s a parking lot question"
+   ],
+   "about": [
+    {
+     "on": "band|guitar|song|lyric|static|music|amp",
+     "nice": [
+      "it’s getting there. come hear it b4 it’s good"
+     ],
+     "mean": [
+      "tell it 2 the 11 ppl who came. they paid $3"
+     ]
+    },
+    {
+     "on": "marshall|award|brother",
+     "nice": [
+      "he’s fine. don’t tell him i said fine"
+     ],
+     "mean": [
+      "only i get 2 say that abt him. just so we’re clear"
+     ]
+    },
+    {
+     "on": "deck|skate|board|bad decisions",
+     "nice": [
+      "she’s a beauty right. i’m gonna eat it so hard"
+     ],
+     "mean": [
+      "the board has more friends than both of us"
+     ]
+    },
+    {
+     "on": "horror|movie|3am|text me",
+     "nice": [
+      "bring nothing. bring fries"
+     ],
+     "mean": [
+      "go 2 bed"
+     ]
+    }
    ]
   },
   "marshall": {
@@ -753,6 +939,76 @@
    "cold": [
     "I’m… going to return to my book.",
     "That’s. Hm."
+   ],
+   "sweet": [
+    "That’s kind. I’m not sure what to do with it, but I’m keeping it.",
+    "Thank you. I read it twice, which I won’t be admitting elsewhere."
+   ],
+   "funny": [
+    "I laughed. In a library. There were consequences.",
+    "Annoyingly funny."
+   ],
+   "flirty": [
+    "I’m… going to need a moment and possibly a footnote.",
+    "That’s. Hm. Noted, with interest."
+   ],
+   "bold": [
+    "I disagree, and I’d like to do it in person.",
+    "Finally, a counterargument worth having."
+   ],
+   "shady": [
+    "I see we’ve skipped the argument and gone straight to the conclusion.",
+    "Dry. I’d respect it more with a citation."
+   ],
+   "mean": [
+    "I expected better from you. That’s a compliment, in the past tense.",
+    "That was childish. I think you know it was.",
+    "You’re too clever for that to be the best you had."
+   ],
+   "sorry": [
+    "Accepted. I’d rather you meant it than phrased it well, and I think you did."
+   ],
+   "ask": [
+    "A good question. My answer has three parts. Do you have a minute?",
+    "I don’t know. I find I don’t mind saying that to you."
+   ],
+   "about": [
+    {
+     "on": "book|read|karamazov|library|essay|word",
+     "nice": [
+      "You should read it. Then we should argue about it."
+     ],
+     "mean": [
+      "Mocking someone for reading. In public. Bold."
+     ]
+    },
+    {
+     "on": "chess|moves|trophy|bowl|first place|award",
+     "nice": [
+      "The trophy is truly hideous. I’ll show you sometime."
+     ],
+     "mean": [
+      "Thirty-one moves. You’d have lasted nine."
+     ]
+    },
+    {
+     "on": "rachmaninoff|piano|concerto|music",
+     "nice": [
+      "Second movement. Headphones. Lights off. Report back."
+     ],
+     "mean": [
+      "I’ll forgive you. Rachmaninoff may not."
+     ]
+    },
+    {
+     "on": "dex|brother|band",
+     "nice": [
+      "He’s better than he lets anyone say. Don’t tell him."
+     ],
+     "mean": [
+      "Leave him out of it, please."
+     ]
+    }
    ]
   },
   "ethan": {
@@ -771,6 +1027,68 @@
    "cold": [
     "haha whoa. um. hi",
     "ha. you’re funny"
+   ],
+   "sweet": [
+    "aw!! ok that made my whole practice",
+    "ur the best. i’m showing my mom"
+   ],
+   "funny": [
+    "HAHA ok i’m telling the whole team that one",
+    "i snorted gatorade. it hurt. worth it"
+   ],
+   "flirty": [
+    "haha. um. hi. hi!",
+    "ok now i’m smiling at my phone like an idiot & coach can see"
+   ],
+   "bold": [
+    "ok ok i hear u. (i don’t. but i respect it)",
+    "haha alright captain"
+   ],
+   "shady": [
+    "haha… wait was that a joke",
+    "ouch?? ok. walking it off"
+   ],
+   "mean": [
+    "hey. that’s kinda not like u",
+    "…did i do something?",
+    "ok. wow. i’m gonna assume ur having a bad day"
+   ],
+   "sorry": [
+    "already forgot it!! (i didn’t. but i will by lunch)",
+    "thank u 4 saying that. we’re good. promise"
+   ],
+   "ask": [
+    "ooh good question. no idea!! wanna find out",
+    "haha yes. wait what was the question"
+   ],
+   "about": [
+    {
+     "on": "wolves|game|win|football|practice|arm|team",
+     "nice": [
+      "come 2 the next one!! i’ll look 4 u. row 30"
+     ],
+     "mean": [
+      "ok i dropped ONE ball"
+     ]
+    },
+    {
+     "on": "hike|ridge|sunrise|lake",
+     "nice": [
+      "u should come next time! i bring good snacks & bad directions"
+     ],
+     "mean": [
+      "it’s just a hike :("
+     ]
+    },
+    {
+     "on": "dad|country club",
+     "nice": [
+      "yeah. he’s. a lot. thx 4 asking"
+     ],
+     "mean": [
+      "…let’s not do that one"
+     ]
+    }
    ]
   },
   "julian": {
@@ -788,6 +1106,45 @@
    ],
    "cold": [
     "I’m going to pretend I didn’t read that."
+   ],
+   "sweet": [
+    "That’s kind. I’ll be suspicious of it later.",
+    "Thank you. I’m putting that on the poster."
+   ],
+   "funny": [
+    "Five stars. Don’t get used to it.",
+    "Correct. Annoyingly."
+   ],
+   "flirty": [
+    "I’m going to pretend I didn’t read that. I read it four times."
+   ],
+   "bold": [
+    "A hot take. In MY comments. I’m thrilled."
+   ],
+   "shady": [
+    "The delivery was good. The script needs work.",
+    "Two and a half stars. The half is for nerve."
+   ],
+   "mean": [
+    "One star. No notes. Well, one note: ouch.",
+    "Cruel, and worse, unoriginal."
+   ],
+   "sorry": [
+    "A redemption arc. I’m listening."
+   ],
+   "ask": [
+    "Yes. But there’s a three-hour version of the answer."
+   ],
+   "about": [
+    {
+     "on": "film|movie|sequel|tape|cinema|lake|director",
+     "nice": [
+      "Come to Starlite. I’ll hand you something that’ll ruin your week, beautifully."
+     ],
+     "mean": [
+      "You rented the one with the talking dog. TWICE. I have the records."
+     ]
+    }
    ]
   },
   "cruz": {
@@ -805,6 +1162,59 @@
    ],
    "cold": [
     "easy ;)"
+   ],
+   "sweet": [
+    "aw gorgeous. ur on the list. u were already on it. now ur on it twice",
+    "see this is why i get up at 2pm"
+   ],
+   "funny": [
+    "HA. i’m using that at the door 2nite",
+    "ok that got me. one free soda"
+   ],
+   "flirty": [
+    "careful. i’ll read that out loud in a low voice ;)",
+    "say that again but in the corner booth"
+   ],
+   "bold": [
+    "oh i LIKE her",
+    "that’s the energy i put ppl on lists 4"
+   ],
+   "shady": [
+    "ouch. that one had perfume on it",
+    "rude. kinda in2 it. mostly rude",
+    "noted. and i do mean noted ;)"
+   ],
+   "mean": [
+    "damn. ok. who hurt u & do they need a table",
+    "that’ll be all over campus by lunch. i’m not threatening. i’m predicting",
+    "wow. u know ppl read these right? i read these. ALL of these"
+   ],
+   "sorry": [
+    "hey we’re good. i don’t hold grudges, i hold guest lists"
+   ],
+   "ask": [
+    "come find out. doors at 9 ;)",
+    "depends. who’s listening"
+   ],
+   "about": [
+    {
+     "on": "party|velvet|list|dj|door|thursday|saturday",
+     "nice": [
+      "ur name’s at the door. wear something that starts a rumor"
+     ],
+     "mean": [
+      "careful, that door swings both ways gorgeous"
+     ]
+    },
+    {
+     "on": "quiet|lonely|alone|sad",
+     "nice": [
+      "…huh. u read that one. most ppl just like it. thx"
+     ],
+     "mean": [
+      "low blow. it’s fine. it’s a fair one"
+     ]
+    }
    ]
   },
   "tiff": {
@@ -822,6 +1232,89 @@
    ],
    "cold": [
     "lol. no"
+   ],
+   "sweet": [
+    "aw. i know. but keep going",
+    "ok that was nice. suspicious, but nice",
+    "thx babe. i’m screenshotting this 4 bad days. i don’t have those. but still"
+   ],
+   "funny": [
+    "lol. ok. u can stay",
+    "i laughed. i’m fixing my lip gloss & pretending i didn’t",
+    "don’t make me laugh i have a face mask on"
+   ],
+   "flirty": [
+    "babe everyone’s in love w me. take a number",
+    "cute. the line starts behind cruz"
+   ],
+   "bold": [
+    "oh she’s got a mouth. good. i was bored",
+    "say it louder, the back row missed it",
+    "careful. i like that"
+   ],
+   "shady": [
+    "cute comment. did it come w/ the outfit or was it also on clearance",
+    "i’d be offended but i’d have 2 know who u are first",
+    "u typed all that 2 be on my page. ur welcome 4 the traffic",
+    "that’s a lot of words 4 “i wish i were u”"
+   ],
+   "mean": [
+    "wow. ok. remember this moment when u wonder why ur table is empty",
+    "i’ve been insulted by prettier, babe. try again when ur page loads",
+    "bold talk from someone whose best angle is “far away”",
+    "keep my name out of ur comments & ur hair out of my sightline",
+    "u woke up and chose losing. ok. noted. in PEN"
+   ],
+   "sorry": [
+    "hm. that looked like it hurt 2 type. good",
+    "fine. forgiven. NOT forgotten, i have a folder"
+   ],
+   "ask": [
+    "i don’t answer questions. i raise them ✧",
+    "maybe. who’s asking. oh it’s u. then no. …maybe"
+   ],
+   "about": [
+    {
+     "on": "attention|desperate|notice me",
+     "nice": [
+      "attention isn’t a flaw, it’s a skill set"
+     ],
+     "mean": [
+      "says the girl in MY comments",
+      "i don’t need attention. i have yours",
+      "if i wanted ur attention i’d drop a dollar"
+     ]
+    },
+    {
+     "on": "single|cruz|boyfriend|dating|taken",
+     "nice": [
+      "i can neither confirm nor deny. (ask me again in a cuter way)"
+     ],
+     "mean": [
+      "worry about ur own love life. oh wait. there isn’t one 2 worry about"
+     ]
+    },
+    {
+     "on": "outfit|hair|skirt|shoes|dress|wear|lip gloss|hem|pretty|gorgeous|beautiful|ugly|look",
+     "nice": [
+      "i know ♡ but thank u 4 putting it in writing",
+      "thx, it’s called taste. i can recommend some",
+      "FINALLY someone noticed the details"
+     ],
+     "mean": [
+      "fashion advice? from THAT closet?",
+      "i’ll take notes when u win something"
+     ]
+    },
+    {
+     "on": "layout|page|tifftip",
+     "nice": [
+      "the glitter cursor took 3 days. thank u 4 seeing her"
+     ],
+     "mean": [
+      "and yet here u are. on it. again"
+     ]
+    }
    ]
   },
   "nori": {
@@ -839,6 +1332,68 @@
    ],
    "cold": [
     "oh! um! (hides)"
+   ],
+   "sweet": [
+    "!!! thank u ♡ i’m going 2 think abt this all day",
+    "aw ♡ ok now i have 2 draw u something"
+   ],
+   "funny": [
+    "hehehe",
+    "STOP i’m in the library ♡"
+   ],
+   "flirty": [
+    "oh! um! (hides behind sketchbook)"
+   ],
+   "bold": [
+    "oh! ok! i like how sure u r",
+    "hehe ok u win"
+   ],
+   "shady": [
+    "oh. was that… ok. hehe?",
+    "um. ok! (not ok)"
+   ],
+   "mean": [
+    "oh. um. ok. sorry",
+    "…that kind of hurt",
+    "i didn’t know i was doing something wrong"
+   ],
+   "sorry": [
+    "it’s ok. thank u 4 coming back & saying it ♡"
+   ],
+   "ask": [
+    "oh um! yes? i think yes!",
+    "can i draw the answer instead"
+   ],
+   "about": [
+    {
+     "on": "comic|draw|panel|page|layout|heroine",
+     "nice": [
+      "u READ it?? which panel. which one. tell me",
+      "the next page has someone w ur hair. don’t be mad"
+     ],
+     "mean": [
+      "i worked on that one 4 three weeks",
+      "ok. i can take it down"
+     ]
+    },
+    {
+     "on": "julian|cinematic",
+     "nice": [
+      "he’s secretly nice. SECRETLY"
+     ],
+     "mean": [
+      "leave julian alone pls"
+     ]
+    },
+    {
+     "on": "capsule|toy",
+     "nice": [
+      "i have doubles!! do u want the little frog"
+     ],
+     "mean": [
+      "it’s just a toy. it’s fine"
+     ]
+    }
    ]
   },
   "mika": {
@@ -856,6 +1411,58 @@
    ],
    "cold": [
     "lol slow down"
+   ],
+   "sweet": [
+    "ok softie. thx",
+    "don’t make me be nice back in public"
+   ],
+   "funny": [
+    "HA. ok. good one",
+    "i dropped a stick laughing. that’s 5 this month"
+   ],
+   "flirty": [
+    "lol slow down",
+    "learn my name first. points if u spell it right"
+   ],
+   "bold": [
+    "ok i like u",
+    "come 2 practice & say that over the drums"
+   ],
+   "shady": [
+    "ooh. she bites. do it again",
+    "that was almost good"
+   ],
+   "mean": [
+    "say that 2 my face. lot c. i’m there till 9",
+    "wow. ok. i deliver packages 2 ur building btw",
+    "big words 4 someone i could outbike"
+   ],
+   "sorry": [
+    "ok. takes guts. we’re fine",
+    "fine. u owe me fries"
+   ],
+   "ask": [
+    "idk. ask me when i’m not on a bike"
+   ],
+   "about": [
+    {
+     "on": "drum|stick|practice|band",
+     "nice": [
+      "loudest thing in westbrook & i’m proud of it"
+     ],
+     "mean": [
+      "i’ll take notes from u when u can count 2 four"
+     ]
+    },
+    {
+     "on": "bike|package|legs|deliver",
+     "nice": [
+      "31 packages. ask me abt my calves"
+     ],
+     "mean": [
+      "i know where u live. professionally"
+     ]
+    }
    ]
   },
   "theo": {
@@ -873,6 +1480,53 @@
    ],
    "cold": [
     "it’s late. we both say things when it’s late."
+   ],
+   "sweet": [
+    "kind of you. that’ll keep me company till 4.",
+    "thank you. next slow one’s yours."
+   ],
+   "funny": [
+    "i laughed on air. there were three listeners. they’re worried now."
+   ],
+   "flirty": [
+    "it’s late. we both say things when it’s late."
+   ],
+   "bold": [
+    "well said. a little loud, but well said."
+   ],
+   "shady": [
+    "hm. okay.",
+    "that sounded like it was about something else."
+   ],
+   "mean": [
+    "that was unkind. i hope the night gets easier on you.",
+    "i’ll leave the line open anyway."
+   ],
+   "sorry": [
+    "all right. consider it played and faded out."
+   ],
+   "ask": [
+    "call the request line. i like questions better with a voice."
+   ],
+   "about": [
+    {
+     "on": "song|mixtape|radio|request|afterglow|line",
+     "nice": [
+      "tell me the song. i’ll say it’s for nobody in particular."
+     ],
+     "mean": [
+      "you could change the station. you haven’t, though."
+     ]
+    },
+    {
+     "on": "cat",
+     "nice": [
+      "she’s asleep on the B-sides. she says hello."
+     ],
+     "mean": [
+      "say what you like about me. not the cat."
+     ]
+    }
    ]
   },
   "coco": {
@@ -889,6 +1543,30 @@
    ],
    "cold": [
     "um. no thx"
+   ],
+   "sweet": [
+    "omg!! gerald beeped HAPPY"
+   ],
+   "funny": [
+    "LOL. gerald doesn’t get it but he’s trying"
+   ],
+   "mean": [
+    "gerald saw that. gerald can’t UNSEE that",
+    "…that was really mean. i’m logging off 4 a bit"
+   ],
+   "shady": [
+    "um. is that abt gerald"
+   ],
+   "about": [
+    {
+     "on": "gerald|pet|days old",
+     "nice": [
+      "HE KNOWS U’RE TALKING ABT HIM"
+     ],
+     "mean": [
+      "u take that back. he’s FIVE DAYS OLD"
+     ]
+    }
    ]
   },
   "wren": {
@@ -905,6 +1583,16 @@
    ],
    "cold": [
     "um. no thx"
+   ],
+   "sweet": [
+    "the fern leaned toward u when i read that"
+   ],
+   "mean": [
+    "the moss felt that",
+    "words r weather. that was hail"
+   ],
+   "shady": [
+    "hm. thorny"
    ]
   },
   "opal": {
@@ -921,6 +1609,16 @@
    ],
    "cold": [
     "um. no thx"
+   ],
+   "sweet": [
+    "ur aura just went glitter"
+   ],
+   "mean": [
+    "ur chart said u’d say that. it also said u’d regret it",
+    "that’s such a Lost Remote thing 2 say"
+   ],
+   "shady": [
+    "retrograde behavior"
    ]
   },
   "violet": {
@@ -937,6 +1635,16 @@
    ],
    "cold": [
     "um. no thx"
+   ],
+   "sweet": [
+    "i shall spare thy neighborhood"
+   ],
+   "mean": [
+    "i have buried kinder ppl",
+    "thou art UNINVITED from the crypt"
+   ],
+   "shady": [
+    "a little bite. i approve of biting"
    ]
   },
   "bash": {
@@ -953,6 +1661,16 @@
    ],
    "cold": [
     "um. no thx"
+   ],
+   "sweet": [
+    "yooo. big love. whale noises"
+   ],
+   "mean": [
+    "harsh. that’s going in the breakup mix",
+    "bro i have ONE record. let me live"
+   ],
+   "shady": [
+    "oof. *sad air horn*"
    ]
   },
   "kev": {
@@ -969,6 +1687,16 @@
    ],
    "cold": [
     "um. no thx"
+   ],
+   "sweet": [
+    "duuude. thx. i almost fell off"
+   ],
+   "mean": [
+    "whoa. that’s a hill i’m not going down",
+    "dude. i’m TRYING"
+   ],
+   "shady": [
+    "lol wait. was that me"
    ]
   },
   "milo": {
@@ -985,6 +1713,16 @@
    ],
    "cold": [
     "um. no thx"
+   ],
+   "sweet": [
+    "*a warm breeze. indoors*"
+   ],
+   "mean": [
+    "ok now ur haunted. that’s on u",
+    "i’ve been dead longer than that joke"
+   ],
+   "shady": [
+    "krrk. rude frequency"
    ]
   },
   "gus": {
@@ -1001,20 +1739,43 @@
    ],
    "cold": [
     "um. no thx"
+   ],
+   "sweet": [
+    "5 stars. would read again"
+   ],
+   "mean": [
+    "0 stars. stale. left a bad taste",
+    "i’ve had gas station sushi nicer than that"
+   ],
+   "shady": [
+    "spicy. 2.5 stars"
    ]
   },
   "whispers": {
    "great": [
-    "✧ the editors approve ✧"
+    "✧ u’d be good at this ✧"
    ],
    "ok": [
-    "✧ noted by the editors ✧"
+    "we see u seeing us ✧"
    ],
    "bad": [
-    "the editors have seen this. the editors remember"
+    "noted. screenshotted ✧"
    ],
    "cold": [
-    "we are a magazine"
+    "we’re anonymous, babe ✧"
+   ],
+   "sweet": [
+    "flattery. we’ll allow it ✧"
+   ],
+   "funny": [
+    "ok that’s going on the page ✧"
+   ],
+   "mean": [
+    "oh keep going. we’re writing this down ✧",
+    "careful. we know things ✧"
+   ],
+   "shady": [
+    "we love a girl with material ✧"
    ]
   }
  },
@@ -1036,11 +1797,17 @@
   "tiff": {
    "lost": [
     "…recount. i demand a recount",
-    "fine. FINE. u win. this once"
+    "fine. FINE. u win. this once",
+    "the lighting in ur room is doing a LOT of work. congrats tho"
    ],
    "won": [
     "cute attempt ✧",
-    "study the tips, babe"
+    "study the tips, babe",
+    "aw. u tried a belt"
+   ],
+   "bow": [
+    "…wait. u didn’t even post. ok. noted ✧ (that’s a good noted)",
+    "smart girl. we should get coffee"
    ]
   },
   "nori": {
@@ -1064,5 +1831,341 @@
   "spotted: {me} + {who} @ {place}. just reporting the news ✧",
   "not 2 gossip but {me} and {who} looked VERY cozy at {place} 2day",
   "{place} update: {who} was seen smiling. in public. at {me}. developing story"
- ]
+ ],
+ "sore": {
+  "tiff": [
+   "not me losing a style battle 2 someone who discovered shoes THIS semester. anyway. unbothered ✧",
+   "TIFFTIP #52: some ppl win once and make it their personality",
+   "reminder that likes can be bought. not saying anyone did. just a fun fact ✧",
+   "taking a break from style battles 2 focus on being the blueprint"
+  ]
+ },
+ "hear": {
+  "not": "(stupid|dumb|disgusting|gross|sick|ugly)(ly)? (cute|pretty|good|hot|gorgeous|cry)|hate (how|that) (good|cute|pretty|much|i love|i like)|(not|never|isn.?t|aren.?t) (\\w+ )?(ugly|stupid|dumb|boring|basic|fake|annoying|gross|cringe)",
+  "mean": "\\b(ugly|hate (you|u|this)|stupid|dumb|idiot|loser|pathetic|desperate|gross|trash|garbage|fake|cringe|flop|shut up|embarrassing|annoying|talentless|boring|basic|irrelevant|tacky|eww*|try.?hard|bitch|clown|delusional|worst|ugh|weirdo|creep|nobody (asked|cares|likes)|no one (asked|cares|likes)|(needs?|wants?|seeking|had|craves?) (the |some |any )?attention|attention seek\\w*|go away|get a life)\\b",
+  "sorry": "\\b(i.?m |im |so |rly |really )?sorry\\b|i apologi[sz]e|my bad"
+ },
+ "defend": {
+  "mika": [
+   "hey. pick on someone who hits back. like me. hi",
+   "ok who raised u",
+   "delete that. i’ll wait"
+  ],
+  "marshall": [
+   "That was unnecessary. {who} did nothing to you.",
+   "I’d ask what the point of that was, but I don’t think there is one."
+  ],
+  "ethan": [
+   "hey cmon. {who}’s like the nicest person here",
+   "not cool. seriously"
+  ],
+  "nori": [
+   "please don’t talk 2 {who} like that",
+   "that wasn’t nice ♡ (the heart is 4 {who})"
+  ],
+  "julian": [
+   "Punching down. The laziest genre."
+  ],
+  "theo": [
+   "{who}, the next song’s for you. ignore this."
+  ],
+  "dex": [
+   "{who}’s off limits. find somebody meaner. i’m free"
+  ],
+  "coco": [
+   "gerald & i r on {who}’s side"
+  ],
+  "pixie": [
+   "✧ be nice or be gone ✧ this is the nice version"
+  ],
+  "cruz": [
+   "easy, gorgeous. {who}’s good ppl"
+  ]
+ },
+ "stir": {
+  "tiff": [
+   "…ok i’m not saying i liked that. i’m saying i read it twice",
+   "oh so it’s not just ME she’s like this with. ok. respect"
+  ],
+  "cruz": [
+   "👀",
+   "not me refreshing this",
+   "somebody get {me} a microphone"
+  ],
+  "bash": [
+   "DROP THE BEAT. i mean. be nice. but DROP IT"
+  ],
+  "gus": [
+   "popcorn: 5 stars"
+  ],
+  "dex": [
+   "damn",
+   "lol. remind me not 2 cross her"
+  ]
+ },
+ "cheer": {
+  "mika": [
+   "finally somebody said it",
+   "printing this out"
+  ],
+  "dex": [
+   "ha. she’s not scared of u tiff"
+  ],
+  "julian": [
+   "The challenger approaches. I’m seated."
+  ],
+  "violet": [
+   "a queen has fallen off better horses than this"
+  ],
+  "cruz": [
+   "i’m staying out of it. (i’m so in it)"
+  ],
+  "nori": [
+   "oh no. oh wow. (is it bad i smiled)"
+  ],
+  "gus": [
+   "FIGHT. 5 stars"
+  ],
+  "kev": [
+   "dude. she went down the HILL"
+  ]
+ },
+ "word": [
+  {
+   "mood": "bad",
+   "if": {
+    "flag": [
+     "bully@{g}"
+    ]
+   },
+   "text": [
+    "“did u see what {me} wrote. i felt it & it wasn’t even abt me”",
+    "“i used 2 think {me} was nice??”",
+    "“{me} could say hi & i’d apologize”"
+   ]
+  },
+  {
+   "mood": "bad",
+   "if": {
+    "count": [
+     "bully",
+     2,
+     4.9
+    ]
+   },
+   "text": [
+    "“{me}’s been kinda mean lately right? it’s not just me?”",
+    "“somebody’s having a week & it’s {me}”"
+   ]
+  },
+  {
+   "mood": "good",
+   "if": {
+    "count": [
+     "bully",
+     5,
+     null
+    ]
+   },
+   "text": [
+    "“ok but {me}’s comments r the best part of my day. i’m a bad person”",
+    "“i follow {me} 4 the drama & i’m not sorry”"
+   ]
+  },
+  {
+   "mood": "good",
+   "if": {
+    "flag": [
+     "beat_tiff@{g}"
+    ]
+   },
+   "text": [
+    "“{me} really showed tiff who’s boss”",
+    "“tiff knocked off her pedestal by a girl who’s been here like 5 minutes. i love this school”"
+   ]
+  },
+  {
+   "mood": "good",
+   "if": {
+    "ahead": "tiff"
+   },
+   "text": [
+    "“it’s {me}’s campus now. tiff just parks here”",
+    "“nice 2 see the crown on someone new”"
+   ]
+  },
+  {
+   "mood": "good",
+   "if": {
+    "count": [
+     "stars",
+     3,
+     null
+    ]
+   },
+   "text": [
+    "“that last outfit {me} posted?? i gasped. in class”",
+    "“{me} dresses like the main character & honestly she might be”"
+   ]
+  },
+  {
+   "mood": "good",
+   "if": {
+    "count": [
+     "stars",
+     2,
+     2
+    ]
+   },
+   "text": [
+    "“{me} always has the cutest outfits”",
+    "“i need {me} 2 dress me. like legally”"
+   ]
+  },
+  {
+   "mood": "good",
+   "if": {
+    "rep": [
+     "sweet",
+     5,
+     null
+    ],
+    "no": [
+     "bully@{g}"
+    ]
+   },
+   "text": [
+    "“{me} is so nice. like actually nice. not website nice”",
+    "“she left the sweetest comment on my page. i reread it on the bus”"
+   ]
+  },
+  {
+   "mood": "good",
+   "if": {
+    "rep": [
+     "funny",
+     5,
+     null
+    ]
+   },
+   "text": [
+    "“{me} is so funny i wake up my roommate”"
+   ]
+  },
+  {
+   "mood": "",
+   "if": {
+    "rep": [
+     "flirty",
+     6,
+     null
+    ]
+   },
+   "text": [
+    "“is {me} flirting w everyone or is that just her face”"
+   ]
+  },
+  {
+   "mood": "",
+   "if": {
+    "flag": [
+     "entourage@{g}"
+    ]
+   },
+   "text": [
+    "“she sits w tiff now. do we still say hi 2 her? do we bow?”",
+    "“day whatever of {me} at the back booth. i give it 11”"
+   ]
+  },
+  {
+   "mood": "good",
+   "if": {
+    "flag": [
+     "tiff_no@{g}"
+    ]
+   },
+   "text": [
+    "“she told tiff NO. 2 her FACE. well. 2 her inbox”"
+   ]
+  },
+  {
+   "mood": "",
+   "if": {
+    "flag": [
+     "velvet_in@{g}"
+    ]
+   },
+   "text": [
+    "“{me} doesn’t wait in the velvet room line. who IS she”"
+   ]
+  },
+  {
+   "mood": "good",
+   "if": {
+    "taken": true
+   },
+   "text": [
+    "“{me} is TAKEN? i need 2 lie down”"
+   ]
+  },
+  {
+   "mood": "",
+   "if": {
+    "count": [
+     "fans",
+     0,
+     80
+    ]
+   },
+   "text": [
+    "“who’s the new girl? cute page”",
+    "“somebody said her name’s {me}? i like the name”"
+   ]
+  },
+  {
+   "mood": "",
+   "if": {
+    "count": [
+     "fans",
+     80,
+     400
+    ]
+   },
+   "text": [
+    "“i keep seeing {me} everywhere. i’m not complaining”"
+   ]
+  },
+  {
+   "mood": "good",
+   "if": {
+    "count": [
+     "fans",
+     400,
+     null
+    ]
+   },
+   "text": [
+    "“everyone follows {me}. even ppl who say they don’t”"
+   ]
+  }
+ ],
+ "wordDrama": {
+  "mean": [
+   "{me} went OFF on {who}. in public. w/ punctuation",
+   "did everybody see what {me} said 2 {who}?? asking 4 everyone"
+  ],
+  "rival": [
+   "{me} vs {who}, round whatever. i’ve got {me} in this one",
+   "{me} came 4 {who} in her own comments. {who} is “fine.” she’s said it six times"
+  ],
+  "sorry": [
+   "{me} said sorry 2 {who} where everyone could see. huh. ok. respect"
+  ]
+ },
+ "wordMood": {
+  "bully": "Feared. Watched. Not invited to as many things.",
+  "good": "They like you. They’d like to be you, a little.",
+  "mixed": "Split down the middle, and nobody will shut up about it.",
+  "quiet": "Curious. They’re still deciding."
+ }
 }

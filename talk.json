@@ -1,5 +1,5 @@
 {
- "about": "What people say in PixieChat. lines: each person’s own words. hi = by closeness (strangers, familiar, friends, close); same = added when you share the interest you asked about; ask = one answer per interest; compliment = [guarded, warm]; flirt = [too soon, shy, into it]; gossip = what they think of someone else; nogossip = when they don’t trust you enough; invite = [no, yes]; hang0-2 = an evening online together; ping = messages they send on their own; room = what a Lobby regular says there by themselves, back = their answer when she talks in the room, random = answers to ‘ask something random’, egg = their own secret word {hear, text}; confess0-2 = [asking, you said yes, you said no]; mem = said once after something they remember; confront0-3 = [calling her out, she said sorry, she meant it, she explained]. convs: conversations. A node says its lines (a line starting with @ is taken from the speaker’s own lines), then offers choices. A choice has a tone (how it lands depends on who hears it), fx (the same effects as story.json), go (next node, or a list of {if, to} with a last fallback), cold (the node when flirting came too soon). A node with go and no choices moves on by itself. {me} = the girl. In person (going out): irl = how they greet her face to face, by closeness like hi; notice = what they say about her look (love = their taste, odd = far from it, hair = she changed it, extra = jewelry, face = makeup); moods = what she sees when they are in that mood; meet0-2 = time together in person, meetask = [no, yes] when she asks to meet up. takes = things on their mind that they bring up in small talk, one a day, in order: the later ones are only said to someone close. top = what they write on her page about her Top 8: [she put them first, she put them in, she took them out, she left them out though they are close]. wall = what they write on her page when they become friends, then close. with = what they say doing something together at a place: [everyday, when she remembered what they like]. recall = things they bring up in person because of what has happened (if as in story.json), each once, before their everyday thoughts (takes). egg.clue = how she can come across their secret word (at a place, or from a person).",
+ "about": "What people say in PixieChat. lines: each person’s own words. hi = by closeness (strangers, familiar, friends, close); same = added when you share the interest you asked about; ask = one answer per interest; compliment = [guarded, warm]; flirt = [too soon, shy, into it]; gossip = what they think of someone else; nogossip = when they don’t trust you enough; invite = [no, yes]; hang0-2 = an evening online together; ping = messages they send on their own; room = what a Lobby regular says there by themselves, back = their answer when she talks in the room, random = answers to ‘ask something random’, egg = their own secret word {hear, text}; confess0-2 = [asking, you said yes, you said no]; mem = said once after something they remember; confront0-3 = [calling her out, she said sorry, she meant it, she explained]. convs: conversations. A node says its lines (a line starting with @ is taken from the speaker’s own lines), then offers choices. A choice has a tone (how it lands depends on who hears it), fx (the same effects as story.json), go (next node, or a list of {if, to} with a last fallback), cold (the node when flirting came too soon). A node with go and no choices moves on by itself. {me} = the girl. In person (going out): irl = how they greet her face to face, by closeness like hi; notice = what they say about her look (love = their taste, odd = far from it, hair = she changed it, extra = jewelry, face = makeup); moods = what she sees when they are in that mood; meet0-2 = time together in person, meetask = [no, yes] when she asks to meet up. takes = things on their mind that they bring up in small talk, one a day, in order: the later ones are only said to someone close. top = what they write on her page about her Top 8: [she put them first, she put them in, she took them out, she left them out though they are close]. wall = what they write on her page when they become friends, then close. with = what they say doing something together at a place: [everyday, when she remembered what they like]. recall = things they bring up in person because of what has happened (if as in story.json), each once, before their everyday thoughts (takes). egg.clue = how she can come across their secret word (at a place, or from a person). gift = what they say when she gives them something: [love it, like it, falls flat, the same thing again]. fit = what they say the first time they speak when she is dressed right (yes) or wrong (no) for the place and their taste. lines.bella / luna / angel: what each girl says as a best friend when another girl is being played (keys used by story/besties.txt and by story.json comments written as @key).",
  "lines": {
   "pixie": {
    "hi": [
@@ -75,7 +75,7 @@
     "careful. i might start being nice 2 u and then where would we be"
    ],
    "gossip": {
-    "marshall": "he corrects my grammar in birthday cards. he’s also the only one who showed up 2 my first gig. don’t repeat that",
+    "marshall": "he corrects my grammar in birthday cards. i’ve kept every card. don’t repeat that",
     "mika": "mika’s the only person who gets 2 yell at me. she earned it",
     "ethan": "captain america? he smiles like he’s running 4 office. …he’s fine. it’s annoying how fine he is",
     "cruz": "cruz owes us $40 and a personality",
@@ -189,6 +189,14 @@
     {
      "if": {
       "flag": [
+       "booth@{g}"
+      ]
+     },
+     "text": "Heard you’ve got a booth at the Velvet Room now. …The drinks are watered down. That’s not jealousy. That’s a review."
+    },
+    {
+     "if": {
+      "flag": [
        "lake_left@{g}"
       ]
      },
@@ -237,8 +245,41 @@
       "with": "marshall"
      },
      "text": "So. You and my brother. …He’ll alphabetize your CDs. You’ve been warned."
+    },
+    {
+     "if": {
+      "rel": [
+       [
+        "nori",
+        "f",
+        15,
+        null
+       ]
+      ]
+     },
+     "text": "Can I ask you something? Does Nori look… outlined to you? Like, she’s got an edge. Never mind. I need to sleep more."
     }
-   ]
+   ],
+   "gift": [
+    "…where did u FIND this. ok. ok no one’s ever. ok. thanks",
+    "this is actually cool. don’t look so surprised",
+    "it’s. nice. i’m going 2 put it somewhere. a drawer",
+    "u gave me this already. i still have the other one. (i still have the other one)"
+   ],
+   "fit": {
+    "yes": [
+     "You look like you meant to be here. Most people look lost.",
+     "That works. I’m not saying more than that. That works."
+    ],
+    "no": [
+     "You’re overdressed for wherever this is. I’m not complaining. I’m pointing it out.",
+     "Did you lose a bet, or is that on purpose? …It’s on purpose. Okay."
+    ],
+    "star": [
+     "Look who it is. Do I need an appointment now, or can I just stand here?",
+     "Careful. Somebody might see you talking to a guy who fixes amps."
+    ]
+   }
   },
   "julian": {
    "hi": [
@@ -310,7 +351,24 @@
    "wall": [
     "A promising first act.",
     "You’re the best scene partner on this campus."
-   ]
+   ],
+   "gift": [
+    "If this were a film I’d cut to black right here. Thank you.",
+    "A prop with meaning. I approve.",
+    "Hm. Bold casting choice.",
+    "The sequel. Nobody asked for it. I love it."
+   ],
+   "fit": {
+    "yes": [
+     "Good costume design. It tells me where we are."
+    ],
+    "no": [
+     "Interesting wardrobe choice for this scene. Bold. Possibly a continuity error."
+    ],
+    "star": [
+     "Fame suits you. It ruins most people by the second act, so, you know. Pace yourself."
+    ]
+   }
   },
   "cruz": {
    "hi": [
@@ -342,7 +400,7 @@
     "theo": "theo’s the only guy awake when i get home. i call his show sometimes. i don’t say it’s me",
     "ethan": "ethan’s parties make mine look like work. bc mine ARE work"
    },
-   "nogossip": "ha, a promoter never tells. buy me a drink first (coming soon)",
+   "nogossip": "ha, a promoter never tells. (a promoter always tells. just not yet)",
    "invite": [
     "2nite’s the club, babe. raincheck?",
     "4 u? i’ll leave early. don’t tell anyone i said that"
@@ -381,7 +439,31 @@
    "wall": [
     "ur on the list",
     "ur on the GOOD list. there’s two lists"
-   ]
+   ],
+   "gift": [
+    "ok ur on the list. ur at the TOP of the list. there’s a new list & it’s just u",
+    "ayyy, for me? respect",
+    "oh. cool. cool cool. what is it",
+    "i’ve got one of these from u already. starting a collection"
+   ],
+   "with": {
+    "velvet": [
+     "Best seat in the house. I’d know, I picked the house.",
+     "You asked about the snow globes. Nobody asks about the snow globes. Sit closer."
+    ]
+   },
+   "fit": {
+    "yes": [
+     "See, THAT’S an outfit. You just raised the cover charge."
+    ],
+    "no": [
+     "Gorgeous, I love you, that is not what we wear here. I’ll allow it. Once."
+    ],
+    "star": [
+     "There she is. Half my list asked about you tonight. I said you were busy. Be busy.",
+     "You walk in different when people know your name. I notice that kind of thing."
+    ]
+   }
   },
   "tiff": {
    "hi": [
@@ -394,7 +476,7 @@
    "ask": {
     "fashion": "fashion is armor. u walk in and they decide who u are in 2 seconds. so i decide first",
     "shopping": "the Galleria, thursdays, when the new stuff lands. i know the stock girls by name. it’s called strategy",
-    "sewing": "...ok. u can’t tell anyone. half my ‘designer’ stuff, i made. on a sewing machine. in my room. if this gets out i’m deleting my page",
+    "sewing": "ok. so. i make my clothes. sewing machine, my room, 2am. i used 2 think i’d die if ppl knew. i still kind of think that",
     "grandma": "my grandma taught me 2 sew. she said nobody has 2 know what u can’t afford if u can make it better. she’d hate my page. she’d love my hems"
    },
    "compliment": [
@@ -468,6 +550,50 @@
     "cafe": [
      "We’re going to sit here and judge everyone’s coats. It’s called culture.",
      "You noticed the hem. I did that hem. Nobody notices hems."
+    ]
+   },
+   "gift": [
+    "…ok who told you. nobody knows i like these. i’m fine. i have something in my eye",
+    "cute!! you have taste. i’ve said it b4 & i’ll deny it again",
+    "oh. it’s a. mhm. i’ll regift it with love",
+    "again? babe. range"
+   ],
+   "recall": [
+    {
+     "if": {
+      "flag": [
+       "tiff_taught@{g}"
+      ]
+     },
+     "text": "Show me your buttonholes. …Huh. That one’s almost not embarrassing."
+    },
+    {
+     "if": {
+      "known": [
+       "bold"
+      ]
+     },
+     "text": "People say you say things to people’s faces. Finally. I was getting lonely."
+    },
+    {
+     "if": {
+      "top": "tiff"
+     },
+     "text": "I saw your Top 8. I’d have gone higher, but I respect the font."
+    }
+   ],
+   "fit": {
+    "yes": [
+     "Okay, you dressed for the room. I’m being nice to you today. It’s the outfit, don’t read into it.",
+     "Finally. Someone who checked a mirror AND a calendar."
+    ],
+    "no": [
+     "Babe. No. Wrong room for that. I’m telling you because nobody else will.",
+     "Is that what we’re doing today? Okay. I’ll stand over here."
+    ],
+    "star": [
+     "You’ve got a following now. Cute. I’ve got a following’s following.",
+     "Careful with the numbers, babe. They go up. They also go."
     ]
    }
   },
@@ -552,6 +678,54 @@
      "I saved you the good beanbag. It’s the only beanbag.",
      "You remembered issue twelve!! Okay, so, you’re not ready for thirteen."
     ]
+   },
+   "gift": [
+    "!!!!!! i’m going to draw it. i’m going to draw YOU giving it to me!!",
+    "oh!! thank you!! it can live on my desk with the others ♡",
+    "oh! it’s… a little scary? but thank you! i’ll be brave",
+    "now there’s TWO. they can get married"
+   ],
+   "recall": [
+    {
+     "if": {
+      "flag": [
+       "nori_rival@{g}"
+      ]
+     },
+     "text": "I drew him again. I wanted to tell you, so it’s not weird. It’s weird now, isn’t it."
+    },
+    {
+     "if": {
+      "flag": [
+       "nori_julian@{g}"
+      ]
+     },
+     "text": "I can’t stop thinking about what you said. About the laughing one. I look at Julian and my ears get hot."
+    },
+    {
+     "if": {
+      "rel": [
+       [
+        "nori",
+        "f",
+        20,
+        null
+       ]
+      ]
+     },
+     "text": "Do I look different from everybody? Julian says I have “a strong line.” I think it’s a compliment. I think he means my posture."
+    }
+   ],
+   "fit": {
+    "yes": [
+     "You match the whole place!! Like you were drawn here!"
+    ],
+    "no": [
+     "Oh! That’s… brave for here! I mean brave in the good way!"
+    ],
+    "star": [
+     "Everybody knows you now! I drew you before that. I’m just saying. I have the dates."
+    ]
    }
   },
   "mika": {
@@ -566,7 +740,7 @@
     "drums": "hitting things in time is the only meditation that works 4 me. also it’s loud. i like loud",
     "bikes": "40 miles a day, no gears. the city makes sense from a bike. u see who’s actually going somewhere",
     "music": "if it doesn’t make u want 2 move or cry, it’s furniture",
-    "college": "ok. i applied 2 State. nobody knows. if i get in the band’s done and i’ll be the one who killed it"
+    "college": "State. i got in. it’s the first thing i ever wanted that isn’t loud. if i go, the band’s done, and i’m the one who ended it. so. that’s fun"
    },
    "compliment": [
     "ok. thanks",
@@ -636,6 +810,39 @@
     "lot": [
      "Hold these. No, like sticks. Okay. Hit the bucket. HARDER.",
      "You actually asked about the kit. Sit down, you’re getting a lesson."
+    ]
+   },
+   "gift": [
+    "YES. these are the GOOD ones. ok you’re staying forever",
+    "hey, nice. thanks. i’m bad at presents but i liked that",
+    "huh. ok. i’ll give it 2 my mom",
+    "i’ve got a spare now. i’ll break the first one faster"
+   ],
+   "recall": [
+    {
+     "if": {
+      "flag": [
+       "mika_rival@{g}"
+      ]
+     },
+     "text": "We’re still doing the thing, by the way. I’m just being polite about it because we’re in public."
+    },
+    {
+     "if": {
+      "with": "dex"
+     },
+     "text": "So you two are official. …Good. Somebody had to take him. He was starting to talk to the amp."
+    }
+   ],
+   "fit": {
+    "yes": [
+     "Okay, that fit knows where it is. Respect."
+    ],
+    "no": [
+     "You’re gonna get that dirty here. Not my problem. Just saying."
+    ],
+    "star": [
+     "You’re popular. Don’t get weird about it and we’re fine."
     ]
    }
   },
@@ -840,6 +1047,14 @@
     {
      "if": {
       "flag": [
+       "booth@{g}"
+      ]
+     },
+     "text": "Cruz says you’re “on the list.” I’ve thrown parties with that guy for two years. I’m not on the list."
+    },
+    {
+     "if": {
+      "flag": [
        "lake_spoke@{g}"
       ]
      },
@@ -888,8 +1103,41 @@
       "with": "dex"
      },
      "text": "You and Dex, huh. He’s better than he thinks he is. Don’t tell him I said that. Actually, do."
+    },
+    {
+     "if": {
+      "rel": [
+       [
+        "nori",
+        "f",
+        25,
+        null
+       ]
+      ]
+     },
+     "text": "Nori sneezed at the café and there was, like, a little cloud? With a sound effect? Kowalski saw it too. We don’t talk about it."
     }
-   ]
+   ],
+   "gift": [
+    "ARE YOU KIDDING. i love it. i’m showing literally everyone",
+    "aw!! thank you! you didn’t have to do that!",
+    "oh! wow! it’s… i’m going to figure out what it is",
+    "two of them! now they’re friends!"
+   ],
+   "fit": {
+    "yes": [
+     "Hey, you look great! Is that weird to say first? I’m saying it first.",
+     "That’s a really good outfit. I don’t know the words for why. Just, yes."
+    ],
+    "no": [
+     "That’s… a lot of look for today! In a good way! Probably!",
+     "You look like you’re headed somewhere cooler than this. Am I the somewhere?"
+    ],
+    "star": [
+     "Hey, you’re kind of a big deal now! No, I mean it. I’m happy for you. Just… be careful who’s clapping.",
+     "People ask me about you. I say nice things. They’re all true, so it’s easy."
+    ]
+   }
   },
   "marshall": {
    "hi": [
@@ -1033,6 +1281,14 @@
     {
      "if": {
       "flag": [
+       "booth@{g}"
+      ]
+     },
+     "text": "I’m told you frequent the Velvet Room. I looked it up. It has no windows. I’ve no further comment."
+    },
+    {
+     "if": {
+      "flag": [
        "lake_stood@{g}"
       ]
      },
@@ -1081,8 +1337,41 @@
       "with": "dex"
      },
      "text": "You and Dexter. I see. He’ll pretend he doesn’t care and then learn your coffee order in a day. Be kind to him."
+    },
+    {
+     "if": {
+      "rel": [
+       [
+        "nori",
+        "f",
+        20,
+        null
+       ]
+      ]
+     },
+     "text": "Miss Tanaka’s eyes occupy roughly a third of her face. I’ve decided it isn’t my place to raise it."
     }
-   ]
+   ],
+   "gift": [
+    "I’m… forgive me, I had a sentence ready and it’s gone. This is perfect.",
+    "How considerate. I’ll use it, which is the highest compliment I give objects.",
+    "Ah. Thank you. I’ll find it an appropriate shelf.",
+    "A duplicate. I’ll keep one at the library. That isn’t a joke, I’m pleased."
+   ],
+   "fit": {
+    "yes": [
+     "You’ve dressed for the setting. Most people don’t consider the setting.",
+     "Appropriate, and better than appropriate. I’ll stop there."
+    ],
+    "no": [
+     "That’s an unexpected choice for the venue. I’m sure there’s a thesis.",
+     "I’d have said that outfit and this room were incompatible. You’re testing the claim."
+    ],
+    "star": [
+     "I read your comment section. All of it. It took a while; you’re a genre now.",
+     "You’re popular. I’m trying to decide if you’re still you. Early data says yes."
+    ]
+   }
   },
   "coco": {
    "hi": [
@@ -1397,6 +1686,108 @@
     "clue": "Ethan laughs: “Kowalski swears a guy in the Lobby knows where every SNACK on campus is.”",
     "from": "ethan"
    }
+  },
+  "bella": {
+   "brave": "You told a Blake he was wrong, at a Blake party. I baked you something. It was going to say BRAVE in icing, but I ran out of room, so it says BRAV.",
+   "rode": "You left on the motorcycle?! At twenty miles an hour? That’s the most romantic slow thing I’ve ever heard.",
+   "froze": "Babe, everybody froze. I’d have dropped my cup. You get another turn. You always get another turn.",
+   "crush_dex": "The guitar one? He scowls like it’s a job. …He carried Mika’s amp once and pretended he hadn’t. I saw.",
+   "crush_ethan": "Ethan Blake! He let me paint his nails in the treehouse. Once. He chose pink. Tell no one.",
+   "crush_marshall": "The one with the glasses? He held a door for me and then explained the door. I liked him.",
+   "crush_ok": "I’m so okay with it that I’ve planned what I’m wearing to the wedding. Kidding. Mostly.",
+   "cruz": "He told me I was “exactly who the Velvet Room needs.” Word for word, what he told you. He has a SCRIPT.",
+   "tiff_kept": "You’re keeping a secret for Tiffany Vale. …No, that’s right. That’s the right thing. Ugh, you’re good.",
+   "tiff_told": "Oh, babe. I want to beat her. I don’t want her hurt. Those aren’t the same thing.",
+   "official": "I KNEW IT. I’ve had a cake in the freezer for this since October. It just says “FINALLY.”",
+   "text_lake": "ok i heard 4 different versions of the lake house & ur in all of them. r u ok?? ♡",
+   "text_ok": "bringing pastries either way ♡",
+   "cheer": [
+    "that’s my best friend everybody ♡",
+    "ok ur thriving & i’m taking credit"
+   ],
+   "fitcheer": [
+    "THE OUTFIT. i’m screaming in2 a cupcake",
+    "who dressed u. (me. spiritually)"
+   ],
+   "back": [
+    "whoever runs this page has clearly never met her. she’s the best person i know ♡",
+    "be nice or i’m baking u something mean"
+   ],
+   "yay": [
+    "THAT’S MY GIRL ♡♡♡"
+   ],
+   "tiff_in": "Be nice to her. Somebody should be. Just don’t let her change your laugh, okay? I like your laugh.",
+   "tiff_out": "You said no? To HER? …You were polite about it, right? Okay. Then I’m so proud I could frost something.",
+   "fame": "More than Cruz! He’s going to say he’s thrilled. Nobody says thrilled and means it.",
+   "bully": "I love you, so I’m going to say it. That wasn’t funny, it was just mean. You’re so much better at being kind. It’s, like, your best outfit."
+  },
+  "luna": {
+   "brave": "You said it out loud. To his face. I’d have written it in a diary and locked the diary.",
+   "rode": "You left with the guitarist. On the bike. I’m going to hear about this in four different songs. He writes them loud.",
+   "froze": "Everybody froze. I froze and I wasn’t even there. Next time you’ll be faster. There’s always a next time with that family.",
+   "crush_dex": "Dex. I’ve stood next to that amp. He’s a good one, under the noise. If you break his heart, every song for a year is about you, and I have to listen.",
+   "crush_ethan": "Ethan. Sun sign energy. He’d bring you soup and then apologize for the soup.",
+   "crush_marshall": "The quiet Valentine. He reads in the dark. I respect that in a person.",
+   "crush_ok": "Ask me again at three in the morning and I’ll say the same thing. Yes.",
+   "cruz": "Somebody calls the Afterglow at five in the morning and never says his name. I know that voice. It’s him. He’s lonelier than he looks, and that doesn’t make him safe.",
+   "tiff_kept": "You know something and you’re sitting on it. Good. Secrets are like cats. They come out when it’s quiet.",
+   "tiff_told": "One person is never one person. You know that now. Go fix what you can.",
+   "official": "The stars said this in September. I didn’t tell you because you’d have argued with the stars.",
+   "text_lake": "heard about the lake. theo played 3 sad songs in a row after. coincidence? u ok",
+   "text_ok": "ok. i’m up til 4 if u want 2 talk. obviously",
+   "cheer": [
+    "she’s up b4 noon AND posting. proud",
+    "co-sign ☾"
+   ],
+   "fitcheer": [
+    "ok that look has a moon in it somewhere",
+    "wearing that in my dreams 2nite. thx"
+   ],
+   "back": [
+    "this page is written by someone who’s never been loved properly. she has. by us",
+    "mercury’s in ur business, whispers"
+   ],
+   "yay": [
+    "knew it. the stars r smug 2day ☾"
+   ],
+   "tiff_in": "Keep your friends close, and Tiffany Vale at a table where you can see her hands. I read that somewhere. I wrote that somewhere.",
+   "tiff_out": "Nobody tells her no. You told her no in lowercase. I’m putting that in a song.",
+   "fame": "All those people watching. Stay strange, okay? It’s what they followed you for, even if they don’t know it.",
+   "bully": "I read your comments out loud like poems. They’re good. They’re also how people sound right before they’re lonely."
+  },
+  "angel": {
+   "brave": "You said it to Mr. Blake’s FACE? I’ve wanted to say that to his face since I was ten. Describe his expression. Slowly.",
+   "rode": "You left a Blake party on the back of a bike. Ethan’s going to think about that for a month. Good.",
+   "froze": "Hey. You didn’t freeze. You were loading. Next time you fire.",
+   "crush_dex": "The guitarist! He looks at people like a locked door. You’ve always liked a locked door.",
+   "crush_ethan": "Ethan. Okay. Full disclosure: he kissed me when we were twelve and got my nose. I’m over it. I’m ninety percent over it. Go.",
+   "crush_marshall": "The valedictorian? He’d photograph well. All cheekbones and worry.",
+   "crush_ok": "I’m okay. If I stop being okay I’ll say so, out loud, like a grown-up. That’s the deal. Same goes for you.",
+   "cruz": "I know that club. Cruz is fun. Cruz is not safe. Those are two different lists, and he’s only on one.",
+   "tiff_kept": "You’re keeping it. That’s the walk. That’s exactly the walk I’m always talking about.",
+   "tiff_told": "Okay. You messed up. Shoulders back anyway. Go say sorry like you mean it.",
+   "official": "FINALLY. I’m taking the first photo. Nobody else touch a camera.",
+   "text_lake": "ok WHAT happened at the blakes. i need it in order & i need it now",
+   "text_ok": "coming over. putting shoes on. the good ones",
+   "cheer": [
+    "LOOK AT HER",
+    "that’s my best friend & i’ll fight anyone"
+   ],
+   "fitcheer": [
+    "the WALK that outfit deserves. coming over 2 photograph it",
+    "ok who gave u the right ★"
+   ],
+   "back": [
+    "say it with ur name on it, whispers. i’ll wait",
+    "she’s worth ten of whoever typed this"
+   ],
+   "yay": [
+    "YESSSS. FRAMING THIS ★"
+   ],
+   "tiff_in": "Sit there. Smile. Learn everything. And the day she turns on you, I want a front-row seat and my good lens.",
+   "tiff_out": "THAT’S my girl. She’s going to come for you now. Good. You photograph better when you’re fighting.",
+   "fame": "Told you. Now pass Tiff. I’ve already picked the photo for the day you do.",
+   "bully": "Okay, some of them were funny. But punching DOWN? Nori? Babe. Aim higher. Tiff’s right there."
   }
  },
  "convs": {
@@ -1448,8 +1839,46 @@
    "start": "a",
    "nodes": {
     "a": {
+     "say": [],
+     "go": [
+      {
+       "if": {
+        "saw": [
+         "lot_dex_1"
+        ]
+       },
+       "to": "a0"
+      },
+      "a1"
+     ]
+    },
+    "a0": {
      "say": [
-      "so ur the one mika won’t shut up about",
+      "found ur page",
+      "it’s very… pink. i should’ve known. from the lot",
+      "what do u even listen 2. and don’t say ‘everything’"
+     ],
+     "choices": [
+      {
+       "text": "wow. do you neg everyone or am i special?",
+       "tone": "bold",
+       "go": "b"
+      },
+      {
+       "text": "whatever’s on at 3am",
+       "tone": "deep",
+       "go": "c"
+      },
+      {
+       "text": "you, apparently. you won’t stop talking",
+       "tone": "shady",
+       "go": "d"
+      }
+     ]
+    },
+    "a1": {
+     "say": [
+      "so ur the new one everybody’s talking about",
       "ur page is very… pink",
       "what do u even listen 2. and don’t say ‘everything’"
      ],
@@ -1581,7 +2010,7 @@
      "say": [
       "heyyy {me}",
       "saw the page. ur exactly who the Velvet Room needs",
-      "i’d put u on the list but the club’s not open 2 u yet (coming soon lol). so i’ll just talk 2 u here"
+      "ur on the list. Velvet Room, any nite after dark. tell the door cruz sent u (i’ll be AT the door)"
      ],
      "choices": [
       {

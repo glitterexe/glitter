@@ -87,15 +87,14 @@
   },
   {
    "id": "fitcheck",
-   "every": 24,
+   "every": 10,
    "if": {
-    "wd": [
-     3
-    ],
     "slot": [
-     1
+     1,
+     2
     ]
    },
+   "chance": 0.7,
    "do": [
     {
      "fitcheck": 1
@@ -651,6 +650,9 @@
     },
     {
      "unflag": "mika_go"
+    },
+    {
+     "flag": "mika_leaves"
     }
    ]
   },
@@ -694,7 +696,10 @@
     "flag": [
      "featured@{g}"
     ],
-    "online": "tiff"
+    "online": "tiff",
+    "no": [
+     "tiff_kept@{g}"
+    ]
    },
    "do": [
     {
@@ -725,6 +730,12 @@
        "web"
       ]
      ]
+    },
+    {
+     "comment": [
+      "$a",
+      "@back"
+     ]
     }
    ]
   },
@@ -750,6 +761,9 @@
     "after": [
      "tiff_rival",
      6
+    ],
+    "no": [
+     "tiff_settled@{g}"
     ]
    },
    "chance": 0.4,
@@ -1546,7 +1560,13 @@
     {
      "comment": [
       "julian",
-      "Derivative. (Following.)"
+      "Everyone will think it’s me. It isn’t. I’d have better cinematography."
+     ]
+    },
+    {
+     "comment": [
+      "cruz",
+      "who would DO this. (bookmarked)"
      ]
     },
     {
@@ -1564,7 +1584,8 @@
     ],
     "no": [
      "whispers_end",
-     "whispers_kind"
+     "whispers_kind",
+     "whispers_owed@{g}"
     ]
    },
    "do": [
@@ -1604,6 +1625,12 @@
      "rep": {
       "buzz": 6
      }
+    },
+    {
+     "comment": [
+      "$b",
+      "@yay"
+     ]
     }
    ]
   },
@@ -1617,7 +1644,8 @@
     ],
     "no": [
      "whispers_end",
-     "whispers_kind"
+     "whispers_kind",
+     "whispers_owed@{g}"
     ]
    },
    "do": [
@@ -1663,6 +1691,12 @@
      "rep": {
       "buzz": 6
      }
+    },
+    {
+     "comment": [
+      "$a",
+      "@back"
+     ]
     }
    ]
   },
@@ -1676,7 +1710,8 @@
     ],
     "no": [
      "whispers_end",
-     "whispers_kind"
+     "whispers_kind",
+     "whispers_owed@{g}"
     ]
    },
    "do": [
@@ -1710,7 +1745,8 @@
     ],
     "no": [
      "whispers_end",
-     "whispers_kind"
+     "whispers_kind",
+     "whispers_owed@{g}"
     ],
     "after": [
      "whispers_start",
@@ -1778,6 +1814,12 @@
      "rep": {
       "buzz": 6
      }
+    },
+    {
+     "comment": [
+      "$a",
+      "@back"
+     ]
     }
    ]
   },
@@ -1791,7 +1833,8 @@
     ],
     "no": [
      "whispers_end",
-     "whispers_kind"
+     "whispers_kind",
+     "whispers_owed@{g}"
     ],
     "after": [
      "whispers_start",
@@ -1859,6 +1902,12 @@
      "rep": {
       "buzz": 6
      }
+    },
+    {
+     "comment": [
+      "$a",
+      "@back"
+     ]
     }
    ]
   },
@@ -1872,7 +1921,8 @@
     ],
     "no": [
      "whispers_end",
-     "whispers_kind"
+     "whispers_kind",
+     "whispers_owed@{g}"
     ],
     "after": [
      "whispers_start",
@@ -1940,6 +1990,213 @@
      "rep": {
       "buzz": 6
      }
+    },
+    {
+     "comment": [
+      "$a",
+      "@back"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cruz_wedge_dex",
+   "per": true,
+   "if": {
+    "rel": [
+     [
+      "cruz",
+      "f",
+      10,
+      null
+     ],
+     [
+      "dex",
+      "a",
+      28,
+      null
+     ]
+    ],
+    "friend": "cruz",
+    "online": "cruz",
+    "no": [
+     "cruz_wedge@{g}",
+     "whispers_end",
+     "whispers_kind"
+    ]
+   },
+   "chance": 0.6,
+   "do": [
+    {
+     "dm": [
+      "cruz",
+      "cruz_wedge_dex"
+     ]
+    },
+    {
+     "flag": "cruz_wedge@{g}"
+    }
+   ]
+  },
+  {
+   "id": "cruz_wedge_ethan",
+   "per": true,
+   "if": {
+    "rel": [
+     [
+      "cruz",
+      "f",
+      10,
+      null
+     ],
+     [
+      "ethan",
+      "a",
+      28,
+      null
+     ]
+    ],
+    "friend": "cruz",
+    "online": "cruz",
+    "no": [
+     "cruz_wedge@{g}",
+     "whispers_end",
+     "whispers_kind"
+    ]
+   },
+   "chance": 0.6,
+   "do": [
+    {
+     "dm": [
+      "cruz",
+      "cruz_wedge_ethan"
+     ]
+    },
+    {
+     "flag": "cruz_wedge@{g}"
+    }
+   ]
+  },
+  {
+   "id": "cruz_wedge_marshall",
+   "per": true,
+   "if": {
+    "rel": [
+     [
+      "cruz",
+      "f",
+      10,
+      null
+     ],
+     [
+      "marshall",
+      "a",
+      28,
+      null
+     ]
+    ],
+    "friend": "cruz",
+    "online": "cruz",
+    "no": [
+     "cruz_wedge@{g}",
+     "whispers_end",
+     "whispers_kind"
+    ]
+   },
+   "chance": 0.6,
+   "do": [
+    {
+     "dm": [
+      "cruz",
+      "cruz_wedge_marshall"
+     ]
+    },
+    {
+     "flag": "cruz_wedge@{g}"
+    }
+   ]
+  },
+  {
+   "id": "whispers_booth",
+   "per": true,
+   "if": {
+    "flag": [
+     "whispers_on",
+     "booth_post@{g}"
+    ],
+    "no": [
+     "whispers_end",
+     "whispers_kind",
+     "whispers_owed@{g}"
+    ]
+   },
+   "do": [
+    {
+     "post": [
+      "whispers",
+      "seen in the velvet room’s corner booth: {me} & a certain promoter, v cozy. somebody check on the boys ✧"
+     ]
+    },
+    {
+     "comment": [
+      "cruz",
+      "no comment ;)"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "wow. she moves fast"
+     ]
+    },
+    {
+     "comment": [
+      "mika",
+      "who even SAW this. it’s a booth. in the dark"
+     ]
+    },
+    {
+     "rel": [
+      "dex",
+      {
+       "u": 4
+      }
+     ]
+    },
+    {
+     "rel": [
+      "ethan",
+      {
+       "u": 4
+      }
+     ]
+    },
+    {
+     "rel": [
+      "marshall",
+      {
+       "u": 4
+      }
+     ]
+    },
+    {
+     "rep": {
+      "buzz": 5
+     }
+    },
+    {
+     "note": [
+      "westbrook_whispers posted about you…",
+      [
+       "web"
+      ]
+     ]
+    },
+    {
+     "comment": [
+      "$a",
+      "@back"
+     ]
     }
    ]
   },
@@ -1953,20 +2210,42 @@
    "do": [
     {
      "post": [
-      "julian",
-      "westbrook_whispers was me. I called it a documentary. It was a guy with a camcorder being unkind for attention. The page is down. I’m sorry. Specific apologies to follow, in person, which I’m told is how it’s done."
+      "cruz",
+      "westbrook_whispers was me. every secret on it, somebody told me at my own party & forgot i was standing there. that’s not an excuse. the page is down. i’m sorry. drinks r on me 4 approximately ever"
      ]
     },
     {
      "comment": [
       "tiff",
-      "JULIAN?? i blamed three other people. i owe apologies now. this is the worst day of my life"
+      "& me. i picked who. i’m sorry. i’m saying it once, in lowercase"
+     ],
+     "if": {
+      "flag": [
+       "tiff_confess"
+      ]
+     }
+    },
+    {
+     "comment": [
+      "tiff",
+      "shocking. truly. who could have known"
+     ],
+     "if": {
+      "no": [
+       "tiff_confess"
+      ]
+     }
+    },
+    {
+     "comment": [
+      "julian",
+      "I’d like it noted that I was the prime suspect and I was INNOCENT. I’m available for interviews."
      ]
     },
     {
      "comment": [
       "nori",
-      "that was brave!! (also i kind of knew. you always filmed from the same corner)"
+      "julian i never thought it was u!! (i thought it was u a little)"
      ]
     },
     {
@@ -1976,20 +2255,20 @@
      ]
     },
     {
-     "bond": [
-      "julian",
-      "tiff",
+     "set": [
+      "cruz",
       {
-       "ten": 10
+       "status": "Single. & sorry",
+       "away": "thinking about what i did. (& napping)"
       }
      ]
     },
     {
      "bond": [
-      "julian",
+      "cruz",
       "nori",
       {
-       "aff": 8
+       "aff": 4
       }
      ]
     }
@@ -2211,7 +2490,7 @@
    "per": true,
    "if": {
     "day": [
-     20,
+     12,
      null
     ],
     "wd": [
@@ -2468,6 +2747,473 @@
       [
        "web"
       ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tiff_leak",
+   "per": true,
+   "if": {
+    "flag": [
+     "tiff_leak@{g}"
+    ]
+   },
+   "do": [
+    {
+     "post": [
+      "gloss",
+      "spotted: a certain it girl’s “designer” wardrobe is… homemade?? hand-sewn labels and everything. we have questions ✧"
+     ]
+    },
+    {
+     "comment": [
+      "cruz",
+      "ok but that’s impressive??"
+     ]
+    },
+    {
+     "comment": [
+      "nori",
+      "leave her alone. they’re beautiful"
+     ]
+    },
+    {
+     "comment": [
+      "mika",
+      "whoever told is the one who should be embarrassed"
+     ]
+    },
+    {
+     "rep": {
+      "buzz": 4
+     }
+    },
+    {
+     "note": [
+      "Everyone’s talking about Tiff…",
+      [
+       "web"
+      ]
+     ]
+    },
+    {
+     "dm": [
+      "tiff",
+      "tiff_cold"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cover_me",
+   "per": true,
+   "if": {
+    "flag": [
+     "tiff_met@{g}"
+    ],
+    "day": [
+     10,
+     null
+    ],
+    "rep": [
+     "buzz",
+     32,
+     null
+    ],
+    "no": [
+     "gloss_cover"
+    ]
+   },
+   "do": [
+    {
+     "post": [
+      "gloss",
+      "✧ THE WINTER COVER ✧ it’s {me}!! we know. WE KNOW. two years of the same face and then she walked in"
+     ]
+    },
+    {
+     "comment": [
+      "nori",
+      "I’M FRAMING IT"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "fine. it’s a good photo. i’d have moved the light. (congrats. whatever)"
+     ],
+     "if": {
+      "flag": [
+       "tiff_kept@{g}"
+      ]
+     }
+    },
+    {
+     "comment": [
+      "tiff",
+      "two words. camera angles"
+     ],
+     "if": {
+      "no": [
+       "tiff_kept@{g}"
+      ]
+     }
+    },
+    {
+     "comment": [
+      "cruz",
+      "framed 1 for the club. VIP wall"
+     ]
+    },
+    {
+     "rel": [
+      "tiff",
+      {
+       "r": 8,
+       "p": 5
+      }
+     ]
+    },
+    {
+     "rep": {
+      "buzz": 6
+     }
+    },
+    {
+     "gems": 25
+    },
+    {
+     "flag": "gloss_cover"
+    },
+    {
+     "note": [
+      "You got the GLOSS cover ✧",
+      [
+       "web"
+      ]
+     ]
+    },
+    {
+     "comment": [
+      "$b",
+      "@yay"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cover_tiff",
+   "per": true,
+   "if": {
+    "flag": [
+     "tiff_met@{g}"
+    ],
+    "day": [
+     11,
+     null
+    ],
+    "no": [
+     "gloss_cover"
+    ]
+   },
+   "chance": 0.5,
+   "do": [
+    {
+     "post": [
+      "gloss",
+      "✧ THE WINTER COVER ✧ three years running: miss tiffany vale. we asked what she was wearing. she said “focus”"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "thank u 2 everyone who believed in me. (me)"
+     ]
+    },
+    {
+     "comment": [
+      "mika",
+      "surprising absolutely no one"
+     ]
+    },
+    {
+     "comment": [
+      "ethan",
+      "looks great tiff!!"
+     ]
+    },
+    {
+     "rel": [
+      "tiff",
+      {
+       "r": -4,
+       "w": 3
+      }
+     ]
+    },
+    {
+     "flag": "gloss_cover"
+    },
+    {
+     "note": [
+      "GLOSS picked its cover girl…",
+      [
+       "web"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tiff_owns_it",
+   "per": true,
+   "if": {
+    "flag": [
+     "tiff_settled@{g}",
+     "ball_over@{g}"
+    ]
+   },
+   "do": [
+    {
+     "post": [
+      "tiff",
+      "ok so. i make my own clothes. all of them. my grandma taught me. TIFFTIP #50: if u can’t find it, MAKE it. commissions open. line starts behind me ✧"
+     ]
+    },
+    {
+     "comment": [
+      "ethan",
+      "TIFF THIS IS SO COOL"
+     ]
+    },
+    {
+     "comment": [
+      "marshall",
+      "The craftsmanship was always the most interesting thing in the room."
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "ok respect"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tiff_war_post",
+   "per": true,
+   "if": {
+    "flag": [
+     "tiff_war@{g}"
+    ],
+    "no": [
+     "tiff_settled@{g}"
+    ],
+    "online": "tiff"
+   },
+   "chance": 0.5,
+   "do": [
+    {
+     "post": [
+      "tiff",
+      "some ppl sit in the good light & think that makes them the sun"
+     ]
+    },
+    {
+     "comment": [
+      "cruz",
+      "is this about {me}"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "if the spotlight fits"
+     ]
+    },
+    {
+     "rel": [
+      "tiff",
+      {
+       "r": 5
+      }
+     ]
+    },
+    {
+     "rep": {
+      "buzz": 4
+     }
+    },
+    {
+     "note": [
+      "Tiff posted about you…",
+      [
+       "web"
+      ]
+     ]
+    },
+    {
+     "comment": [
+      "$a",
+      "@back"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mika_van",
+   "per": true,
+   "if": {
+    "flag": [
+     "mika_van@{g}"
+    ],
+    "online": "mika"
+   },
+   "do": [
+    {
+     "post": [
+      "mika",
+      "4 hrs in a van with this idiot. he let me pick the music. he NEVER lets anyone pick the music"
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "she threatened me"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "ooooh is this a soft launch"
+     ]
+    },
+    {
+     "bond": [
+      "dex",
+      "mika",
+      {
+       "rom": 8,
+       "aff": 5
+      }
+     ]
+    },
+    {
+     "rel": [
+      "mika",
+      {
+       "r": 4
+      }
+     ]
+    },
+    {
+     "note": [
+      "Mika posted about Dex…",
+      [
+       "web"
+      ]
+     ]
+    },
+    {
+     "later": [
+      6,
+      [
+       {
+        "dm": [
+         "dex",
+         "dex_mika_q"
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nori_zine",
+   "per": true,
+   "if": {
+    "flag": [
+     "nori_zine@{g}"
+    ],
+    "online": "nori"
+   },
+   "do": [
+    {
+     "post": [
+      "nori",
+      "me and @julian are making something!! it’s drawings but they MOVE. i can’t say more. (he said i could say more. i can’t, i’m too happy)"
+     ]
+    },
+    {
+     "comment": [
+      "julian",
+      "Produced by, directed by, and mostly drawn by her. I hold the microphone."
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "finally. we had a bet. i won"
+     ]
+    },
+    {
+     "comment": [
+      "marshall",
+      "I look forward to the premiere. I’ve put it in my diary twice."
+     ]
+    },
+    {
+     "set": [
+      "nori",
+      {
+       "status": "Making a movie ♡"
+      }
+     ]
+    },
+    {
+     "dm": [
+      "nori",
+      "nori_news"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nori_pores",
+   "if": {
+    "day": [
+     6,
+     null
+    ],
+    "online": "tiff"
+   },
+   "chance": 0.3,
+   "do": [
+    {
+     "post": [
+      "tiff",
+      "nori what skincare do u use. serious question. u have no pores. it’s just one color. HOW"
+     ]
+    },
+    {
+     "comment": [
+      "nori",
+      "um. soap?"
+     ]
+    },
+    {
+     "comment": [
+      "mika",
+      "nobody tell her"
+     ]
+    },
+    {
+     "comment": [
+      "julian",
+      "It’s the lighting. It follows her."
      ]
     }
    ]
@@ -3223,7 +3969,7 @@
     {
      "comment": [
       "dex",
-      "i beat u in 2009"
+      "i beat u in 1989"
      ]
     },
     {
@@ -3318,6 +4064,1294 @@
       "marshall",
       "The library is open until evening. The third floor is quietest."
      ]
+    }
+   ]
+  },
+  {
+   "id": "pal_checkin",
+   "per": true,
+   "if": {
+    "flag": [
+     "lake_over@{g}"
+    ]
+   },
+   "do": [
+    {
+     "dm": [
+      "$a",
+      "pal_checkin"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bella_news",
+   "if": {
+    "notme": [
+     "bella"
+    ],
+    "day": [
+     5,
+     null
+    ]
+   },
+   "chance": 0.3,
+   "do": [
+    {
+     "post": [
+      "gloss",
+      "✧ NEW COLUMN ✧ “sugar rush” by bella. week 1: how 2 tell ur rival her shoes r cute (they r)"
+     ]
+    },
+    {
+     "comment": [
+      "bella",
+      "i can’t believe they printed it ♡"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "…they r. this changes nothing"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "luna_news",
+   "if": {
+    "notme": [
+     "luna"
+    ],
+    "day": [
+     4,
+     null
+    ]
+   },
+   "chance": 0.3,
+   "do": [
+    {
+     "post": [
+      "mika",
+      "we have a backup singer now. she only sings with the lights off. we’re working on it"
+     ]
+    },
+    {
+     "comment": [
+      "luna",
+      "i said MAYBE"
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "she said maybe 4 times. that’s a yes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "angel_news",
+   "if": {
+    "notme": [
+     "angel"
+    ],
+    "day": [
+     6,
+     null
+    ]
+   },
+   "chance": 0.3,
+   "do": [
+    {
+     "post": [
+      "angel",
+      "found the disposable from the summer we were 12. ethan ur HAIRCUT. i’m crying ★"
+     ]
+    },
+    {
+     "comment": [
+      "ethan",
+      "BURN IT"
+     ]
+    },
+    {
+     "comment": [
+      "cruz",
+      "who is this child & why is he already popular"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tiff_invite",
+   "per": true,
+   "if": {
+    "flag": [
+     "tiff_met@{g}"
+    ],
+    "count": [
+     "bowed",
+     2,
+     null
+    ],
+    "online": "tiff",
+    "no": [
+     "entourage@{g}",
+     "tiff_no@{g}"
+    ]
+   },
+   "do": [
+    {
+     "dm": [
+      "tiff",
+      "tiff_invite"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ent_post",
+   "per": true,
+   "if": {
+    "flag": [
+     "entourage@{g}"
+    ]
+   },
+   "do": [
+    {
+     "post": [
+      "tiff",
+      "new face at the back booth. be nice 2 {me}. (i’m not going 2 be) ✧"
+     ]
+    },
+    {
+     "comment": [
+      "cruz",
+      "welcome 2 the good seats ;)"
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "wow. congrats on the promotion"
+     ]
+    },
+    {
+     "comment": [
+      "nori",
+      "oh! congrats ♡ is it nice back there?"
+     ]
+    },
+    {
+     "comment": [
+      "mika",
+      "11 days. i’m just saying"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "mika. sweetie. let it go"
+     ]
+    },
+    {
+     "rel": [
+      "marshall",
+      {
+       "t": -6,
+       "d": 2
+      }
+     ]
+    },
+    {
+     "rel": [
+      "nori",
+      {
+       "w": -2
+      }
+     ]
+    },
+    {
+     "rel": [
+      "mika",
+      {
+       "w": -3,
+       "r": 3
+      }
+     ]
+    },
+    {
+     "note": [
+      "Tiff posted about you…",
+      [
+       "web"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ent_dex",
+   "per": true,
+   "if": {
+    "flag": [
+     "entourage@{g}"
+    ],
+    "after": [
+     "ent_post",
+     2
+    ],
+    "rel": [
+     "dex",
+     "f",
+     15,
+     null
+    ],
+    "online": "dex"
+   },
+   "do": [
+    {
+     "dm": [
+      "dex",
+      "dex_popular"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ent_marsh",
+   "per": true,
+   "if": {
+    "flag": [
+     "entourage@{g}"
+    ],
+    "after": [
+     "ent_post",
+     3
+    ],
+    "rel": [
+     "marshall",
+     "f",
+     15,
+     null
+    ],
+    "online": "marshall"
+   },
+   "do": [
+    {
+     "dm": [
+      "marshall",
+      "marsh_fake"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ent_ethan",
+   "per": true,
+   "if": {
+    "flag": [
+     "entourage@{g}"
+    ],
+    "after": [
+     "ent_post",
+     4
+    ],
+    "rel": [
+     "ethan",
+     "f",
+     15,
+     null
+    ],
+    "online": "ethan"
+   },
+   "do": [
+    {
+     "dm": [
+      "ethan",
+      "ethan_warn"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tiff_rule",
+   "per": true,
+   "if": {
+    "flag": [
+     "entourage@{g}",
+     "table@{g}"
+    ],
+    "after": [
+     "ent_post",
+     10
+    ],
+    "online": "tiff"
+   },
+   "chance": 0.6,
+   "do": [
+    {
+     "dm": [
+      "tiff",
+      "tiff_rule"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tiff_betrayed",
+   "per": true,
+   "every": 12,
+   "if": {
+    "flag": [
+     "entourage@{g}",
+     "beat_tiff@{g}"
+    ],
+    "online": "tiff"
+   },
+   "do": [
+    {
+     "dm": [
+      "tiff",
+      "tiff_betrayed"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "no_post",
+   "per": true,
+   "if": {
+    "flag": [
+     "tiff_no@{g}"
+    ]
+   },
+   "do": [
+    {
+     "post": [
+      "tiff",
+      "some ppl don’t know a good thing when it’s offered 2 them in writing ✧"
+     ]
+    },
+    {
+     "comment": [
+      "cruz",
+      "wait who said no 2 u"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "nobody. it’s hypothetical"
+     ]
+    },
+    {
+     "comment": [
+      "mika",
+      "it’s {me}. it’s so obviously {me}"
+     ]
+    },
+    {
+     "comment": [
+      "ethan",
+      "good 4 her!!"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "ETHAN."
+     ]
+    },
+    {
+     "rep": {
+      "buzz": 5
+     }
+    },
+    {
+     "note": [
+      "Tiff posted about you…",
+      [
+       "web"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "no_marsh",
+   "per": true,
+   "if": {
+    "flag": [
+     "tiff_no@{g}"
+    ],
+    "after": [
+     "no_post",
+     2
+    ],
+    "rel": [
+     "marshall",
+     "f",
+     15,
+     null
+    ],
+    "online": "marshall"
+   },
+   "do": [
+    {
+     "rel": [
+      "marshall",
+      {
+       "t": 5,
+       "w": 2
+      }
+     ]
+    },
+    {
+     "dm": [
+      "marshall",
+      "marsh_real"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "no_dex",
+   "per": true,
+   "if": {
+    "flag": [
+     "tiff_no@{g}"
+    ],
+    "after": [
+     "no_post",
+     3
+    ],
+    "rel": [
+     "dex",
+     "f",
+     15,
+     null
+    ],
+    "online": "dex"
+   },
+   "do": [
+    {
+     "dm": [
+      "dex",
+      "dex_legend"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pass_cruz",
+   "per": true,
+   "if": {
+    "ahead": "cruz",
+    "friend": "cruz"
+   },
+   "do": [
+    {
+     "post": [
+      "cruz",
+      "friendly reminder that follower counts r a social construct. this is not about anything"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "it’s about {me}"
+     ]
+    },
+    {
+     "comment": [
+      "cruz",
+      "IT’S NOT ABOUT ANYTHING"
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "lol"
+     ]
+    },
+    {
+     "flag": "passed_cruz@{g}"
+    },
+    {
+     "rel": [
+      "cruz",
+      {
+       "p": 6,
+       "r": 4
+      }
+     ]
+    },
+    {
+     "dm": [
+      "cruz",
+      "cruz_passed"
+     ]
+    },
+    {
+     "note": [
+      "You have more followers than Cruz ✧",
+      [
+       "who",
+       "cruz"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pass_tiff",
+   "per": true,
+   "if": {
+    "ahead": "tiff",
+    "flag": [
+     "tiff_met@{g}"
+    ]
+   },
+   "do": [
+    {
+     "post": [
+      "tiff",
+      "logging off 4 a bit 2 focus on me. unrelated 2 any numbers u may have seen ✧"
+     ]
+    },
+    {
+     "comment": [
+      "cruz",
+      "babe"
+     ]
+    },
+    {
+     "comment": [
+      "nori",
+      "r u ok? ♡"
+     ]
+    },
+    {
+     "comment": [
+      "mika",
+      "somebody check on the fountain"
+     ]
+    },
+    {
+     "comment": [
+      "gloss",
+      "✧ westbrook has a new most-followed girl. story 2 come ✧"
+     ]
+    },
+    {
+     "flag": "passed_tiff@{g}"
+    },
+    {
+     "rep": {
+      "buzz": 8
+     }
+    },
+    {
+     "dm": [
+      "tiff",
+      "tiff_passed"
+     ]
+    },
+    {
+     "note": [
+      "You have more followers than Tiff ✧",
+      [
+       "who",
+       "tiff"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "poll",
+   "per": true,
+   "if": {
+    "count": [
+     "fans",
+     250,
+     null
+    ],
+    "day": [
+     6,
+     null
+    ]
+   },
+   "chance": 0.5,
+   "do": [
+    {
+     "post": [
+      "gloss",
+      "POLL ✧ best dressed at westbrook this week? answers below"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "me. poll closed"
+     ]
+    },
+    {
+     "comment": [
+      "coco",
+      "{me}!!"
+     ]
+    },
+    {
+     "comment": [
+      "cruz",
+      "staying out of this. (it’s {me})"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "CRUZ."
+     ]
+    },
+    {
+     "fans": 15
+    }
+   ]
+  },
+  {
+   "id": "npc_leftovers",
+   "if": {
+    "day": [
+     2,
+     null
+    ]
+   },
+   "chance": 0.3,
+   "do": [
+    {
+     "post": [
+      "ethan",
+      "who ate my leftovers. it had my NAME on it"
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "it said ethan. i know 3 ethans"
+     ]
+    },
+    {
+     "comment": [
+      "marshall",
+      "You live with one."
+     ]
+    },
+    {
+     "comment": [
+      "ethan",
+      "THANK YOU marshall"
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "traitor"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "npc_sequel",
+   "if": {
+    "day": [
+     3,
+     null
+    ]
+   },
+   "chance": 0.3,
+   "do": [
+    {
+     "post": [
+      "julian",
+      "Hot take: the sequel is better. I will not be naming the film. You know the film."
+     ]
+    },
+    {
+     "comment": [
+      "marshall",
+      "Define “better.”"
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "he means longer"
+     ]
+    },
+    {
+     "comment": [
+      "julian",
+      "I mean BOTH."
+     ]
+    },
+    {
+     "comment": [
+      "nori",
+      "i cried at both!!"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "npc_viplist",
+   "if": {
+    "day": [
+     4,
+     null
+    ]
+   },
+   "chance": 0.3,
+   "do": [
+    {
+     "post": [
+      "cruz",
+      "saturday’s list is closed. don’t ask. don’t have ur cousin ask"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "i’m on it tho"
+     ]
+    },
+    {
+     "comment": [
+      "cruz",
+      "ur the reason it’s closed"
+     ]
+    },
+    {
+     "comment": [
+      "mika",
+      "get a room. not the velvet one"
+     ]
+    },
+    {
+     "comment": [
+      "theo",
+      "is the dj on the list or do i come in thru the kitchen again"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "npc_comic",
+   "if": {
+    "day": [
+     5,
+     null
+    ]
+   },
+   "chance": 0.3,
+   "do": [
+    {
+     "post": [
+      "nori",
+      "new comic page is up!! it’s about a drummer who is NOT based on anyone"
+     ]
+    },
+    {
+     "comment": [
+      "mika",
+      "i own that exact jacket"
+     ]
+    },
+    {
+     "comment": [
+      "nori",
+      "coincidence!!"
+     ]
+    },
+    {
+     "comment": [
+      "julian",
+      "The framing in panel four. Nori. NORI."
+     ]
+    },
+    {
+     "comment": [
+      "mika",
+      "…make her arms bigger. 4 accuracy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "npc_belt",
+   "if": {
+    "day": [
+     6,
+     null
+    ]
+   },
+   "chance": 0.3,
+   "do": [
+    {
+     "post": [
+      "tiff",
+      "TIFFTIP #50: a bike chain is not a belt"
+     ]
+    },
+    {
+     "comment": [
+      "mika",
+      "it holds up my pants AND locks my bike. what does ur belt do"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "match."
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "mika 1 tiff 0"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "nobody asked the parking lot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "npc_reading",
+   "if": {
+    "day": [
+     7,
+     null
+    ]
+   },
+   "chance": 0.3,
+   "do": [
+    {
+     "post": [
+      "marshall",
+      "Finished the reading list for next semester."
+     ]
+    },
+    {
+     "comment": [
+      "ethan",
+      "bro it’s still THIS semester"
+     ]
+    },
+    {
+     "comment": [
+      "marshall",
+      "It was a list, Ethan. It wanted finishing."
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "nerd (affectionate)"
+     ]
+    },
+    {
+     "comment": [
+      "marshall",
+      "I’ll take it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "npc_request",
+   "if": {
+    "day": [
+     8,
+     null
+    ]
+   },
+   "chance": 0.3,
+   "do": [
+    {
+     "post": [
+      "theo",
+      "request line is open. dedicate a song 2 someone who doesn’t know it’s 4 them"
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "play anything but us"
+     ]
+    },
+    {
+     "comment": [
+      "theo",
+      "playing static kiss. 4 “anonymous”"
+     ]
+    },
+    {
+     "comment": [
+      "mika",
+      "DEX."
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "it wasn’t me. (it was 4 the van)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "npc_carwash",
+   "if": {
+    "day": [
+     9,
+     null
+    ]
+   },
+   "chance": 0.3,
+   "do": [
+    {
+     "post": [
+      "ethan",
+      "team car wash saturday!! $5. we r bad at it but we try hard"
+     ]
+    },
+    {
+     "comment": [
+      "cruz",
+      "will u do a vintage convertible"
+     ]
+    },
+    {
+     "comment": [
+      "ethan",
+      "we will TRY HARD on a vintage convertible"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "i’ll watch. from a chair. with a drink"
+     ]
+    },
+    {
+     "comment": [
+      "marshall",
+      "Last year they washed my bicycle by mistake. It has never been cleaner."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bully_named",
+   "per": true,
+   "if": {
+    "flag": [
+     "bully@{g}"
+    ]
+   },
+   "do": [
+    {
+     "post": [
+      "mika",
+      "ok who’s been leaving all those comments. i can READ. it’s {me}"
+     ]
+    },
+    {
+     "comment": [
+      "ethan",
+      "maybe she’s having a bad week?"
+     ]
+    },
+    {
+     "comment": [
+      "marshall",
+      "That would explain one comment."
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "let her cook"
+     ]
+    },
+    {
+     "comment": [
+      "cruz",
+      "i’m just here 2 watch. (i’m taking notes)"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "…interesting."
+     ]
+    },
+    {
+     "comment": [
+      "nori",
+      "can everyone just be nice ♡"
+     ]
+    },
+    {
+     "fans": 40
+    },
+    {
+     "note": [
+      "Mika posted about you…",
+      [
+       "web"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bully_tiff",
+   "per": true,
+   "if": {
+    "flag": [
+     "bully@{g}"
+    ],
+    "after": [
+     "bully_named",
+     2
+    ],
+    "no": [
+     "entourage@{g}"
+    ],
+    "online": "tiff"
+   },
+   "do": [
+    {
+     "dm": [
+      "tiff",
+      "tiff_bully"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bully_dex",
+   "per": true,
+   "if": {
+    "flag": [
+     "bully@{g}"
+    ],
+    "after": [
+     "bully_named",
+     3
+    ],
+    "rel": [
+     "dex",
+     "f",
+     10,
+     null
+    ],
+    "online": "dex"
+   },
+   "do": [
+    {
+     "dm": [
+      "dex",
+      "dex_bully"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bully_marsh",
+   "per": true,
+   "if": {
+    "flag": [
+     "bully@{g}"
+    ],
+    "after": [
+     "bully_named",
+     4
+    ],
+    "rel": [
+     "marshall",
+     "f",
+     10,
+     null
+    ],
+    "online": "marshall"
+   },
+   "do": [
+    {
+     "dm": [
+      "marshall",
+      "marsh_bully"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bully_ethan",
+   "per": true,
+   "if": {
+    "flag": [
+     "bully@{g}"
+    ],
+    "after": [
+     "bully_named",
+     5
+    ],
+    "rel": [
+     "ethan",
+     "f",
+     10,
+     null
+    ],
+    "online": "ethan"
+   },
+   "do": [
+    {
+     "dm": [
+      "ethan",
+      "ethan_bully"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nori_mean",
+   "per": true,
+   "if": {
+    "flag": [
+     "mean_nori@{g}"
+    ],
+    "online": "nori"
+   },
+   "chance": 0.6,
+   "do": [
+    {
+     "dm": [
+      "nori",
+      "nori_mean"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bully_over",
+   "per": true,
+   "if": {
+    "flag": [
+     "bully_was@{g}"
+    ],
+    "no": [
+     "bully@{g}"
+    ]
+   },
+   "do": [
+    {
+     "post": [
+      "ethan",
+      "shoutout 2 ppl who say sorry & mean it. that’s hard!! proud of u (u know who u r) (it’s {me})"
+     ]
+    },
+    {
+     "comment": [
+      "marshall",
+      "Seconded."
+     ]
+    },
+    {
+     "comment": [
+      "nori",
+      "♡♡♡"
+     ]
+    },
+    {
+     "comment": [
+      "mika",
+      "fine. she can have fries w/ us"
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "rip 2 the villain era. it had range"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "boring. (nice. but boring)"
+     ]
+    },
+    {
+     "rel": [
+      "marshall",
+      {
+       "t": 5,
+       "d": -6
+      }
+     ]
+    },
+    {
+     "rel": [
+      "ethan",
+      {
+       "t": 4,
+       "d": -4
+      }
+     ]
+    },
+    {
+     "rel": [
+      "nori",
+      {
+       "w": 4,
+       "d": -6
+      }
+     ]
+    },
+    {
+     "note": [
+      "Ethan posted about you…",
+      [
+       "web"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "word",
+   "per": true,
+   "every": 9,
+   "if": {
+    "day": [
+     3,
+     null
+    ],
+    "slot": [
+     0,
+     2
+    ]
+   },
+   "chance": 0.5,
+   "do": [
+    {
+     "word": 1
     }
    ]
   }

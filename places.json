@@ -1,5 +1,5 @@
 {
- "about": "Where she can go. areas: a part of the map and its spots, in order. spots: name, about, away = what someone’s away message says while they are there, bg = a painted placeholder until there is art (art: true = places/<id>.webp, made by place_art.py; pos = the part of the picture to keep in view when it is cropped, so she stands on the ground; dark = how much to dim a daytime picture in each part of the day), open = [morning, afternoon, evening, late night] if it ever closes, do = what she can do to pass the time there and what she might see, soon = not built yet. Who goes where is at in people.json; what happens there is in story/*.txt. invite: a place she can only go when she has a plan there (a party); it is not on the map otherwise. with: what two people can do together there (label), how it goes (text, {who}), and the interests it suits (fits): if she has learned that they are into one of those, it goes better.",
+ "about": "Where she can go. areas: a part of the map and its spots, in order. spots: name, about, away = what someone’s away message says while they are there, bg = a painted placeholder until there is art (art: true = places/<id>.webp, made by place_art.py; pos = the part of the picture to keep in view when it is cropped, so she stands on the ground; dark = how much to dim a daytime picture in each part of the day), open = [morning, afternoon, evening, late night] if it ever closes, wear = the look the place calls for (an occasion in world.json; people notice, see fit in world.js), do = what she can do to pass the time there and what she might see, soon = not built yet. Who goes where is at in people.json; what happens there is in story/*.txt. invite: a place she can only go when she has a plan there (a party); it is not on the map otherwise. with: what two people can do together there (label), how it goes (text, {who}), and the interests it suits (fits): if she has learned that they are into one of those, it goes better.",
  "areas": [
   {
    "id": "westbrook",
@@ -71,7 +71,8 @@
      "oldtimes",
      "philosophy"
     ]
-   }
+   },
+   "wear": "cozy"
   },
   "library": {
    "name": "Hargrove Library",
@@ -114,7 +115,8 @@
      "horror",
      "history"
     ]
-   }
+   },
+   "wear": "class"
   },
   "cafe": {
    "name": "The Sugar Cube Café",
@@ -157,7 +159,8 @@
      "music",
      "film"
     ]
-   }
+   },
+   "wear": "date"
   },
   "field": {
    "name": "Wolves Field",
@@ -189,7 +192,8 @@
      "games",
      "roadtrips"
     ]
-   }
+   },
+   "wear": "game"
   },
   "lot": {
    "name": "Lot C",
@@ -225,7 +229,8 @@
      "parties",
      "nightlife"
     ]
-   }
+   },
+   "wear": "garage"
   },
   "hall": {
    "name": "Whitmore Lecture Hall",
@@ -244,8 +249,42 @@
   },
   "velvet": {
    "name": "The Velvet Room",
-   "about": "Cruz’s club. Static Kiss plays the back room.",
-   "soon": true
+   "about": "A black door under a pink neon V. Red velvet to the ceiling, one disco ball, and a corner booth that is always taken.",
+   "away": "at the velvet room. can’t hear u",
+   "open": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "bg": "radial-gradient(circle at 50% 14%,#fff 0 2%,#ffd1f0 3%,#ff7ac800 11%),radial-gradient(circle,#ff9ad966 0 2px,#fff0 3px) 0 0/52px 52px,linear-gradient(#2a0620,#6e1245 46%,#a3195f 62%,#1c0416 62%,#3a0a2a)",
+   "do": {
+    "label": "Watch the room from the bar",
+    "text": [
+     "The DJ plays the same song twice and everybody pretends it’s a remix.",
+     "A girl in a feather boa loses the boa, finds a better boa, and leaves with both.",
+     "Cruz crosses the whole floor without finishing a single conversation. Everybody he leaves looks pleased.",
+     "The man with the clipboard lets in a guy in a suit and turns away a guy in the same suit.",
+     "Somebody at the next table is telling a secret, loudly, to be heard over the music."
+    ]
+   },
+   "with": {
+    "label": "Take the corner booth",
+    "text": [
+     "You and {who} take the corner booth and rate every outfit that comes through the door.",
+     "You and {who} dance to one song, badly, and then defend the booth from a bachelorette party."
+    ],
+    "fits": [
+     "nightlife",
+     "parties",
+     "fashion",
+     "music",
+     "altmusic",
+     "snowglobes",
+     "family"
+    ]
+   },
+   "wear": "club"
   },
   "starlite": {
    "name": "Starlite Video",
@@ -268,7 +307,8 @@
    "invite": true,
    "bg": "radial-gradient(circle at 20% 30%,#ffe9a8 0 2%,#ffe9a800 6%),radial-gradient(circle at 50% 24%,#ffc4e4 0 2%,#ffc4e400 6%),radial-gradient(circle at 80% 30%,#ffe9a8 0 2%,#ffe9a800 6%),linear-gradient(#1c1b46,#4a3a78 46%,#2b5d56 46%,#173f3a)",
    "art": true,
-   "pos": "40% 50%"
+   "pos": "40% 50%",
+   "wear": "party"
   },
   "lake_dock": {
    "name": "The dock",
@@ -276,7 +316,8 @@
    "invite": true,
    "bg": "radial-gradient(circle at 74% 16%,#fff7d6 0 4%,#fff7d600 12%),linear-gradient(#141338,#3b3a78 50%,#20365f 50%,#101c3a 84%,#6b4a32 84%)",
    "art": true,
-   "pos": "45% 60%"
+   "pos": "45% 60%",
+   "wear": "party"
   },
   "lake_kitchen": {
    "name": "The Blakes’ kitchen",
@@ -284,7 +325,8 @@
    "invite": true,
    "bg": "repeating-linear-gradient(90deg,#f3e7da 0 58px,#e2d2c0 58px 60px) top/100% 52% no-repeat,linear-gradient(#f3e7da 52%,#b98d6a 52% 56%,#8a6a52 56%)",
    "art": true,
-   "pos": "50% 60%"
+   "pos": "50% 60%",
+   "wear": "party"
   },
   "lake_den": {
    "name": "The den",
@@ -292,7 +334,8 @@
    "invite": true,
    "bg": "radial-gradient(circle at 20% 30%,#ffe9a8 0 2%,#ffe9a800 6%),radial-gradient(circle at 50% 24%,#ffc4e4 0 2%,#ffc4e400 6%),radial-gradient(circle at 80% 30%,#ffe9a8 0 2%,#ffe9a800 6%),linear-gradient(#5a2340,#8a3a5c 58%,#3a1a2c 58%)",
    "art": true,
-   "pos": "35% 60%"
+   "pos": "35% 60%",
+   "wear": "party"
   },
   "gym": {
    "name": "The Westbrook gym",
@@ -300,7 +343,8 @@
    "invite": true,
    "bg": "radial-gradient(circle at 50% 18%,#fff 0 3%,#fff0 9%),radial-gradient(circle,#ffffffaa 0 2px,#fff0 3px) 0 0/46px 46px,linear-gradient(#2a2a66,#6a5aa8 62%,#c9a06a 62%,#8a6a44)",
    "art": true,
-   "pos": "52% 50%"
+   "pos": "52% 50%",
+   "wear": "formal"
   },
   "gym_lounge": {
    "name": "The punch table",
@@ -308,7 +352,8 @@
    "invite": true,
    "bg": "radial-gradient(circle at 50% 18%,#fff 0 3%,#fff0 9%),radial-gradient(circle,#ffffffaa 0 2px,#fff0 3px) 0 0/46px 46px,linear-gradient(#2a2a66,#6a5aa8 62%,#c9a06a 62%,#8a6a44)",
    "art": true,
-   "pos": "30% 50%"
+   "pos": "30% 50%",
+   "wear": "formal"
   },
   "gym_stage": {
    "name": "The stage",
@@ -316,7 +361,24 @@
    "invite": true,
    "bg": "radial-gradient(circle at 50% 18%,#fff 0 3%,#fff0 9%),radial-gradient(circle,#ffffffaa 0 2px,#fff0 3px) 0 0/46px 46px,linear-gradient(#2a2a66,#6a5aa8 62%,#c9a06a 62%,#8a6a44)",
    "art": true,
-   "pos": "70% 50%"
+   "pos": "70% 50%",
+   "wear": "formal"
+  },
+  "gym_steps": {
+   "name": "The gym steps",
+   "about": "Snow coming down, and the music still going behind the doors.",
+   "invite": true,
+   "bg": "radial-gradient(circle at 50% 18%,#fff 0 3%,#fff0 9%),radial-gradient(circle,#ffffffaa 0 2px,#fff0 3px) 0 0/46px 46px,linear-gradient(#2a2a66,#6a5aa8 62%,#c9a06a 62%,#8a6a44)",
+   "art": true,
+   "pos": "50% 50%",
+   "wear": "formal"
+  },
+  "home": {
+   "name": "Your place",
+   "about": "Home.",
+   "invite": true,
+   "wear": "cozy",
+   "bg": "radial-gradient(circle,#fff3b8 0 3px,#ffe9a000 6px) 0 7%/54px 38px repeat-x,radial-gradient(ellipse at 50% 100%,#ffffff55 0 30%,#fff0 60%),linear-gradient(#f7cfe6 0 66%,#fff7fb 66% 67.500%,#e2b08c 67.500% 100%)"
   }
  }
 }

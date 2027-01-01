@@ -1,5 +1,5 @@
 {
- "about": "Her semester: the story's spine. chapters: in order, each finished when `need` of its goals are done. goals: ch = chapter, text = what her diary's to-do page says, hint = how, if = when it counts as done (conditions as in story.json, plus count [what, at least]: pals, been, irl, shared, mems, wall, top, did, close, knows, ranked, signed, eggs). entries: what she writes in her diary, once each, the first time `if` is true. traits: what she gets known as when she talks one way `known` times (title), and her yearbook superlative (best). sign: what people write in her yearbook, by where the two of them ended up (love, crush, close, friend, cold); any = everyone without their own.",
+ "about": "Her semester: the story's spine. chapters: in order, each finished when `need` of its goals are done. goals: ch = chapter, text = what her diary's to-do page says, hint = how, if = when it counts as done (conditions as in story.json, plus count [what, at least]: pals, been, irl, shared, mems, wall, top, did, close, knows, ranked, signed, eggs, gave). entries: what she writes in her diary, once each, the first time `if` is true. traits: what she gets known as when she talks one way `known` times (title), and her yearbook superlative (best). sign: what people write in her yearbook, by where the two of them ended up (love, crush, close, friend, cold); any = everyone without their own. go (on a goal or a daily) = where its button takes her: a tab, then its view ($me = her). daily: little things to do; three are picked each day and world.js marks them done as she does them (did). wait = a goal that comes to her by itself, so it is listed after things she can do now.",
  "known": 10,
  "chapters": [
   {
@@ -45,7 +45,11 @@
      3,
      null
     ]
-   }
+   },
+   "go": [
+    "web",
+    "people"
+   ]
   },
   {
    "id": "been",
@@ -58,7 +62,10 @@
      3,
      null
     ]
-   }
+   },
+   "go": [
+    "out"
+   ]
   },
   {
    "id": "irl",
@@ -71,7 +78,10 @@
      1,
      null
     ]
-   }
+   },
+   "go": [
+    "out"
+   ]
   },
   {
    "id": "shared",
@@ -84,7 +94,10 @@
      1,
      null
     ]
-   }
+   },
+   "go": [
+    "web"
+   ]
   },
   {
    "id": "knows",
@@ -97,7 +110,10 @@
      3,
      null
     ]
-   }
+   },
+   "go": [
+    "chat"
+   ]
   },
   {
    "id": "did",
@@ -110,7 +126,10 @@
      1,
      null
     ]
-   }
+   },
+   "go": [
+    "out"
+   ]
   },
   {
    "id": "top",
@@ -123,7 +142,12 @@
      4,
      null
     ]
-   }
+   },
+   "go": [
+    "web",
+    "who",
+    "$me"
+   ]
   },
   {
    "id": "close",
@@ -136,7 +160,10 @@
      1,
      null
     ]
-   }
+   },
+   "go": [
+    "chat"
+   ]
   },
   {
    "id": "mems",
@@ -149,7 +176,10 @@
      3,
      null
     ]
-   }
+   },
+   "go": [
+    "out"
+   ]
   },
   {
    "id": "asked",
@@ -160,7 +190,11 @@
     "flag": [
      "lake_asked@{g}"
     ]
-   }
+   },
+   "go": [
+    "chat"
+   ],
+   "wait": true
   },
   {
    "id": "lake",
@@ -171,7 +205,11 @@
     "saw": [
      "lake_party"
     ]
-   }
+   },
+   "go": [
+    "cal"
+   ],
+   "wait": true
   },
   {
    "id": "known",
@@ -187,7 +225,11 @@
      "bold",
      "shady"
     ]
-   }
+   },
+   "go": [
+    "chat"
+   ],
+   "wait": true
   },
   {
    "id": "eggs",
@@ -200,18 +242,26 @@
      3,
      null
     ]
-   }
+   },
+   "go": [
+    "room",
+    "diary",
+    "secrets"
+   ]
   },
   {
    "id": "who",
    "ch": 3,
    "text": "Find out who westbrook_whispers is",
-   "hint": "Somebody films everything. Try the café.",
+   "hint": "Everybody says it’s the guy who films everything. Ask him at the café. Then try the Velvet Room at night.",
    "if": {
     "kept": [
      "whispers"
     ]
-   }
+   },
+   "go": [
+    "out"
+   ]
   },
   {
    "id": "mic",
@@ -222,7 +272,10 @@
     "flag": [
      "mic_played@{g}"
     ]
-   }
+   },
+   "go": [
+    "out"
+   ]
   },
   {
    "id": "ranked",
@@ -235,7 +288,11 @@
      1,
      null
     ]
-   }
+   },
+   "go": [
+    "web",
+    "people"
+   ]
   },
   {
    "id": "wall",
@@ -248,7 +305,10 @@
      2,
      null
     ]
-   }
+   },
+   "go": [
+    "chat"
+   ]
   },
   {
    "id": "date",
@@ -259,7 +319,11 @@
     "flag": [
      "ball_with@{g}"
     ]
-   }
+   },
+   "go": [
+    "chat"
+   ],
+   "wait": true
   },
   {
    "id": "ball",
@@ -270,7 +334,11 @@
     "saw": [
      "snow_ball"
     ]
-   }
+   },
+   "go": [
+    "cal"
+   ],
+   "wait": true
   },
   {
    "id": "signed",
@@ -286,7 +354,102 @@
      5,
      null
     ]
-   }
+   },
+   "go": [
+    "room",
+    "yearbook"
+   ],
+   "wait": true
+  },
+  {
+   "id": "tiff",
+   "ch": 2,
+   "text": "Find out what Tiff is hiding",
+   "hint": "She’s at the café or the courtyard by day. Meet her first. She doesn’t love it.",
+   "if": {
+    "flag": [
+     "tiff_settled@{g}"
+    ]
+   },
+   "go": [
+    "out"
+   ]
+  },
+  {
+   "id": "gift",
+   "ch": 1,
+   "text": "Give someone a gift",
+   "hint": "My place › Gem Boutique. Then give it in Chat, or when you’re at the same place.",
+   "if": {
+    "count": [
+     "gave",
+     1,
+     null
+    ]
+   },
+   "go": [
+    "room",
+    "shop"
+   ]
+  },
+  {
+   "id": "velvet",
+   "ch": 2,
+   "text": "Get on the list at the Velvet Room",
+   "hint": "It’s around town, and it only opens in the evening.",
+   "if": {
+    "flag": [
+     "velvet_in@{g}"
+    ]
+   },
+   "go": [
+    "out"
+   ]
+  },
+  {
+   "id": "battle",
+   "ch": 1,
+   "text": "Win a style battle",
+   "hint": "PixiePage › Feed. Find a Style battle post, dress for the challenge, then battle.",
+   "if": {
+    "count": [
+     "wins",
+     1,
+     null
+    ]
+   },
+   "go": [
+    "web",
+    "feed"
+   ]
+  },
+  {
+   "id": "fans_cruz",
+   "ch": 3,
+   "text": "Get more followers than Cruz",
+   "hint": "Post outfits that commit to one look, win style battles, finish goals. Your page shows who’s ahead.",
+   "if": {
+    "ahead": "cruz"
+   },
+   "go": [
+    "web",
+    "me"
+   ],
+   "wait": true
+  },
+  {
+   "id": "fans_tiff",
+   "ch": 4,
+   "text": "Get more followers than Tiff",
+   "hint": "She has the biggest page at Westbrook. Beating her in a style battle is worth triple.",
+   "if": {
+    "ahead": "tiff"
+   },
+   "go": [
+    "web",
+    "me"
+   ],
+   "wait": true
   }
  ],
  "traits": {
@@ -313,6 +476,10 @@
   "shady": {
    "title": "The Ice Queen",
    "best": "Best Comeback"
+  },
+  "mean": {
+   "title": "The Bully",
+   "best": "Most Likely to Be the Reason for a New Site Rule"
   }
  },
  "unknown": {
@@ -375,7 +542,7 @@
      "lot_brothers"
     ]
    },
-   "text": "So they’re BROTHERS. The rude one and the one with the notes. Same jaw. I can’t believe I didn’t see the jaw."
+   "text": "Saw the Valentine brothers in the same place for the first time. Same jaw. They fight like two people who miss each other."
   },
   {
    "id": "close",
@@ -535,7 +702,7 @@
      "lake_played@{g}"
     ]
    },
-   "text": "He played. Four songs on the Blakes’ lawn, too loud, and his brother stood front and left the whole time. I told him to. He did it anyway, which is different."
+   "text": "He played. Four songs on the Blakes’ lawn, too loud, and his brother stood front and left the whole time. I didn’t know you could hear two people start to forgive each other. You can."
   },
   {
    "id": "left",
@@ -619,6 +786,33 @@
    "text": "There’s an anonymous page posting about everyone. Everyone says it’s awful. Everyone has it bookmarked."
   },
   {
+   "id": "velvet",
+   "if": {
+    "flag": [
+     "velvet_in@{g}"
+    ]
+   },
+   "text": "Got into the Velvet Room. Cruz held the rope himself and everybody watched. I think that was the point. I think I was the prop. I had a great time anyway."
+  },
+  {
+   "id": "tape",
+   "if": {
+    "flag": [
+     "julian_tape@{g}"
+    ]
+   },
+   "text": "It’s NOT Julian. But he has tape. Same guy in every clip, holding two drinks. There’s a door at the Velvet Room marked STAFF."
+  },
+  {
+   "id": "booth",
+   "if": {
+    "flag": [
+     "booth@{g}"
+    ]
+   },
+   "text": "Somebody texted him that I was in Cruz’s booth. From an unknown number. And Tiff came in through the staff door with a folder. I’m not crazy. Something’s going on."
+  },
+  {
    "id": "w_end",
    "if": {
     "flag": [
@@ -628,7 +822,7 @@
      "whispers"
     ]
    },
-   "text": "It was Julian. He’s taking it down and saying so, with his name on it. I think that’s the bravest boring thing I’ve seen anyone do."
+   "text": "It was Cruz. With Tiff picking who. He’s taking it down and putting his name on it. Everybody told him everything and nobody ever asked him one question back. I don’t forgive him. I get it, though, which is worse."
   },
   {
    "id": "w_kind",
@@ -640,7 +834,7 @@
      "whispers"
     ]
    },
-   "text": "It was Julian. I told him to make it nice instead. A gossip page where the gossip is people being decent. It might be the dumbest idea I’ve ever had. People love it."
+   "text": "It was Cruz, and Tiff. I told them to make it nice instead. A gossip page where the gossip is people being decent. It might be the dumbest idea I’ve ever had. People love it."
   },
   {
    "id": "w_owed",
@@ -649,7 +843,7 @@
      "whispers_owed@{g}"
     ]
    },
-   "text": "I know who Whispers is and I haven’t told anyone. He owes me. I don’t totally like who I was in that conversation. I’m keeping the favor anyway."
+   "text": "I know who Whispers is and I haven’t told anyone. They owe me. Tiff said I was “one of them.” I don’t totally like who I was in that office. I’m keeping the favor anyway."
   },
   {
    "id": "song",
@@ -694,7 +888,7 @@
      "ball_ethan@{g}"
     ]
    },
-   "text": "Ethan asked me to the Snow Ball in person, like it’s 1955. He brought a speech. He forgot the speech. It was better."
+   "text": "Ethan asked me to the Snow Ball. He had a speech. He practiced it on Kowalski. He skipped the whole thing and went straight to the end."
   },
   {
    "id": "b_marsh",
@@ -772,6 +966,143 @@
     ]
    },
    "text": "Yearbooks came. I’m scared to read what people wrote. I’m going to read it immediately."
+  },
+  {
+   "id": "tiff1",
+   "if": {
+    "flag": [
+     "tiff_met@{g}"
+    ]
+   },
+   "text": "Met Tiffany Vale. I was in her spot. She has a SPOT. She told me we’re in a race. I didn’t know we were in a race. I think I’d like to win it."
+  },
+  {
+   "id": "tiff2",
+   "if": {
+    "flag": [
+     "tiff_kept@{g}"
+    ]
+   },
+   "text": "I know something about Tiff that would change everything for her, and I’m not going to say it. Not even in here. (It makes me like her. That’s the worst part.)"
+  },
+  {
+   "id": "tiff3",
+   "if": {
+    "flag": [
+     "tiff_told@{g}"
+    ]
+   },
+   "text": "I told one person. I keep writing “just one person” like it’s going to start sounding better."
+  },
+  {
+   "id": "mika1",
+   "if": {
+    "flag": [
+     "mika_rival@{g}"
+    ]
+   },
+   "text": "Mika and I are rivals now, officially. We shook on it. She’s the most decent enemy I’ve ever had."
+  },
+  {
+   "id": "mika2",
+   "if": {
+    "flag": [
+     "mika_ok@{g}"
+    ]
+   },
+   "text": "Mika told me about Dayton. I don’t think she’d ever said it out loud. She bumped my fist after, like we’d just finished a set."
+  },
+  {
+   "id": "nori1",
+   "if": {
+    "flag": [
+     "nori_julian@{g}"
+    ]
+   },
+   "text": "Nori figured out who she actually likes while sitting on a library floor holding a plastic frog. I got to watch it happen on her face."
+  },
+  {
+   "id": "nori2",
+   "if": {
+    "flag": [
+     "nori_rival@{g}"
+    ]
+   },
+   "text": "I told Nori the truth about Marshall. She said I was allowed, and then she said she wasn’t going to stop drawing him. I respect her so much it’s ruining my life."
+  },
+  {
+   "id": "gift1",
+   "if": {
+    "count": [
+     "gave",
+     1,
+     null
+    ]
+   },
+   "text": "Gave somebody a present today. I practiced handing it over in the mirror. It went nothing like the mirror. It went better."
+  },
+  {
+   "id": "maple",
+   "if": {
+    "kept": [
+     "maple"
+    ]
+   },
+   "text": "Pizza on the floor with the girls. We’ve each got a thing this year. They didn’t ask what mine is. They’re waiting to see. Me too."
+  },
+  {
+   "id": "pals_crush",
+   "if": {
+    "flag": [
+     "pals_crush@{g}"
+    ]
+   },
+   "text": "The girls figured out who I like in about four minutes. I said his name twice. Apparently the second time I smiled at a wall."
+  },
+  {
+   "id": "entourage",
+   "if": {
+    "flag": [
+     "table@{g}"
+    ]
+   },
+   "text": "I sat at Tiffany Vale’s table. There are three rules and one is about soup. Half the school followed me by dinner. The other half looked at me like I’d moved away."
+  },
+  {
+   "id": "tiff_no",
+   "if": {
+    "flag": [
+     "tiff_no@{g}"
+    ]
+   },
+   "text": "The back booth and I are not a thing. She said she’s “recalculating.” I think that means it’s on. I think I’m glad."
+  },
+  {
+   "id": "passed_cruz",
+   "if": {
+    "flag": [
+     "passed_cruz@{g}"
+    ]
+   },
+   "text": "More followers than Cruz Bennett. He says he’s thrilled. Nobody says thrilled and means it."
+  },
+  {
+   "id": "passed_tiff",
+   "if": {
+    "flag": [
+     "passed_tiff@{g}"
+    ]
+   },
+   "text": "It happened. Biggest page at Westbrook, and it’s mine. It’s just a number. I looked at it eleven times before breakfast."
+  },
+  {
+   "id": "bully",
+   "if": {
+    "flag": [
+     "bully@{g}"
+    ]
+   },
+   "text": "Somebody called me a bully today. I laughed, and then I went and read my own comments from the top. I stopped laughing around the fourth one. I did get a lot of followers, though. I don’t know how I feel about that being the first thing I checked."
   }
  ],
  "sign": {
@@ -809,7 +1140,7 @@
    "cold": "i’ll be gracious: have a nice summer. —T"
   },
   "mika": {
-   "close": "best spot is by the drums. u know that now. come visit me at State or i’ll find u —mika",
+   "close": "best spot is by the drums. u know that now. wherever i end up, there’s a seat 4 u —mika",
    "friend": "ur alright!! keep showing up —mika",
    "cold": "k bye —m"
   },
@@ -828,5 +1159,63 @@
    "friend": "See you in the sequel. —Julian",
    "cold": "Cut. —J"
   }
- }
+ },
+ "daily": [
+  {
+   "id": "hi",
+   "text": "Chat with someone",
+   "go": [
+    "chat"
+   ]
+  },
+  {
+   "id": "face",
+   "text": "Talk to someone in person",
+   "go": [
+    "out"
+   ]
+  },
+  {
+   "id": "look",
+   "text": "Post today’s outfit",
+   "go": [
+    "web"
+   ]
+  },
+  {
+   "id": "together",
+   "text": "Do something together",
+   "go": [
+    "out"
+   ]
+  },
+  {
+   "id": "learn",
+   "text": "Learn something new about someone",
+   "go": [
+    "chat"
+   ]
+  },
+  {
+   "id": "nice",
+   "text": "Comment on two posts",
+   "go": [
+    "web"
+   ]
+  },
+  {
+   "id": "linger",
+   "text": "Hang around somewhere on campus",
+   "go": [
+    "out"
+   ]
+  },
+  {
+   "id": "online",
+   "text": "Hang out online with a friend",
+   "go": [
+    "chat"
+   ]
+  }
+ ]
 }
