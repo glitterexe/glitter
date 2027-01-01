@@ -1,0 +1,155 @@
+{
+ "about": "Where she can go. areas: a part of the map and its spots, in order. spots: name, about, away = what someone’s away message says while they are there, bg = a painted placeholder until there is art (art: true = use places/<id>.webp instead), open = [morning, afternoon, evening, late night] if it ever closes, do = what she can do to pass the time there and what she might see, soon = not built yet. Who goes where is at in people.json; what happens there is in story/*.txt.",
+ "areas": [
+  {
+   "id": "westbrook",
+   "name": "Westbrook University",
+   "about": "Brick, ivy and a wolf statue everyone has taken a photo with. Open to anyone who walks like they belong.",
+   "spots": [
+    "courtyard",
+    "library",
+    "cafe",
+    "field",
+    "lot",
+    "hall",
+    "radio"
+   ]
+  },
+  {
+   "id": "town",
+   "name": "Around town",
+   "about": "The rest of the city is still being built.",
+   "spots": [
+    "galleria",
+    "velvet",
+    "starlite",
+    "spin",
+    "boardwalk"
+   ]
+  }
+ ],
+ "spots": {
+  "courtyard": {
+   "name": "The Courtyard",
+   "about": "A fountain, four chess tables and a corkboard with a hundred flyers stapled over each other.",
+   "away": "in the courtyard. the fountain is loud",
+   "bg": "radial-gradient(circle at 80% 16%,#fffbe0 0 6%,#fffbe000 16%),linear-gradient(#a9d8ff,#ffd9ec 56%,#a8dc8c 56%,#7cc46a)",
+   "do": {
+    "label": "People-watch by the fountain",
+    "text": [
+     "Someone is handing out flyers for a band called Static Kiss. The flyer is mostly a skull.",
+     "Two freshmen argue about whether the wolf statue has a name. It does. It’s Gary.",
+     "A chess game at the far table ends with a handshake and one very long silence.",
+     "The fountain has exactly one rubber duck in it. Nobody knows who keeps replacing it."
+    ]
+   }
+  },
+  "library": {
+   "name": "Hargrove Library",
+   "about": "Four floors, green lamps, and a hush you could lean on. The good carrels are on three.",
+   "away": "at the library. shh",
+   "open": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "bg": "repeating-linear-gradient(90deg,#8a5a3a 0 6px,#c98f5c 6px 16px,#a86f45 16px 26px,#d9a974 26px 34px,#7a4a2e 34px 44px) top/100% 55% no-repeat,linear-gradient(#5b3a26 55%,#e0c4a0 55% 57%,#b08660 57%)",
+   "do": {
+    "label": "Study for a while",
+    "text": [
+     "You read the same paragraph three times. The fourth time it’s actually interesting.",
+     "Someone has left a note in the margin of your book: ‘wrong. see p. 212.’ It’s in very neat handwriting.",
+     "A cart of returns squeaks past. Every book on it is about chess.",
+     "Somewhere above you, a person is trying extremely hard not to laugh."
+    ]
+   }
+  },
+  "cafe": {
+   "name": "The Sugar Cube Café",
+   "about": "Mismatched mugs, a chalkboard menu and a corner table that is somehow always taken.",
+   "away": "at the sugar cube. getting coffee",
+   "open": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "bg": "radial-gradient(circle,#ffffff66 0 3px,#fff0 4px) 0 0/36px 36px,linear-gradient(#ffe3ee 60%,#c98f6a 60% 63%,#8c5a44 63%)",
+   "do": {
+    "label": "Order something and linger",
+    "text": [
+     "Your drink comes with a tiny sugar cube shaped like a heart. You keep it.",
+     "The chalkboard special is called ‘Finals Week’. It is four shots and an apology.",
+     "Someone at the counter orders a hot chocolate with extra marshmallows, very quietly.",
+     "The corner table opens up for exactly nine seconds."
+    ]
+   }
+  },
+  "field": {
+   "name": "Wolves Field",
+   "about": "The stadium and the practice field behind it. The bleachers are open to anyone who likes whistles.",
+   "away": "at the field",
+   "bg": "repeating-linear-gradient(90deg,#fff0 0 58px,#ffffff77 58px 61px) bottom/100% 50% no-repeat,linear-gradient(#8ecbff,#e2f3ff 50%,#46a457 50%,#2f8040)",
+   "do": {
+    "label": "Watch from the bleachers",
+    "text": [
+     "A whistle. Twenty-two people run into each other on purpose, then help each other up.",
+     "The marching band is practising the fight song. The tuba is having a hard day.",
+     "Number eleven throws one that hangs in the air so long somebody claps.",
+     "A coach yells a word you’re fairly sure is not a football term."
+    ]
+   }
+  },
+  "lot": {
+   "name": "Lot C",
+   "about": "The far parking lot. Cracked lines, one working streetlight, and a view of the whole sky.",
+   "away": "in lot c. don’t ask",
+   "bg": "repeating-linear-gradient(90deg,#fff0 0 70px,#ffffff55 70px 74px) bottom/100% 30% no-repeat,linear-gradient(#3b2f63,#c96a8f 50%,#f4a56b 58%,#3d3d48 58%,#2b2b33)",
+   "do": {
+    "label": "Sit on the curb for a while",
+    "text": [
+     "The streetlight flickers twice and holds. Someone has drawn a tiny crown on it in marker.",
+     "A truck with a Wolves sticker idles by the exit for a long time, then leaves.",
+     "You can hear a guitar from somewhere. Just four notes, over and over, getting better.",
+     "The sky does the thing where it’s three colors at once."
+    ]
+   }
+  },
+  "hall": {
+   "name": "Whitmore Lecture Hall",
+   "about": "Classes, debates and one famously uncomfortable seat.",
+   "soon": true
+  },
+  "radio": {
+   "name": "WBRK Campus Radio",
+   "about": "A closet with a transmitter and big dreams.",
+   "soon": true
+  },
+  "galleria": {
+   "name": "Sunset Galleria",
+   "about": "The mall. Tiff holds court at the fountain.",
+   "soon": true
+  },
+  "velvet": {
+   "name": "The Velvet Room",
+   "about": "Cruz’s club. Static Kiss plays the back room.",
+   "soon": true
+  },
+  "starlite": {
+   "name": "Starlite Video",
+   "about": "Julian’s staff picks shelf is a dare.",
+   "soon": true
+  },
+  "spin": {
+   "name": "Spin Cycle Records",
+   "about": "Dex is rude to customers at the listening booth.",
+   "soon": true
+  },
+  "boardwalk": {
+   "name": "The Boardwalk",
+   "about": "Photo booths, arcade lights, late pancakes.",
+   "soon": true
+  }
+ }
+}

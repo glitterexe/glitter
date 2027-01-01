@@ -1,53 +1,1407 @@
 {
- "about": "Who lives on PixiePage. Everyone here is an adult. romance: can fall for a girl. photo: their profile picture and pics: their photos, in people/<id>/ (people_art.py cuts them from the sheets). feels: can be hurt, confront her and unfriend her (needs confront lines in talk.json). nick: what friends call them. look: for anyone without their own art, a face and a hairstyle from the kit: {kit f or m, face 1-8, hair 1-12}. extra: a Lobby regular (she can restyle their hair). style: how good their outfits are, 0-100, and fits: posts outfits for style battles. doll: her character model once it exists (until then her photo is a placeholder). likes: how much each way of talking lands (1 = normal, above 1 = loves it, below 0 = hates it). pace: the trust they need before flirting feels okay. taste: outfit styles they love (see vibes in world.json). online: chance to be on in the morning, afternoon, evening, late night. chatty / talky: how often they post / comment. open: familiarity they need before adding a friend. interests: hide = familiarity before it shows on their page. bday: [month, day]. bonds: how two people feel about each other when the world starts: aff (affection), rom (romance), ten (tension); the world moves them from there. New person = an entry here plus their words in social.json and talk.json.",
+ "about": "Who lives on PixiePage. Everyone here is an adult. romance: can fall for a girl. photo: their profile picture and pics: their photos, in people/<id>/ (people_art.py cuts them from the sheets). feels: can be hurt, confront her and unfriend her (needs confront lines in talk.json). nick: what friends call them. look: for anyone without their own art, a face and a hairstyle from the kit: {kit f or m, face 1-8, hair 1-12}. extra: a Lobby regular (she can restyle their hair). style: how good their outfits are, 0-100, and fits: posts outfits for style battles. doll: her character model once it exists (until then her photo is a placeholder). likes: how much each way of talking lands (1 = normal, above 1 = loves it, below 0 = hates it). pace: the trust they need before flirting feels okay. taste: outfit styles they love (see vibes in world.json). online: chance to be on in the morning, afternoon, evening, late night. chatty / talky: how often they post / comment. open: familiarity they need before adding a friend. interests: hide = familiarity before it shows on their page. bday: [month, day]. bonds: how two people feel about each other when the world starts: aff (affection), rom (romance), ten (tension); the world moves them from there. New person = an entry here plus their words in social.json and talk.json. at = the chance they are at each spot (places.json) in each part of the day, in order of preference; secret = spots they would rather nobody knew about. moods = how they can wake up: w = how often (wd = on certain weekdays), text = what she can tell once they are friends, tones = how much more or less each way of talking lands that day. gossip = posts about who was seen with whom.",
  "people": {
-  "pixie": {"name": "Pixie", "age": 25, "pron": "she/her", "role": "runs this place ✧", "color": "#ff8fc8,#a98bf5", "bio": "i made PixiePage in my bedroom. i’m everyone’s first friend. be nice or be gone ✧", "meet": "everyone!", "status": "Married to the server", "interests": [{"id": "pixels"}, {"id": "music"}], "likes": {"shady": -1}, "taste": {"sweet": 1}, "online": [1, 1, 1, 1], "chatty": 0.12, "talky": 0.15, "open": 0, "doll": null, "look": {"kit": "f", "face": 1, "hair": 4}},
-  "gloss": {"name": "GLOSS zine", "age": 0, "pron": "the editors", "role": "the trend report ✧", "color": "#ff4aa4,#ffb8dc", "bio": "weekly trends, featured looks & zero mercy. post ur outfit to be featured.", "meet": "ur best look", "status": "In love with clothes", "interests": [{"id": "fashion"}, {"id": "shopping"}], "likes": {}, "taste": {}, "online": [1, 1, 1, 0.5], "chatty": 0.05, "talky": 0, "open": 0, "judge": true, "page": true, "doll": null},
-  "dex": {"name": "Dex Valentine", "nick": "Dex", "age": 23, "pron": "he/him", "role": "guitar, Static Kiss. trouble", "color": "#2c2832,#8a1c3c", "romance": true, "feels": true, "photo": "a", "pics": ["p4", "p1", "p3", "p2", "p5", "m7", "m4", "m3", "m6", "m5", "m1", "m2"], "bio": "guitar in Static Kiss. spin cycle records pays me 2 be rude 2 customers. no i won’t smile.", "meet": "someone who doesn’t bore me. good luck", "status": "Single. don’t ask", "interests": [{"id": "altmusic"}, {"id": "guitar"}, {"id": "motorcycles"}, {"id": "horror"}, {"id": "parties"}, {"id": "nights", "hide": 30}, {"id": "brother", "hide": 40}, {"id": "reading", "hide": 50}], "likes": {"bold": 1.5, "shady": 1.4, "funny": 1.2, "sweet": 0.3, "deep": 0.8, "flirty": 1, "sorry": 0.6}, "pace": 35, "taste": {"dark": 1.5, "street": 1.2, "retro": 0.8, "glam": 0.6, "sweet": 0.2, "preppy": -0.2}, "online": [0.05, 0.35, 0.8, 0.95], "chatty": 0.45, "talky": 0.6, "open": 6, "bday": [3, 9], "start": {"r": 6}, "doll": null},
-  "marshall": {"name": "Marshall Valentine", "age": 21, "pron": "he/him", "role": "valedictorian, philosophy. Westbrook U", "color": "#5a1a2c,#c9b08a", "romance": true, "feels": true, "photo": "a", "pics": ["p1", "p8", "p2", "p3", "p5", "p4", "p7", "p9", "p10", "p6"], "bio": "Philosophy and political science at Westbrook. Chess, Rachmaninoff, too much coffee. Yes, he’s my brother. No, I can’t explain him.", "meet": "Someone who disagrees with me and can say why.", "status": "Single", "interests": [{"id": "philosophy"}, {"id": "psychology"}, {"id": "literature"}, {"id": "history"}, {"id": "technology"}, {"id": "chess"}, {"id": "classical"}, {"id": "poetry", "hide": 45}, {"id": "failure", "hide": 60}], "likes": {"deep": 1.6, "bold": 1.4, "funny": 1.3, "sweet": 0.6, "flirty": 0.7, "shady": 0.5, "sorry": 1}, "pace": 55, "taste": {"preppy": 1.5, "retro": 1.2, "dark": 1, "sweet": 0.6, "glam": 0.3, "street": 0.3}, "online": [0.6, 0.5, 0.85, 0.5], "chatty": 0.4, "talky": 0.55, "open": 10, "bday": [11, 2], "doll": null},
-  "ethan": {"name": "Ethan Blake", "age": 22, "pron": "he/him", "role": "quarterback #11, Westbrook U", "color": "#1c2450,#efc55d", "romance": true, "feels": true, "photo": "a", "pics": ["p2", "p3", "p1", "p4", "p5", "p6"], "bio": "QB1 at Westbrook. road trips, bad movies, mom’s sunday dinners. go wolves!", "meet": "people who knew me before the jersey", "status": "Single", "interests": [{"id": "football"}, {"id": "fitness"}, {"id": "roadtrips"}, {"id": "comedies"}, {"id": "games"}, {"id": "traditions"}, {"id": "oldtimes", "hide": 55}, {"id": "pressure", "hide": 65}], "likes": {"funny": 1.4, "sweet": 1.3, "sorry": 1.3, "deep": 1.2, "flirty": 1.1, "bold": 1, "shady": -0.6}, "pace": 30, "taste": {"preppy": 1.4, "sweet": 1.2, "street": 1, "glam": 0.8, "retro": 0.7, "dark": 0.3}, "online": [0.5, 0.4, 0.8, 0.4], "chatty": 0.5, "talky": 0.65, "open": 0, "bday": [10, 11], "start": {"f": 46, "w": 24, "t": 14, "u": 40}, "doll": null},
-  "julian": {"name": "Julian Park", "age": 25, "pron": "he/him", "role": "film student, Starlite Video clerk", "color": "#2c2832,#85808e", "romance": true, "bio": "Film student. I work the counter at Starlite Video. My staff picks are correct.", "meet": "Someone who doesn’t talk during the movie.", "status": "Single", "interests": [{"id": "film"}, {"id": "classics"}, {"id": "romcoms", "hide": 35}, {"id": "thesis", "hide": 60}], "likes": {"funny": 1.5, "deep": 1.3, "sweet": 0.5, "flirty": 0.6, "shady": 1.2}, "pace": 50, "taste": {"preppy": 1.4, "dark": 1, "retro": 1, "glam": 0.2, "street": 0.4}, "online": [0.3, 0.7, 0.8, 0.3], "chatty": 0.35, "talky": 0.5, "open": 12, "bday": [1, 23], "doll": null, "feels": true, "look": {"kit": "m", "face": 5, "hair": 9}},
-  "cruz": {"name": "Cruz Bennett", "age": 26, "pron": "he/him", "role": "promoter, The Velvet Room", "color": "#a81566,#efc55d", "romance": true, "bio": "if there’s a party i probably threw it. on the list? ask me ;)", "meet": "anyone who can keep up", "status": "Single (ask again later)", "interests": [{"id": "nightlife"}, {"id": "fashion"}, {"id": "snowglobes", "hide": 30}, {"id": "family", "hide": 45}], "likes": {"flirty": 1.4, "bold": 1.5, "sweet": 0.8, "deep": 1.6, "shady": 1.1}, "pace": 0, "taste": {"glam": 1.5, "sweet": 1, "dark": 0.8, "preppy": 0.2, "street": 0.3}, "online": [0.1, 0.3, 0.6, 0.95], "chatty": 0.45, "talky": 0.6, "open": 0, "bday": [7, 30], "start": {"a": 6}, "doll": null, "feels": true, "look": {"kit": "m", "face": 2, "hair": 12}},
-  "tiff": {"name": "Tiffany Vale", "nick": "Tiff", "age": 23, "pron": "she/her", "role": "it girl. TIFFTIPS author", "color": "#ff9ccd,#efc55d", "bio": "ur favorite’s favorite. TIFFTIPS weekly. don’t copy my layout.", "meet": "ppl with taste (rare)", "status": "Single & thriving", "interests": [{"id": "fashion"}, {"id": "shopping"}, {"id": "sewing", "hide": 40}, {"id": "grandma", "hide": 55}], "likes": {"bold": 1.5, "shady": 1.3, "sweet": 0.6, "deep": 1.2}, "pace": 60, "taste": {"glam": 1.5, "sweet": 1.3, "preppy": 1, "street": -0.5, "dark": 0.3}, "online": [0.6, 0.8, 0.8, 0.3], "chatty": 0.5, "talky": 0.6, "open": 20, "bday": [8, 14], "start": {"r": 8}, "doll": null, "feels": true, "look": {"kit": "f", "face": 5, "hair": 2}, "style": 90, "fits": true},
-  "nori": {"name": "Nori Tanaka", "age": 22, "pron": "she/her", "role": "webcomic artist, layout maker", "color": "#ade9d4,#ff9ccd", "romance": true, "bio": "i draw a comic and make free page layouts. shy at first, then i don’t stop talking, sorry in advance ♡", "meet": "kind ppl. and ppl who like tiny things", "status": "Crushing (don’t ask)", "interests": [{"id": "comics"}, {"id": "pixels"}, {"id": "gachapon", "hide": 30}, {"id": "heroine", "hide": 50}], "likes": {"sweet": 1.5, "deep": 1.3, "funny": 1.2, "flirty": 0.8, "bold": 0.4, "shady": -1}, "pace": 45, "taste": {"sweet": 1.2, "retro": 1.3, "street": 0.8, "glam": 0.3}, "online": [0.2, 0.5, 0.7, 0.9], "chatty": 0.4, "talky": 0.5, "open": 0, "bday": [4, 2], "doll": null, "feels": true, "look": {"kit": "f", "face": 6, "hair": 8}, "style": 66, "fits": true},
-  "mika": {"name": "Mika Reyes", "age": 23, "pron": "she/her", "role": "drums, Static Kiss. bike messenger", "color": "#c24a55,#2c2832", "romance": true, "bio": "drummer. bike messenger. i say what i mean. practice is at 6.", "meet": "ppl who show up on time", "status": "Single", "interests": [{"id": "drums"}, {"id": "bikes"}, {"id": "music"}, {"id": "college", "hide": 50}], "likes": {"funny": 1.5, "bold": 1.3, "shady": 1.1, "sweet": 0.8}, "pace": 30, "taste": {"street": 1.5, "dark": 1.2, "retro": 0.6, "glam": 0.2, "sweet": 0.3}, "online": [0.5, 0.3, 0.7, 0.6], "chatty": 0.4, "talky": 0.5, "open": 5, "bday": [1, 5], "doll": null, "feels": true, "look": {"kit": "f", "face": 3, "hair": 10}, "style": 62, "fits": true},
-  "theo": {"name": "Theo Hart", "age": 27, "pron": "he/him", "role": "overnight DJ, WKSS “The Afterglow”", "color": "#1c2450,#a98bf5", "romance": true, "bio": "i host the Afterglow on WKSS, midnight to four. i mostly listen.", "meet": "people who are honest at 3am", "status": "Single", "interests": [{"id": "radio"}, {"id": "mixtapes"}, {"id": "tape", "hide": 45}, {"id": "insomnia", "hide": 60}], "likes": {"deep": 1.6, "sweet": 1.2, "bold": 0.7, "shady": -0.5}, "pace": 40, "taste": {"retro": 1.2, "dark": 1, "preppy": 1, "sweet": 0.8}, "online": [0, 0.1, 0.5, 1], "chatty": 0.5, "talky": 0.4, "open": 10, "bday": [1, 14], "doll": null, "feels": true, "look": {"kit": "m", "face": 7, "hair": 7}},
-  "coco": {"name": "Coco", "age": 23, "pron": "she/her", "role": "pocket pet mom", "color": "#ff9ccd,#ffe08a", "extra": true, "look": {"kit": "f", "face": 2, "hair": 6}, "bio": "gerald is my whole life. gerald is a pocket pet. do NOT ask how many geralds there have been", "meet": "ppl who are nice 2 gerald", "status": "In a relationship with a keychain", "interests": [], "likes": {}, "taste": {"sweet": 1.2}, "online": [0.6, 0.8, 0.8, 0.3], "chatty": 0.1, "talky": 0.3, "open": 0, "style": 50, "fits": true, "doll": null},
-  "wren": {"name": "Wren", "age": 25, "pron": "she/her", "role": "night gardener", "color": "#4fa98a,#2c2832", "extra": true, "look": {"kit": "f", "face": 4, "hair": 12}, "bio": "i garden at night. the plants prefer it. so do i", "meet": "anyone who can keep a fern alive", "status": "Single (the moon is a lot of work)", "interests": [], "likes": {}, "taste": {"retro": 1.2}, "online": [0, 0.2, 0.7, 0.9], "chatty": 0.1, "talky": 0.3, "open": 0, "style": 46, "fits": true, "doll": null},
-  "opal": {"name": "Opal", "age": 26, "pron": "she/her", "role": "horoscope inventor", "color": "#a98bf5,#ffd3e4", "extra": true, "look": {"kit": "f", "face": 7, "hair": 7}, "bio": "i write horoscopes 4 signs that don’t exist yet. ur welcome", "meet": "a Left Sock or a Lost Remote. no Staplers", "status": "Compatible with: Tuesdays", "interests": [], "likes": {}, "taste": {"preppy": 1.1}, "online": [0.5, 0.5, 0.8, 0.6], "chatty": 0.1, "talky": 0.3, "open": 0, "style": 52, "fits": true, "doll": null},
-  "violet": {"name": "Violet", "age": 24, "pron": "she/her", "role": "vampire (allegedly)", "color": "#532246,#160d14", "extra": true, "look": {"kit": "f", "face": 1, "hair": 5}, "bio": "i am 400 years old. (i’m 24.) i do not eat garlic bread. ask me about the night", "meet": "mortals of quality", "status": "Eternally single", "interests": [], "likes": {}, "taste": {"dark": 1.4}, "online": [0, 0.1, 0.8, 1], "chatty": 0.1, "talky": 0.3, "open": 0, "style": 55, "fits": true, "doll": null},
-  "bash": {"name": "Bash", "age": 24, "pron": "he/him", "role": "DJ (1 record)", "color": "#3c75b4,#ade9d4", "extra": true, "look": {"kit": "m", "face": 6, "hair": 2}, "bio": "i’m a DJ. i own 1 record. it’s whale sounds. book me", "meet": "anyone with a second record", "status": "Single. booking now", "interests": [], "likes": {}, "taste": {"street": 1.2}, "online": [0.2, 0.5, 0.8, 0.7], "chatty": 0.1, "talky": 0.3, "open": 0, "doll": null},
-  "kev": {"name": "Kev", "age": 22, "pron": "he/him", "role": "skater (flat ground only)", "color": "#c24a55,#efc55d", "extra": true, "look": {"kit": "m", "face": 1, "hair": 8}, "bio": "i skate. not hills. don’t ask about the hill", "meet": "ppl who won’t ask about the hill", "status": "Single. it’s complicated (with gravity)", "interests": [], "likes": {}, "taste": {"street": 1.3}, "online": [0.4, 0.8, 0.6, 0.2], "chatty": 0.1, "talky": 0.3, "open": 0, "doll": null},
-  "milo": {"name": "Milo", "age": 27, "pron": "he/him", "role": "haunts this chat", "color": "#85808e,#e2edff", "extra": true, "look": {"kit": "m", "face": 4, "hair": 6}, "bio": "i’m a ghost. i live in the dial-up. (i’m in my room. but spiritually)", "meet": "the living", "status": "It’s complicated (deceased?)", "interests": [], "likes": {}, "taste": {"dark": 1}, "online": [0.7, 0.7, 0.9, 0.9], "chatty": 0.1, "talky": 0.3, "open": 0, "doll": null},
-  "gus": {"name": "Gus", "age": 25, "pron": "he/him", "role": "gas station food critic", "color": "#c07f48,#ffdb94", "extra": true, "look": {"kit": "m", "face": 8, "hair": 10}, "bio": "i review gas station snacks with the seriousness they deserve", "meet": "someone who’ll split the nachos", "status": "Single. ready 2 mingle (at the slushie machine)", "interests": [], "likes": {}, "taste": {"retro": 1}, "online": [0.5, 0.7, 0.7, 0.5], "chatty": 0.1, "talky": 0.3, "open": 0, "doll": null}
+  "pixie": {
+   "name": "Pixie",
+   "age": 25,
+   "pron": "she/her",
+   "role": "runs this place ✧",
+   "color": "#ff8fc8,#a98bf5",
+   "bio": "i made PixiePage in my bedroom. i’m everyone’s first friend. be nice or be gone ✧",
+   "meet": "everyone!",
+   "status": "Married to the server",
+   "interests": [
+    {
+     "id": "pixels"
+    },
+    {
+     "id": "music"
+    }
+   ],
+   "likes": {
+    "shady": -1
+   },
+   "taste": {
+    "sweet": 1
+   },
+   "online": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "chatty": 0.12,
+   "talky": 0.15,
+   "open": 0,
+   "doll": null,
+   "look": {
+    "kit": "f",
+    "face": 1,
+    "hair": 4
+   }
+  },
+  "gloss": {
+   "name": "GLOSS zine",
+   "age": 0,
+   "pron": "the editors",
+   "role": "the trend report ✧",
+   "color": "#ff4aa4,#ffb8dc",
+   "bio": "weekly trends, featured looks & zero mercy. post ur outfit to be featured.",
+   "meet": "ur best look",
+   "status": "In love with clothes",
+   "interests": [
+    {
+     "id": "fashion"
+    },
+    {
+     "id": "shopping"
+    }
+   ],
+   "likes": {},
+   "taste": {},
+   "online": [
+    1,
+    1,
+    1,
+    0.5
+   ],
+   "chatty": 0.05,
+   "talky": 0,
+   "open": 0,
+   "judge": true,
+   "page": true,
+   "doll": null
+  },
+  "dex": {
+   "name": "Dex Valentine",
+   "nick": "Dex",
+   "age": 23,
+   "pron": "he/him",
+   "role": "guitar, Static Kiss. trouble",
+   "color": "#2c2832,#8a1c3c",
+   "romance": true,
+   "feels": true,
+   "photo": "a",
+   "pics": [
+    "p4",
+    "p1",
+    "p3",
+    "p2",
+    "p5",
+    "m7",
+    "m4",
+    "m3",
+    "m6",
+    "m5",
+    "m1",
+    "m2"
+   ],
+   "bio": "guitar in Static Kiss. spin cycle records pays me 2 be rude 2 customers. no i won’t smile.",
+   "meet": "someone who doesn’t bore me. good luck",
+   "status": "Single. don’t ask",
+   "interests": [
+    {
+     "id": "altmusic"
+    },
+    {
+     "id": "guitar"
+    },
+    {
+     "id": "motorcycles"
+    },
+    {
+     "id": "horror"
+    },
+    {
+     "id": "parties"
+    },
+    {
+     "id": "nights",
+     "hide": 30
+    },
+    {
+     "id": "brother",
+     "hide": 40
+    },
+    {
+     "id": "reading",
+     "hide": 50
+    }
+   ],
+   "likes": {
+    "bold": 1.5,
+    "shady": 1.4,
+    "funny": 1.2,
+    "sweet": 0.3,
+    "deep": 0.8,
+    "flirty": 1,
+    "sorry": 0.6
+   },
+   "pace": 35,
+   "taste": {
+    "dark": 1.5,
+    "street": 1.2,
+    "retro": 0.8,
+    "glam": 0.6,
+    "sweet": 0.2,
+    "preppy": -0.2
+   },
+   "online": [
+    0.05,
+    0.35,
+    0.8,
+    0.95
+   ],
+   "chatty": 0.45,
+   "talky": 0.6,
+   "open": 6,
+   "bday": [
+    3,
+    9
+   ],
+   "start": {
+    "r": 6
+   },
+   "doll": null,
+   "at": {
+    "lot": [
+     0,
+     0.5,
+     0.6,
+     0.5
+    ],
+    "library": [
+     0,
+     0,
+     0.15,
+     0
+    ],
+    "cafe": [
+     0.1,
+     0,
+     0,
+     0
+    ]
+   },
+   "secret": [
+    "library"
+   ],
+   "moods": {
+    "fine": {
+     "w": 5
+    },
+    "restless": {
+     "w": 2,
+     "text": "seems restless today",
+     "tones": {
+      "bold": 1.3,
+      "sweet": 0.6
+     }
+    },
+    "raw": {
+     "w": 1.2,
+     "text": "seems off today. Quieter",
+     "tones": {
+      "deep": 1.5,
+      "shady": -0.8,
+      "funny": 0.7
+     }
+    },
+    "wired": {
+     "w": 0,
+     "wd": {
+      "5": 6
+     },
+     "text": "is wired. It’s a show night",
+     "tones": {
+      "funny": 1.3,
+      "flirty": 1.2
+     }
+    }
+   }
+  },
+  "marshall": {
+   "name": "Marshall Valentine",
+   "age": 21,
+   "pron": "he/him",
+   "role": "valedictorian, philosophy. Westbrook U",
+   "color": "#5a1a2c,#c9b08a",
+   "romance": true,
+   "feels": true,
+   "photo": "a",
+   "pics": [
+    "p1",
+    "p8",
+    "p2",
+    "p3",
+    "p5",
+    "p4",
+    "p7",
+    "p9",
+    "p10",
+    "p6"
+   ],
+   "bio": "Philosophy and political science at Westbrook. Chess, Rachmaninoff, too much coffee. Yes, he’s my brother. No, I can’t explain him.",
+   "meet": "Someone who disagrees with me and can say why.",
+   "status": "Single",
+   "interests": [
+    {
+     "id": "philosophy"
+    },
+    {
+     "id": "psychology"
+    },
+    {
+     "id": "literature"
+    },
+    {
+     "id": "history"
+    },
+    {
+     "id": "technology"
+    },
+    {
+     "id": "chess"
+    },
+    {
+     "id": "classical"
+    },
+    {
+     "id": "poetry",
+     "hide": 45
+    },
+    {
+     "id": "failure",
+     "hide": 60
+    }
+   ],
+   "likes": {
+    "deep": 1.6,
+    "bold": 1.4,
+    "funny": 1.3,
+    "sweet": 0.6,
+    "flirty": 0.7,
+    "shady": 0.5,
+    "sorry": 1
+   },
+   "pace": 55,
+   "taste": {
+    "preppy": 1.5,
+    "retro": 1.2,
+    "dark": 1,
+    "sweet": 0.6,
+    "glam": 0.3,
+    "street": 0.3
+   },
+   "online": [
+    0.6,
+    0.5,
+    0.85,
+    0.5
+   ],
+   "chatty": 0.4,
+   "talky": 0.55,
+   "open": 10,
+   "bday": [
+    11,
+    2
+   ],
+   "doll": null,
+   "at": {
+    "library": [
+     0.5,
+     0.55,
+     0.55,
+     0
+    ],
+    "cafe": [
+     0.35,
+     0.15,
+     0.1,
+     0
+    ],
+    "courtyard": [
+     0.1,
+     0.2,
+     0.2,
+     0
+    ]
+   },
+   "moods": {
+    "composed": {
+     "w": 5
+    },
+    "wired": {
+     "w": 1.5,
+     "text": "has clearly had too much coffee",
+     "tones": {
+      "funny": 1.3,
+      "deep": 0.8
+     }
+    },
+    "brittle": {
+     "w": 1,
+     "text": "seems brittle today",
+     "tones": {
+      "sweet": 1.6,
+      "bold": 0.5,
+      "shady": -1
+     }
+    }
+   }
+  },
+  "ethan": {
+   "name": "Ethan Blake",
+   "age": 22,
+   "pron": "he/him",
+   "role": "quarterback #11, Westbrook U",
+   "color": "#1c2450,#efc55d",
+   "romance": true,
+   "feels": true,
+   "photo": "a",
+   "pics": [
+    "p2",
+    "p3",
+    "p1",
+    "p4",
+    "p5",
+    "p6"
+   ],
+   "bio": "QB1 at Westbrook. road trips, bad movies, mom’s sunday dinners. go wolves!",
+   "meet": "people who knew me before the jersey",
+   "status": "Single",
+   "interests": [
+    {
+     "id": "football"
+    },
+    {
+     "id": "fitness"
+    },
+    {
+     "id": "roadtrips"
+    },
+    {
+     "id": "comedies"
+    },
+    {
+     "id": "games"
+    },
+    {
+     "id": "traditions"
+    },
+    {
+     "id": "oldtimes",
+     "hide": 55
+    },
+    {
+     "id": "pressure",
+     "hide": 65
+    }
+   ],
+   "likes": {
+    "funny": 1.4,
+    "sweet": 1.3,
+    "sorry": 1.3,
+    "deep": 1.2,
+    "flirty": 1.1,
+    "bold": 1,
+    "shady": -0.6
+   },
+   "pace": 30,
+   "taste": {
+    "preppy": 1.4,
+    "sweet": 1.2,
+    "street": 1,
+    "glam": 0.8,
+    "retro": 0.7,
+    "dark": 0.3
+   },
+   "online": [
+    0.5,
+    0.4,
+    0.8,
+    0.4
+   ],
+   "chatty": 0.5,
+   "talky": 0.65,
+   "open": 0,
+   "bday": [
+    10,
+    11
+   ],
+   "start": {
+    "f": 46,
+    "w": 24,
+    "t": 14,
+    "u": 40
+   },
+   "doll": null,
+   "at": {
+    "field": [
+     0.3,
+     0.7,
+     0.3,
+     0
+    ],
+    "cafe": [
+     0.35,
+     0.1,
+     0.15,
+     0
+    ],
+    "courtyard": [
+     0.2,
+     0.1,
+     0.2,
+     0
+    ],
+    "lot": [
+     0,
+     0,
+     0.15,
+     0.25
+    ]
+   },
+   "moods": {
+    "sunny": {
+     "w": 5
+    },
+    "nervous": {
+     "w": 1,
+     "wd": {
+      "5": 5,
+      "6": 4
+     },
+     "text": "seems nervous. Game weekend",
+     "tones": {
+      "funny": 1.3,
+      "deep": 0.7,
+      "bold": 0.7
+     }
+    },
+    "flat": {
+     "w": 1.5,
+     "text": "seems tired today",
+     "tones": {
+      "sweet": 1.3,
+      "deep": 1.3,
+      "funny": 0.8
+     }
+    }
+   }
+  },
+  "julian": {
+   "name": "Julian Park",
+   "age": 25,
+   "pron": "he/him",
+   "role": "film student, Starlite Video clerk",
+   "color": "#2c2832,#85808e",
+   "romance": true,
+   "bio": "Film student. I work the counter at Starlite Video. My staff picks are correct.",
+   "meet": "Someone who doesn’t talk during the movie.",
+   "status": "Single",
+   "interests": [
+    {
+     "id": "film"
+    },
+    {
+     "id": "classics"
+    },
+    {
+     "id": "romcoms",
+     "hide": 35
+    },
+    {
+     "id": "thesis",
+     "hide": 60
+    }
+   ],
+   "likes": {
+    "funny": 1.5,
+    "deep": 1.3,
+    "sweet": 0.5,
+    "flirty": 0.6,
+    "shady": 1.2
+   },
+   "pace": 50,
+   "taste": {
+    "preppy": 1.4,
+    "dark": 1,
+    "retro": 1,
+    "glam": 0.2,
+    "street": 0.4
+   },
+   "online": [
+    0.3,
+    0.7,
+    0.8,
+    0.3
+   ],
+   "chatty": 0.35,
+   "talky": 0.5,
+   "open": 12,
+   "bday": [
+    1,
+    23
+   ],
+   "doll": null,
+   "feels": true,
+   "look": {
+    "kit": "m",
+    "face": 5,
+    "hair": 9
+   },
+   "at": {
+    "library": [
+     0.2,
+     0.3,
+     0.2,
+     0
+    ],
+    "cafe": [
+     0.2,
+     0.3,
+     0.3,
+     0
+    ]
+   }
+  },
+  "cruz": {
+   "name": "Cruz Bennett",
+   "age": 26,
+   "pron": "he/him",
+   "role": "promoter, The Velvet Room",
+   "color": "#a81566,#efc55d",
+   "romance": true,
+   "bio": "if there’s a party i probably threw it. on the list? ask me ;)",
+   "meet": "anyone who can keep up",
+   "status": "Single (ask again later)",
+   "interests": [
+    {
+     "id": "nightlife"
+    },
+    {
+     "id": "fashion"
+    },
+    {
+     "id": "snowglobes",
+     "hide": 30
+    },
+    {
+     "id": "family",
+     "hide": 45
+    }
+   ],
+   "likes": {
+    "flirty": 1.4,
+    "bold": 1.5,
+    "sweet": 0.8,
+    "deep": 1.6,
+    "shady": 1.1
+   },
+   "pace": 0,
+   "taste": {
+    "glam": 1.5,
+    "sweet": 1,
+    "dark": 0.8,
+    "preppy": 0.2,
+    "street": 0.3
+   },
+   "online": [
+    0.1,
+    0.3,
+    0.6,
+    0.95
+   ],
+   "chatty": 0.45,
+   "talky": 0.6,
+   "open": 0,
+   "bday": [
+    7,
+    30
+   ],
+   "start": {
+    "a": 6
+   },
+   "doll": null,
+   "feels": true,
+   "look": {
+    "kit": "m",
+    "face": 2,
+    "hair": 12
+   },
+   "at": {
+    "courtyard": [
+     0,
+     0.4,
+     0.4,
+     0.2
+    ],
+    "lot": [
+     0,
+     0,
+     0.2,
+     0.4
+    ]
+   },
+   "gossip": true
+  },
+  "tiff": {
+   "name": "Tiffany Vale",
+   "nick": "Tiff",
+   "age": 23,
+   "pron": "she/her",
+   "role": "it girl. TIFFTIPS author",
+   "color": "#ff9ccd,#efc55d",
+   "bio": "ur favorite’s favorite. TIFFTIPS weekly. don’t copy my layout.",
+   "meet": "ppl with taste (rare)",
+   "status": "Single & thriving",
+   "interests": [
+    {
+     "id": "fashion"
+    },
+    {
+     "id": "shopping"
+    },
+    {
+     "id": "sewing",
+     "hide": 40
+    },
+    {
+     "id": "grandma",
+     "hide": 55
+    }
+   ],
+   "likes": {
+    "bold": 1.5,
+    "shady": 1.3,
+    "sweet": 0.6,
+    "deep": 1.2
+   },
+   "pace": 60,
+   "taste": {
+    "glam": 1.5,
+    "sweet": 1.3,
+    "preppy": 1,
+    "street": -0.5,
+    "dark": 0.3
+   },
+   "online": [
+    0.6,
+    0.8,
+    0.8,
+    0.3
+   ],
+   "chatty": 0.5,
+   "talky": 0.6,
+   "open": 20,
+   "bday": [
+    8,
+    14
+   ],
+   "start": {
+    "r": 8
+   },
+   "doll": null,
+   "feels": true,
+   "look": {
+    "kit": "f",
+    "face": 5,
+    "hair": 2
+   },
+   "style": 90,
+   "fits": true,
+   "at": {
+    "cafe": [
+     0.3,
+     0.5,
+     0.3,
+     0
+    ],
+    "courtyard": [
+     0.3,
+     0.3,
+     0.2,
+     0
+    ]
+   },
+   "gossip": true
+  },
+  "nori": {
+   "name": "Nori Tanaka",
+   "age": 22,
+   "pron": "she/her",
+   "role": "webcomic artist, layout maker",
+   "color": "#ade9d4,#ff9ccd",
+   "romance": true,
+   "bio": "i draw a comic and make free page layouts. shy at first, then i don’t stop talking, sorry in advance ♡",
+   "meet": "kind ppl. and ppl who like tiny things",
+   "status": "Crushing (don’t ask)",
+   "interests": [
+    {
+     "id": "comics"
+    },
+    {
+     "id": "pixels"
+    },
+    {
+     "id": "gachapon",
+     "hide": 30
+    },
+    {
+     "id": "heroine",
+     "hide": 50
+    }
+   ],
+   "likes": {
+    "sweet": 1.5,
+    "deep": 1.3,
+    "funny": 1.2,
+    "flirty": 0.8,
+    "bold": 0.4,
+    "shady": -1
+   },
+   "pace": 45,
+   "taste": {
+    "sweet": 1.2,
+    "retro": 1.3,
+    "street": 0.8,
+    "glam": 0.3
+   },
+   "online": [
+    0.2,
+    0.5,
+    0.7,
+    0.9
+   ],
+   "chatty": 0.4,
+   "talky": 0.5,
+   "open": 0,
+   "bday": [
+    4,
+    2
+   ],
+   "doll": null,
+   "feels": true,
+   "look": {
+    "kit": "f",
+    "face": 6,
+    "hair": 8
+   },
+   "style": 66,
+   "fits": true,
+   "at": {
+    "library": [
+     0.2,
+     0.5,
+     0.3,
+     0
+    ],
+    "courtyard": [
+     0.2,
+     0.2,
+     0,
+     0
+    ]
+   }
+  },
+  "mika": {
+   "name": "Mika Reyes",
+   "age": 23,
+   "pron": "she/her",
+   "role": "drums, Static Kiss. bike messenger",
+   "color": "#c24a55,#2c2832",
+   "romance": true,
+   "bio": "drummer. bike messenger. i say what i mean. practice is at 6.",
+   "meet": "ppl who show up on time",
+   "status": "Single",
+   "interests": [
+    {
+     "id": "drums"
+    },
+    {
+     "id": "bikes"
+    },
+    {
+     "id": "music"
+    },
+    {
+     "id": "college",
+     "hide": 50
+    }
+   ],
+   "likes": {
+    "funny": 1.5,
+    "bold": 1.3,
+    "shady": 1.1,
+    "sweet": 0.8
+   },
+   "pace": 30,
+   "taste": {
+    "street": 1.5,
+    "dark": 1.2,
+    "retro": 0.6,
+    "glam": 0.2,
+    "sweet": 0.3
+   },
+   "online": [
+    0.5,
+    0.3,
+    0.7,
+    0.6
+   ],
+   "chatty": 0.4,
+   "talky": 0.5,
+   "open": 5,
+   "bday": [
+    1,
+    5
+   ],
+   "doll": null,
+   "feels": true,
+   "look": {
+    "kit": "f",
+    "face": 3,
+    "hair": 10
+   },
+   "style": 62,
+   "fits": true,
+   "at": {
+    "lot": [
+     0.1,
+     0.3,
+     0.3,
+     0.2
+    ],
+    "courtyard": [
+     0.1,
+     0.3,
+     0.2,
+     0
+    ]
+   }
+  },
+  "theo": {
+   "name": "Theo Hart",
+   "age": 27,
+   "pron": "he/him",
+   "role": "overnight DJ, WKSS “The Afterglow”",
+   "color": "#1c2450,#a98bf5",
+   "romance": true,
+   "bio": "i host the Afterglow on WKSS, midnight to four. i mostly listen.",
+   "meet": "people who are honest at 3am",
+   "status": "Single",
+   "interests": [
+    {
+     "id": "radio"
+    },
+    {
+     "id": "mixtapes"
+    },
+    {
+     "id": "tape",
+     "hide": 45
+    },
+    {
+     "id": "insomnia",
+     "hide": 60
+    }
+   ],
+   "likes": {
+    "deep": 1.6,
+    "sweet": 1.2,
+    "bold": 0.7,
+    "shady": -0.5
+   },
+   "pace": 40,
+   "taste": {
+    "retro": 1.2,
+    "dark": 1,
+    "preppy": 1,
+    "sweet": 0.8
+   },
+   "online": [
+    0,
+    0.1,
+    0.5,
+    1
+   ],
+   "chatty": 0.5,
+   "talky": 0.4,
+   "open": 10,
+   "bday": [
+    1,
+    14
+   ],
+   "doll": null,
+   "feels": true,
+   "look": {
+    "kit": "m",
+    "face": 7,
+    "hair": 7
+   }
+  },
+  "coco": {
+   "name": "Coco",
+   "age": 23,
+   "pron": "she/her",
+   "role": "pocket pet mom",
+   "color": "#ff9ccd,#ffe08a",
+   "extra": true,
+   "look": {
+    "kit": "f",
+    "face": 2,
+    "hair": 6
+   },
+   "bio": "gerald is my whole life. gerald is a pocket pet. do NOT ask how many geralds there have been",
+   "meet": "ppl who are nice 2 gerald",
+   "status": "In a relationship with a keychain",
+   "interests": [],
+   "likes": {},
+   "taste": {
+    "sweet": 1.2
+   },
+   "online": [
+    0.6,
+    0.8,
+    0.8,
+    0.3
+   ],
+   "chatty": 0.1,
+   "talky": 0.3,
+   "open": 0,
+   "style": 50,
+   "fits": true,
+   "doll": null
+  },
+  "wren": {
+   "name": "Wren",
+   "age": 25,
+   "pron": "she/her",
+   "role": "night gardener",
+   "color": "#4fa98a,#2c2832",
+   "extra": true,
+   "look": {
+    "kit": "f",
+    "face": 4,
+    "hair": 12
+   },
+   "bio": "i garden at night. the plants prefer it. so do i",
+   "meet": "anyone who can keep a fern alive",
+   "status": "Single (the moon is a lot of work)",
+   "interests": [],
+   "likes": {},
+   "taste": {
+    "retro": 1.2
+   },
+   "online": [
+    0,
+    0.2,
+    0.7,
+    0.9
+   ],
+   "chatty": 0.1,
+   "talky": 0.3,
+   "open": 0,
+   "style": 46,
+   "fits": true,
+   "doll": null
+  },
+  "opal": {
+   "name": "Opal",
+   "age": 26,
+   "pron": "she/her",
+   "role": "horoscope inventor",
+   "color": "#a98bf5,#ffd3e4",
+   "extra": true,
+   "look": {
+    "kit": "f",
+    "face": 7,
+    "hair": 7
+   },
+   "bio": "i write horoscopes 4 signs that don’t exist yet. ur welcome",
+   "meet": "a Left Sock or a Lost Remote. no Staplers",
+   "status": "Compatible with: Tuesdays",
+   "interests": [],
+   "likes": {},
+   "taste": {
+    "preppy": 1.1
+   },
+   "online": [
+    0.5,
+    0.5,
+    0.8,
+    0.6
+   ],
+   "chatty": 0.1,
+   "talky": 0.3,
+   "open": 0,
+   "style": 52,
+   "fits": true,
+   "doll": null
+  },
+  "violet": {
+   "name": "Violet",
+   "age": 24,
+   "pron": "she/her",
+   "role": "vampire (allegedly)",
+   "color": "#532246,#160d14",
+   "extra": true,
+   "look": {
+    "kit": "f",
+    "face": 1,
+    "hair": 5
+   },
+   "bio": "i am 400 years old. (i’m 24.) i do not eat garlic bread. ask me about the night",
+   "meet": "mortals of quality",
+   "status": "Eternally single",
+   "interests": [],
+   "likes": {},
+   "taste": {
+    "dark": 1.4
+   },
+   "online": [
+    0,
+    0.1,
+    0.8,
+    1
+   ],
+   "chatty": 0.1,
+   "talky": 0.3,
+   "open": 0,
+   "style": 55,
+   "fits": true,
+   "doll": null
+  },
+  "bash": {
+   "name": "Bash",
+   "age": 24,
+   "pron": "he/him",
+   "role": "DJ (1 record)",
+   "color": "#3c75b4,#ade9d4",
+   "extra": true,
+   "look": {
+    "kit": "m",
+    "face": 6,
+    "hair": 2
+   },
+   "bio": "i’m a DJ. i own 1 record. it’s whale sounds. book me",
+   "meet": "anyone with a second record",
+   "status": "Single. booking now",
+   "interests": [],
+   "likes": {},
+   "taste": {
+    "street": 1.2
+   },
+   "online": [
+    0.2,
+    0.5,
+    0.8,
+    0.7
+   ],
+   "chatty": 0.1,
+   "talky": 0.3,
+   "open": 0,
+   "doll": null
+  },
+  "kev": {
+   "name": "Kev",
+   "age": 22,
+   "pron": "he/him",
+   "role": "skater (flat ground only)",
+   "color": "#c24a55,#efc55d",
+   "extra": true,
+   "look": {
+    "kit": "m",
+    "face": 1,
+    "hair": 8
+   },
+   "bio": "i skate. not hills. don’t ask about the hill",
+   "meet": "ppl who won’t ask about the hill",
+   "status": "Single. it’s complicated (with gravity)",
+   "interests": [],
+   "likes": {},
+   "taste": {
+    "street": 1.3
+   },
+   "online": [
+    0.4,
+    0.8,
+    0.6,
+    0.2
+   ],
+   "chatty": 0.1,
+   "talky": 0.3,
+   "open": 0,
+   "doll": null
+  },
+  "milo": {
+   "name": "Milo",
+   "age": 27,
+   "pron": "he/him",
+   "role": "haunts this chat",
+   "color": "#85808e,#e2edff",
+   "extra": true,
+   "look": {
+    "kit": "m",
+    "face": 4,
+    "hair": 6
+   },
+   "bio": "i’m a ghost. i live in the dial-up. (i’m in my room. but spiritually)",
+   "meet": "the living",
+   "status": "It’s complicated (deceased?)",
+   "interests": [],
+   "likes": {},
+   "taste": {
+    "dark": 1
+   },
+   "online": [
+    0.7,
+    0.7,
+    0.9,
+    0.9
+   ],
+   "chatty": 0.1,
+   "talky": 0.3,
+   "open": 0,
+   "doll": null
+  },
+  "gus": {
+   "name": "Gus",
+   "age": 25,
+   "pron": "he/him",
+   "role": "gas station food critic",
+   "color": "#c07f48,#ffdb94",
+   "extra": true,
+   "look": {
+    "kit": "m",
+    "face": 8,
+    "hair": 10
+   },
+   "bio": "i review gas station snacks with the seriousness they deserve",
+   "meet": "someone who’ll split the nachos",
+   "status": "Single. ready 2 mingle (at the slushie machine)",
+   "interests": [],
+   "likes": {},
+   "taste": {
+    "retro": 1
+   },
+   "online": [
+    0.5,
+    0.7,
+    0.7,
+    0.5
+   ],
+   "chatty": 0.1,
+   "talky": 0.3,
+   "open": 0,
+   "doll": null
+  }
  },
  "bonds": [
-  ["dex", "mika", {"aff": 70, "ten": 15}],
-  ["dex", "nori", {"aff": 45}],
-  ["dex", "cruz", {"aff": 40, "ten": 20}],
-  ["dex", "theo", {"aff": 60}],
-  ["julian", "nori", {"aff": 65}],
-  ["julian", "tiff", {"aff": 30, "ten": 35}],
-  ["julian", "theo", {"aff": 50}],
-  ["cruz", "tiff", {"aff": 55, "rom": 45, "ten": 30}],
-  ["cruz", "theo", {"aff": 35}],
-  ["cruz", "mika", {"aff": 35, "ten": 30}],
-  ["tiff", "theo", {"aff": 35, "rom": 20, "ten": 45}],
-  ["tiff", "mika", {"aff": 25, "ten": 40}],
-  ["tiff", "nori", {"aff": 40}],
-  ["nori", "mika", {"aff": 55, "rom": 35}],
-  ["mika", "theo", {"aff": 50}],
-  ["pixie", "nori", {"aff": 70}],
-  ["pixie", "tiff", {"aff": 50, "ten": 10}],
-  ["gloss", "tiff", {"aff": 60}],
-  ["dex", "marshall", {"aff": 45, "ten": 62}],
-  ["ethan", "cruz", {"aff": 55}],
-  ["ethan", "tiff", {"aff": 50, "rom": 15}],
-  ["ethan", "marshall", {"aff": 42, "ten": 12}],
-  ["ethan", "dex", {"aff": 25, "ten": 40}],
-  ["marshall", "julian", {"aff": 60}],
-  ["marshall", "nori", {"aff": 45}],
-  ["marshall", "theo", {"aff": 45}],
-  ["ethan", "mika", {"aff": 40}]
+  [
+   "dex",
+   "mika",
+   {
+    "aff": 70,
+    "ten": 15
+   }
+  ],
+  [
+   "dex",
+   "nori",
+   {
+    "aff": 45
+   }
+  ],
+  [
+   "dex",
+   "cruz",
+   {
+    "aff": 40,
+    "ten": 20
+   }
+  ],
+  [
+   "dex",
+   "theo",
+   {
+    "aff": 60
+   }
+  ],
+  [
+   "julian",
+   "nori",
+   {
+    "aff": 65
+   }
+  ],
+  [
+   "julian",
+   "tiff",
+   {
+    "aff": 30,
+    "ten": 35
+   }
+  ],
+  [
+   "julian",
+   "theo",
+   {
+    "aff": 50
+   }
+  ],
+  [
+   "cruz",
+   "tiff",
+   {
+    "aff": 55,
+    "rom": 45,
+    "ten": 30
+   }
+  ],
+  [
+   "cruz",
+   "theo",
+   {
+    "aff": 35
+   }
+  ],
+  [
+   "cruz",
+   "mika",
+   {
+    "aff": 35,
+    "ten": 30
+   }
+  ],
+  [
+   "tiff",
+   "theo",
+   {
+    "aff": 35,
+    "rom": 20,
+    "ten": 45
+   }
+  ],
+  [
+   "tiff",
+   "mika",
+   {
+    "aff": 25,
+    "ten": 40
+   }
+  ],
+  [
+   "tiff",
+   "nori",
+   {
+    "aff": 40
+   }
+  ],
+  [
+   "nori",
+   "mika",
+   {
+    "aff": 55,
+    "rom": 35
+   }
+  ],
+  [
+   "mika",
+   "theo",
+   {
+    "aff": 50
+   }
+  ],
+  [
+   "pixie",
+   "nori",
+   {
+    "aff": 70
+   }
+  ],
+  [
+   "pixie",
+   "tiff",
+   {
+    "aff": 50,
+    "ten": 10
+   }
+  ],
+  [
+   "gloss",
+   "tiff",
+   {
+    "aff": 60
+   }
+  ],
+  [
+   "dex",
+   "marshall",
+   {
+    "aff": 45,
+    "ten": 62
+   }
+  ],
+  [
+   "ethan",
+   "cruz",
+   {
+    "aff": 55
+   }
+  ],
+  [
+   "ethan",
+   "tiff",
+   {
+    "aff": 50,
+    "rom": 15
+   }
+  ],
+  [
+   "ethan",
+   "marshall",
+   {
+    "aff": 42,
+    "ten": 12
+   }
+  ],
+  [
+   "ethan",
+   "dex",
+   {
+    "aff": 25,
+    "ten": 40
+   }
+  ],
+  [
+   "marshall",
+   "julian",
+   {
+    "aff": 60
+   }
+  ],
+  [
+   "marshall",
+   "nori",
+   {
+    "aff": 45
+   }
+  ],
+  [
+   "marshall",
+   "theo",
+   {
+    "aff": 45
+   }
+  ],
+  [
+   "ethan",
+   "mika",
+   {
+    "aff": 40
+   }
+  ]
  ]
 }

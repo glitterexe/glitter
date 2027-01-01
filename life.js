@@ -1,11 +1,11 @@
-// Her life outside the closet: her place, PixiePage, PixieChat and the calendar. Screen only; the rules are in world.js.
-// The closet panel shows four tabs (tabs in world.json). Buttons go in #items, anything to read goes in #page.
+// Her life outside the closet: her place, PixiePage, PixieChat, the calendar and going out (places and the scenes that happen there). Screen only; the rules are in world.js.
+// The closet panel shows its tabs (tabs in world.json). Buttons go in #items, anything to read goes in #page.
 // view = what the open tab shows, like ['who', 'dex'], ['post', 12] or ['chat', 'dex'].
 const Life={on:true,tab:'room',view:null,all:true,pick:null,re:null,was:'',shots:new Map(),line:Promise.resolve(),FULL:[222,40,580,1560],FACE:[376,60,270,270],
 mk(tag,cls,text,parent,f){const e=App.make(tag,text||'',parent,f);if(cls)e.className=cls;return e},
-open(tab='room',view=null){Beauty.on=false;this.on=true;S.at='home';this.tab=tab;this.view=view;this.pick=this.re=null;resize(tab==='room'&&!view?'mid':'up');render()},
+open(tab='room',view=null){Beauty.on=false;this.on=true;S.at='home';this.tab=tab;this.view=view;this.pick=this.re=this.told=null;if(tab==='room')World.W.me[who].at=null;resize(tab==='room'&&!view?'mid':'up');render()},
 leave(){this.on=false;S.at='closet';resize('mid');render()},
-go(n){n.new=0;const[k,a]=n.go||['web'];this.open(k==='chat'||k==='cal'?k:'web',k==='chat'||k==='post'||k==='who'?[k,a]:a?[a]:null)},
+go(n){n.new=0;const[k,a]=n.go||['web'];if(k==='out'){World.go(who,a);return this.open('out')}this.open(k==='chat'||k==='cal'?k:'web',k==='chat'||k==='post'||k==='who'?[k,a]:a?[a]:null)},
 when(t){const d=World.date(t);return d.text+' · '+d.slot},
 feel(r){return(r.w>=40?' · warm':'')+(r.a>=40?' · sparks ♡':'')+(r.t>=40?' · trusts me':'')+(r.p>=30?' · respects me':'')+(r.u>=30?' · unfinished business':'')+(r.r>=30?' · rivals':'')},
 // The like bar and the smaller feelings under it.
@@ -25,28 +25,29 @@ else{s.style.background='linear-gradient(135deg,'+p.color+')';s.style.fontSize=p
 // A copy of an item's closet picture, for outfits laid out flat.
 lay(id){const c=document.createElement('canvas'),s=SPR['thumb-'+id],f=s?.frame;if(!s)return c;c.width=f.width;c.height=f.height;sheet(s.atlas).then(i=>c.getContext('2d').drawImage(i,f.x,f.y,f.width,f.height,0,0,f.width,f.height),()=>0);return c},
 // ---- the screen
-render(pg){const W=World.W,g=who,d=World.date(),st=$('stage'),page=$('page');document.body.classList.remove('vanity');st.classList.remove('mirror');$('doll').style.transform='';st.dataset.when=d.mark+' '+d.text+' · '+d.slot;
-const door=(t,i,f)=>{const b=el('wears',t,f);b.className='door';b.prepend(icon(ICONS[i]))};door('Closet','closet',()=>this.leave());door('Beauty','lipstick',()=>{this.on=false;S.at='closet';Beauty.open()});
-el('acts','Pass time ▸',()=>{World.pass(g);render()}).title='Move to the next part of the day';
-$('cats').style.setProperty('--n',4);
+render(pg){const W=World.W,g=who,d=World.date(),st=$('stage'),page=$('page'),sc=W.scene?.g===g&&W.scene,at=W.me[g].at,sp=World.spots[at];document.body.classList.remove('vanity');st.classList.remove('mirror');$('doll').style.transform='';
+st.dataset.when=(sp?sp.name+' · ':'')+d.mark+' '+d.text+' · '+d.slot;if(sp)st.style.background=sp.art?'url(places/'+at+'.webp) center/cover':sp.bg;
+// In a scene the stage belongs to the people in it; otherwise the doors and the clock are there.
+if(sc&&this.tab==='out')this.cast(sc);else{const door=(t,i,f)=>{const b=el('wears',t,f);b.className='door';b.prepend(icon(ICONS[i]))};door('Closet','closet',()=>this.leave());door('Beauty','lipstick',()=>{this.on=false;S.at='closet';Beauty.open()});
+el('acts','Pass time ▸',()=>{World.pass(g);render()}).title='Move to the next part of the day'}
+$('cats').style.setProperty('--n',Object.keys(World.tabs).length);
 for(const t in World.tabs){const[label,pic]=World.tabs[t],b=el('cats',label,()=>this.open(t),t===this.tab);b.prepend(icon(pic));b.setAttribute('aria-pressed',t===this.tab);
-if(t==='web'&&World.unread(g,false)+W.me[g].reqs.length||t==='chat'&&(World.unread(g,true)||Object.values(W.chats[g]).some(c=>c.conv)))b.classList.add('new')}
-const key=this.tab+(this.view||[]).join();this[this.tab](g,page);
+if(t==='web'&&World.unread(g,false)+W.me[g].reqs.length||t==='chat'&&(World.unread(g,true)||Object.values(W.chats[g]).some(c=>c.conv))||t==='out'&&(sc||W.cal.some(e=>e.g===g&&e.scene&&e.state==='yes'&&e.t===W.t)))b.classList.add('new')}
+const key=this.tab+(this.view||[]).join()+(sc?sc.at+sc.i:'');this[this.tab](g,page);
 if(page.childNodes.length){page.hidden=false;$('items').hidden=true;page.scrollTop=this.down||this.tab==='chat'&&this.view?page.scrollHeight:key===this.was?pg:0}this.down=false;this.was=key;return'life-'+key},
 // ---- her place: the things in it (homes and things in world.json)
 room(g,page){const W=World.W,mk=this.mk,h=World.homes[g]||Object.values(World.homes)[0],v=this.view?.[0];
 if(!v){note(h.name+'. '+h.about);for(const id of h.things){const t=World.things[id],b=el('items','',()=>this.use(g,id));b.className='thing';b.disabled=!!t.soon;b.append(icon(t.icon||ICONS.more));App.make('span',t.label+(t.soon?'\ncoming soon ✨':t.hint?'\n'+t.hint:''),b)}return}
 el('kinds','‹ '+h.name,()=>this.open());
-if(v==='out'){note('The city is still being built. These places open soon ✨');for(const p of World.places){const b=el('items','',()=>{});b.className='thing';b.disabled=true;b.append(icon(ICONS.more));App.make('span',p.name+'\n'+p.about,b)}}
-else if(v==='mag'){const t=World.trend,c=mk('section','card',0,page),top=World.top(S.fits[g]);mk('h3',0,'GLOSS zine ✧ this week: '+t.name,c);mk('p',0,t.text,c);
+if(v==='mag'){const t=World.trend,c=mk('section','card',0,page),top=World.top(S.fits[g]);mk('h3',0,'GLOSS zine ✧ this week: '+t.name,c);mk('p',0,t.text,c);
 mk('p',0,top?'What you’re wearing right now reads '+World.vibeNames[top]+'.'+(top===t.vibe?' That’s the trend. Post it ✧':''):'You’re in your everyday clothes. Dress up and see how it reads.',c);
 mk('p','hint','Everyone on PixiePage has their own taste. Read their page and watch what they like.',c)}
-else if(v==='diary'){for(const n of World.ids){const r=W.rel[g][n],p=World.P[n];if(p.page||r.f<1)continue;const c=mk('section','card',0,page),k=r.know.filter(x=>x[0]!=='~').map(x=>World.interests[x]),t=r.know.filter(x=>x[0]==='~').map(x=>World.first(x.slice(1)));
+else if(v==='diary'){for(const n of World.ids){const r=W.rel[g][n],p=World.P[n];if(p.page||r.f<1)continue;const c=mk('section','card',0,page),k=r.know.filter(x=>World.interests[x]).map(x=>World.interests[x]),t=r.know.filter(x=>x[0]==='~').map(x=>World.first(x.slice(1)));
 mk('h3',0,p.name,c);mk('p',0,World.stageNames[World.stage(g,n)]+this.feel(r),c);this.bar(g,n,c);if(k.length)mk('p',0,'I asked about: '+k.join(', ')+'.',c);if(t.length)mk('p',0,'Told me about: '+t.join(', ')+'.',c)}
 if(!page.childNodes.length)mk('p',0,'Dear diary… I haven’t really met anyone yet. Time to go online ♡',page)}},
 use(g,id){const t=World.things[id];if(t.do==='sleep')return this.sleep(g);if(t.go==='closet')return this.leave();if(t.go==='beauty'){this.on=false;S.at='closet';return Beauty.open()}
 World.tabs[t.go]?this.open(t.go):this.open('room',[t.go])},
-sleep(g){World.sleep(g);App.banner('Good morning ☀ '+World.date().text);render()},
+sleep(g){World.W.me[g].at=null;World.sleep(g);App.banner('Good morning ☀ '+World.date().text);render()},
 // ---- PixiePage
 web(g,page){const W=World.W,me=W.me[g],mk=this.mk,v=this.view?.[0]||'feed',n=World.unread(g,false)+me.reqs.length;
 for(const[k,t]of[['feed','Feed'],['me','My page'],['people','People'],['lobby','Lobby'],['alerts','Alerts'+(n?' ('+n+')':'')]])el('kinds',t,()=>this.open('web',[k]),k===v);
@@ -79,7 +80,8 @@ mk('small',0,mine||W.on.includes(id)?'● online now':'☾ away: “'+(girl?me.a
 const F=(k,v)=>{if(!v)return;const f=mk('p','field',0,c);mk('b',0,k,f);f.append(v)},names=l=>l.map(i=>World.interests[i.id||i]).join(', ');
 if(girl){F('Mood',me.mood);F('Status',me.status);F('Listening to',me.song);F('About me',me.bio);F('Interests',names(me.interests));if(mine){F('Page views',String(me.views));F('Style battles won',String(me.wins||0))}}
 else{const sh=World.shown(g,id),hid=p.interests.length-sh.length;F('Status',World.status(id));F('About me',p.bio);F('Who I’d like to meet',p.meet);F('Interests',names(sh)+(hid?' · +'+hid+' you don’t know yet':''));
-if(!p.page){F('You two',World.stageNames[World.stage(g,id)]+this.feel(r));this.bar(g,id,c)}
+if(!p.page){const K=r.know.filter(x=>x[0]==='@'&&!p.secret?.includes(x.slice(1))).map(x=>World.spots[x.slice(1)].name),now=World.spots[W.at[id]];F('Around campus',(now&&my.friends.includes(id)&&!p.secret?.includes(W.at[id])?'At '+now.name+' right now. ':'')+(K.length?'You’ve run into each other at '+K.join(', ')+'.':''));
+F('You two',World.stageNames[World.stage(g,id)]+this.feel(r));this.bar(g,id,c)}
 if(p.extra){const row=mk('div','chips',0,c),own=W.npc[id].look;mk('button',0,'Give '+World.first(id)+' a new hairdo ✂',row,()=>{const l=own||p.look;W.npc[id].look={...l,hair:l.hair%12+1};render()});if(own)mk('button',0,'Back to their own hair',row,()=>{delete W.npc[id].look;render()})}
 else if(p.look);else if(p.pics){mk('p','field',0,c).append(mk('b',0,'Photos'));const gl=mk('div','pics',0,c);for(const k of p.pics){const im=mk('img',0,0,gl);im.src='people/'+id+'/'+k+'.webp';im.alt='';im.loading='lazy'}}else F('Photos','coming soon ✨');
 const row=mk('div','chips',0,c),fr=my.friends.includes(id);
@@ -117,15 +119,36 @@ if(!L.length)mk('p',0,'No buddies yet. Add friends on PixiePage ♡',page)},
 thread(g,n,page){const W=World.W,mk=this.mk,c=W.chats[g][n],on=W.on.includes(n),hd=mk('div','top',0,page),t=(hd.append(this.face(n,44)),mk('div','t',0,hd)),log=mk('div','log',0,page);el('kinds','‹ Buddies',()=>this.open('chat'));
 for(const x of W.notes)if(x.g===g&&x.go?.[0]==='chat'&&x.go[1]===n)x.new=0;
 mk('button','name',World.name(n),t,()=>this.open('web',['who',n]));mk('small',0,on?'● online':'☾ away: “'+World.away(n)+'”',t);
-if(World.P[n].feels)this.bar(g,n,page);
+const md=World.P[n].moods?.[W.npc[n].mood]?.text;if(md&&World.stage(g,n)>1)mk('small',0,World.first(n)+' '+md,t);if(World.P[n].feels)this.bar(g,n,page);
 let day=-1;for(const m of c.log){if((m.t/4|0)!==day){day=m.t/4|0;mk('div','day',World.date(m.t).text,log)}mk('div','say'+(m.by===g?' me':'')+(m.auto?' auto':''),(m.auto?'☾ away: ':'')+m.text,log)}if(!c.log.length)mk('div','day','No messages yet.',log);
-const plan=World.plan(g,n),r=mk('div','answers',0,page);if(plan)return void mk('button','on','Join: '+plan.title+' ✧',r,()=>{World.join(g,plan);render()});
+const plan=World.plan(g,n),r=mk('div','answers',0,page);if(plan)return void mk('button','on',plan.scene?'It’s time. Go to '+World.spots[plan.place].name+' ✧':'Join: '+plan.title+' ✧',r,()=>{if(plan.scene){World.go(g,plan.place);return this.open('out')}World.join(g,plan);render()});
 if(c.conv){for(const o of World.choices(g,n))mk('button',0,o.text,r,()=>{World.choose(g,n,o);render()});return}
 if(!W.me[g].friends.includes(n))return void mk('p','hint','Add '+World.first(n)+' as a friend to message them.',page);
 const T=World.topics(g,n),open=this.pick&&T.find(t=>t[0]===this.pick);r.className='chips';
 if(open){mk('button',0,'‹',r,()=>{this.pick=null;render()}).setAttribute('aria-label','Back');for(const[a,label]of open[2])mk('button',0,label,r,()=>{this.pick=null;World.speak(g,n,open[0],a);render()})}
 else for(const[k,label,args,done]of T)mk('button',0,label,r,()=>{if(args)this.pick=k;else World.speak(g,n,k);render()}).disabled=done;
 mk('p','hint',T.every(t=>t[3])?'You’ve talked about everything today. Tomorrow’s another day ♡':on?'':World.first(n)+' is away and will answer when they’re back online.',page)},
+// ---- going out: the map, then a place (who is there, what to do), then a scene
+out(g,page){const W=World.W,me=W.me[g],mk=this.mk,s=me.at,sp=World.spots[s];if(W.scene)return W.scene.g===g?this.scene(g,page):void mk('p',0,World.first(W.scene.g)+' is in the middle of something. Switch back to her to finish it.',page);
+if(sp&&sp.open&&!sp.open[World.slot]){me.at=null;App.banner(sp.name+' is closed for the night. You head home.');return render()}
+if(!sp){for(const a of World.areas){const c=mk('section','card',0,page);mk('h3',0,a.name,c);mk('p',0,a.about,c);
+for(const id of a.spots){const p=World.spots[id],shut=p.open&&!p.open[World.slot],due=World.today(g,id).length,b=mk('button','line'+(due?' on':''),0,c,()=>{World.go(g,id);render()}),t=mk('span','t',0,b);b.disabled=!!p.soon||shut;mk('b',0,(due?'✧ ':'')+p.name,t);mk('small',0,p.soon?'coming soon ✨':shut?'closed right now':p.about,t)}}return}
+el('kinds','‹ Map',()=>{World.go(g,null);this.told=null;render()});el('kinds','Go home',()=>this.open());
+const c=mk('section','card',0,page),here=World.there(s);mk('h3',0,sp.name,c);mk('p',0,sp.about,c);if(this.told)mk('p','tell',this.told,c);
+for(const e of World.today(g,s))mk('button','on','✧ '+e.title,mk('div','answers',0,c),()=>{World.arrive(g,e);render()});
+for(const e of W.cal)if(e.g===g&&e.scene&&e.state==='yes'&&e.t===W.t&&e.place!==s)mk('button','on','✧ It’s time: '+e.title+'. Go there ▸',mk('div','answers',0,c),()=>{World.go(g,e.place);render()});
+if(here.length)mk('p','field',0,c).append(mk('b',0,'Here right now'));else mk('p','hint','Nobody you know is here right now. People come and go through the day.',c);
+// A ✧ means they have something new to say here; otherwise it is small talk, once each part of the day.
+for(const n of here){const r=W.rel[g][n],done=r.said.irl===W.t,new_=!done&&World.open(g,s,'talk',n).length,b=mk('button','line'+(new_?' on':''),0,c,()=>{World.talk(g,n);render()}),t=(b.append(this.face(n,44)),mk('span','t',0,b));b.disabled=done;
+mk('b',0,(new_?'✧ ':'')+'Talk to '+World.first(n),t);mk('small',0,done?'You two just talked. Give it a while.':World.P[n].role,t)}
+mk('button','on',sp.do.label,mk('div','chips',0,page),()=>{this.told=World.linger(g,s);render()});mk('p','hint','Staying a while passes the time.',page)},
+// The people in the scene stand with her on the stage; whoever is speaking is lit.
+cast(sc){const c=this.mk('div',0,0,$('stage')),by=sc.lines[sc.i]?.[0];c.id='cast';for(const n of sc.cast){const f=this.mk('figure',n===by?'on':'',0,c);f.append(this.face(n,84));this.mk('figcaption',0,World.first(n),f)}},
+// One line at a time, with the two before it still in sight; at the end of a node, her choices.
+scene(g,page){const sc=World.W.scene,mk=this.mk,O=World.options(),box=mk('section','card vn',0,page),next=()=>{World.tap();render()};if(size==='up')resize('mid');
+if(sc.said&&!sc.i)mk('p','old','You: '+sc.said,box);for(const l of sc.lines.slice(Math.max(0,sc.i-2),sc.i))mk('p','old',(l[0]?World.first(l[0])+': ':'')+l[1],box);
+const l=sc.lines[sc.i];if(l){if(l[0]){const h=mk('p','by',0,box);mk('b',0,World.first(l[0]),h);if(l[2])mk('i',0,' '+l[2],h)}mk('p',l[0]?'now':'now tell',l[1],box)}
+if(O.length){const r=mk('div','answers',0,page);for(const o of O)mk('button',0,o.text,r,()=>{World.choice(o);render()})}else{box.onclick=next;mk('button','on','Next ▸',mk('div','chips',0,page),next)}},
 // ---- calendar: the clock, plans, what repeats, and what is still to come
 cal(g,page){const W=World.W,mk=this.mk,d=World.date(),c=mk('section','card',0,page),s=mk('div','chips',0,(mk('h3',0,d.text+', '+d.y,c),c)),wd=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 World.calendar.slots.forEach((n,i)=>mk('span','slot'+(i===World.slot?' on':''),World.calendar.marks[i]+' '+n,s));

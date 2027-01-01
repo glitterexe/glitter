@@ -103,7 +103,7 @@ function tap(c,id){const first=isNew(id);if(first){S.met.push(tag(id));slide=!ma
 const spots=()=>new Map([...$('items').children].map(b=>[b.dataset.id,[b.offsetLeft,b.offsetTop]]));
 function render(){const life=Life.on&&!Beauty.on;if(!life)for(const id of news(cat))if(!S.peek.includes(tag(id)))S.peek.push(tag(id));Save.write(S);const from=slide&&spots();slide=false;
 const fit=S.fits[who],worn=Object.values(fit),kinds=$('kinds').scrollLeft,at=$('items').scrollTop,pg=$('page').scrollTop;
-for(const i of['dolls','acts','wears','cats','kinds','items','page'])$(i).replaceChildren();$('page').hidden=true;$('items').hidden=false;document.body.classList.toggle('life',life);
+for(const i of['dolls','acts','wears','cats','kinds','items','page'])$(i).replaceChildren();$('cast')?.remove();$('page').hidden=true;$('items').hidden=false;document.body.classList.toggle('life',life);
 for(const n in DOLLS)el('dolls',DOLLS[n].name,()=>{who=n;render()},n===who);
 decorate();const drawn=layers(who,fit);$('stage').style.background=BG[room().bg];
 // Outside the closet and the vanity, her world has the screen: see life.js.
@@ -162,7 +162,7 @@ addEventListener('pointerup',end);addEventListener('pointercancel',end);
 pull.addEventListener('click',e=>{if(moved){moved=false;e.stopPropagation();e.preventDefault()}},true);
 $('grip').onclick=()=>resize({down:'mid',mid:'up',up:'mid'}[size])}
 const json=u=>fetch(u).then(r=>{if(!r.ok)throw u;return r.json()});
-Promise.all(['game.json','wardrobe.json','atlas.json','themes.json','beauty.json','beauty/faces.json','world.json','people.json','social.json','talk.json','story.json'].map(json)).then(([g,w,a,t,b,f,...life])=>{World.load(...life);THEMES=t.themes;SOON=t.soon;
+Promise.all(['game.json','wardrobe.json','atlas.json','themes.json','beauty.json','beauty/faces.json','world.json','people.json','social.json','talk.json','story.json','places.json','scenes.json'].map(json)).then(([g,w,a,t,b,f,...life])=>{World.load(...life);THEMES=t.themes;SOON=t.soon;
 for(const d of g.dolls)DOLLS[d.id]=d;for(const r of g.racks){RACK[r.id]=r;CATS[r.id]=[]}for(const t in g.tabs){RACK[t]=g.tabs[t];CATS[t]=null}BG=g.backdrops;
 ATLAS=a.atlases;SPR=a.sprites;Beauty.load(b,f);for(const i of w.items){ITEM[i.id]=i;(CATS[i.cat]??=[]).push(i.id)}
-S=Save.load(Object.keys(DOLLS));S.peek??=[];S.met??=Object.keys(ITEM).map(id=>Save.first?tag(id):id);World.start(Object.keys(DOLLS),who);Life.on=S.at!=='closet';resize('mid');render();App.start();new ResizeObserver(()=>{if(Beauty.close&&scene)paint(Beauty.frame())}).observe($('stage'))}).catch(e=>{console.error(e);$('stage').textContent='The wardrobe did not load. Please reopen the game.'});
+S=Save.load(Object.keys(DOLLS));S.peek??=[];S.met??=Object.keys(ITEM).map(id=>Save.first?tag(id):id);World.start(Object.keys(DOLLS),who);Life.on=S.at!=='closet';if(World.W.scene){who=World.W.scene.g;Life.on=true;Life.tab='out'}resize('mid');render();App.start();new ResizeObserver(()=>{if(Beauty.close&&scene)paint(Beauty.frame())}).observe($('stage'))}).catch(e=>{console.error(e);$('stage').textContent='The wardrobe did not load. Please reopen the game.'});

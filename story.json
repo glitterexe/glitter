@@ -1,51 +1,2191 @@
 {
- "about": "Things that can happen. Each time passes, every storylet whose if is true may happen (chance, default 1), at most a few at once, earlier ones first. It happens once, or again after every (in parts of a day). per = once for each girl. for = tried for each person (people) or each person with that field (romance); $who is that person. if: day [from, to], slot [0-3], wd [weekdays, 0 = Sunday], flag / no (flags), bond [a, b, aff|rom|ten, from, to], rel [person, f|t|a|w|r, from, to] or a list of those (how they feel about the girl playing), like [person, from, to] (her like bar with them), other [person, stat, at least] (someone else she could date has that much), friend, mem [person, memory], nomem, online, after [storylet, parts of a day], bday, single. do: post [who, text], comment [who, text, (on whose latest post)], bond [a, b, changes], rel [person, changes], flag, unflag, mem [person, memory], dm [person, conversation], ping (they message her), note [text], invite [person, title, when, conversation], set [person, {status, away}], request (they ask to be friends), trend (GLOSS announces the week’s trend), unfriend (they remove her), fitcheck (someone posts an outfit to battle, if battles are on), love. A step may have its own if. {me} = her name, {g} = her id, {who} = $who’s name. New story = a new entry; no code.",
+ "about": "Things that can happen. Each time passes, every storylet whose if is true may happen (chance, default 1), at most a few at once, earlier ones first. It happens once, or again after every (in parts of a day). per = once for each girl. for = tried for each person (people) or each person with that field (romance); $who is that person. if: day [from, to], slot [0-3], wd [weekdays, 0 = Sunday], flag / no (flags), bond [a, b, aff|rom|ten, from, to], rel [person, f|t|a|w|r, from, to] or a list of those (how they feel about the girl playing), like [person, from, to] (her like bar with them), other [person, stat, at least] (someone else she could date has that much), friend, mem [person, memory], nomem, online, after [storylet, parts of a day], bday, single, wear [styles] (what she has on reads as one of them), has [racks] (she is wearing something from each), mood [person, mood], saw / nosaw [scenes she has been in or not], know [person, interest], with (her partner), at [person, spot]. do: post [who, text], comment [who, text, (on whose latest post)], bond [a, b, changes], rel [person, changes], flag, unflag, mem [person, memory], dm [person, conversation], ping (they message her), note [text], invite [person, title, when, conversation], set [person, {status, away}], request (they ask to be friends), trend (GLOSS announces the week’s trend), unfriend (they remove her), fitcheck (someone posts an outfit to battle, if battles are on), meet [person, scene] (they ask her to meet for that scene), mood [person, mood], know [person, interest], love. A step may have its own if. {me} = her name, {g} = her id, {who} = $who’s name. New story = a new entry; no code.",
  "storylets": [
-  {"id": "welcome", "per": true, "do": [{"dm": ["pixie", "pixie_welcome"]}]},
-  {"id": "first_post", "do": [{"post": ["pixie", "✧ happy new year PixiePage!! it’s the year 2000 and the site did NOT crash. u’re welcome ✧"]}, {"comment": ["nori", "happy new year!! ♡"]}, {"comment": ["cruz", "best party of the millennium was mine btw"]}, {"comment": ["tiff", "new year same me. u can’t improve on this"]}]},
-  {"id": "trend", "every": 4, "if": {"wd": [1], "slot": [0]}, "do": [{"trend": 1}]},
-  {"id": "trend0", "do": [{"trend": 1}]},
-  {"id": "fitcheck0", "if": {"day": [1, null], "slot": [1, 2]}, "do": [{"fitcheck": 1}]},
-  {"id": "fitcheck", "every": 24, "if": {"wd": [3], "slot": [1]}, "do": [{"fitcheck": 1}]},
-  {"id": "nori_request", "per": true, "if": {"day": [0, null], "nofriend": "nori", "online": "nori"}, "chance": 0.7, "do": [{"request": "nori"}]},
-  {"id": "mika_request", "per": true, "if": {"day": [1, null], "nofriend": "mika", "online": "mika", "rel": ["mika", "f", 3, null]}, "chance": 0.6, "do": [{"request": "mika"}]},
-  {"id": "cruz_request", "per": true, "if": {"day": [1, null], "nofriend": "cruz", "online": "cruz"}, "chance": 0.4, "do": [{"request": "cruz"}]},
-  {"id": "birthday", "for": "people", "every": 1200, "if": {"bday": true, "online": "$who"}, "do": [{"post": ["$who", "it’s my birthday and i’m making it everyone’s problem ✧", {"bday": 1}]}, {"comment": ["pixie", "✧ happy birthday {who}!! ✧"]}]},
-  {"id": "band_gig", "every": 20, "if": {"wd": [5], "slot": [2]}, "do": [{"post": ["dex", "STATIC KISS WEBCAST 2NITE. late. new song. come or don’t. (mika says i have 2 say pls. pls)"]}, {"comment": ["mika", "it was sad. bring friends"]}, {"if": {"friend": "dex"}, "invite": ["dex", "Static Kiss webcast", {"slot": 3}, "webcast"]}]},
-  {"id": "band_fight", "if": {"day": [4, null], "no": ["band_fight"]}, "chance": 0.3, "do": [{"post": ["mika", "some ppl need 2 learn what ‘practice at 6’ means. not naming names. it’s dex"]}, {"comment": ["dex", "it was ONE time (this week)"]}, {"comment": ["cruz", "trouble in paradise?? don’t break up b4 ur show pls"]}, {"bond": ["dex", "mika", {"ten": 20, "aff": -10}]}, {"flag": "band_fight"}]},
-  {"id": "band_makeup", "if": {"flag": ["band_fight"], "after": ["band_fight", 10]}, "chance": 0.35, "do": [{"post": ["dex", "wrote a song called ‘six o’clock’. it’s not an apology. (it’s an apology.) i was on time 2day"]}, {"comment": ["mika", "...ok it’s a good song. ur still buying dinner"]}, {"comment": ["theo", "playing this one tonight."]}, {"bond": ["dex", "mika", {"ten": -25, "aff": 15}]}, {"flag": "band_ok"}]},
-  {"id": "on_again", "if": {"day": [3, null], "bond": ["cruz", "tiff", "rom", 40, null]}, "chance": 0.25, "do": [{"post": ["tiff", "ok so maybe i’m not single. don’t ask. (ask)"]}, {"comment": ["cruz", ";)"]}, {"comment": ["julian", "A sequel nobody asked for. I’ll be watching."]}, {"set": ["tiff", {"status": "It’s complicated (cruz)"}]}, {"set": ["cruz", {"status": "It’s complicated (tiff)"}]}, {"bond": ["cruz", "tiff", {"rom": 15}]}, {"flag": "crutiff"}]},
-  {"id": "off_again", "if": {"flag": ["crutiff"], "after": ["on_again", 14]}, "chance": 0.3, "do": [{"post": ["tiff", "single and THRIVING. some ppl are a great first date and a terrible third one"]}, {"comment": ["mika", "who could have seen this coming. everyone. everyone could"]}, {"set": ["tiff", {"status": "Single & thriving"}]}, {"set": ["cruz", {"status": "Single (ask again later)", "away": "not answering. u know who u are"}]}, {"bond": ["cruz", "tiff", {"rom": -30, "ten": 20}]}, {"unflag": "crutiff"}]},
-  {"id": "zine", "if": {"day": [5, null]}, "chance": 0.2, "do": [{"post": ["nori", "julian and i are making a zine!! comics + movie reviews. issue 1 is 8 pages and 6 of them are him being mean about sequels"]}, {"comment": ["julian", "They’re fair reviews."]}, {"comment": ["mika", "put me down 4 a copy"]}, {"bond": ["julian", "nori", {"aff": 6}]}, {"bond": ["nori", "mika", {"aff": 5, "rom": 4}]}]},
-  {"id": "dex_hello", "per": true, "if": {"rel": ["dex", "f", 10, null], "online": "dex"}, "chance": 0.6, "do": [{"dm": ["dex", "dex_hello"]}]},
-  {"id": "julian_hello", "per": true, "if": {"rel": ["julian", "f", 14, null], "online": "julian"}, "chance": 0.6, "do": [{"dm": ["julian", "julian_hello"]}]},
-  {"id": "cruz_hello", "per": true, "if": {"rel": ["cruz", "f", 8, null], "online": "cruz"}, "chance": 0.6, "do": [{"dm": ["cruz", "cruz_hello"]}]},
-  {"id": "theo_hello", "per": true, "if": {"rel": ["theo", "f", 8, null], "online": "theo", "slot": [3]}, "chance": 0.7, "do": [{"dm": ["theo", "theo_hello"]}]},
-  {"id": "mika_secret", "per": true, "if": {"rel": [["mika", "t", 30, null], ["mika", "f", 35, null]], "online": "mika", "no": ["mika_go", "mika_thinking"]}, "chance": 0.5, "do": [{"dm": ["mika", "mika_secret"]}]},
-  {"id": "mika_goes", "if": {"flag": ["mika_go"], "after": ["mika_secret", 8]}, "chance": 0.4, "do": [{"post": ["mika", "big news: i’m going 2 college this fall. Static Kiss farewell tour is 2 shows. be there"]}, {"comment": ["dex", "…congrats. i’m not writing a song about it. (i’m writing 3)"]}, {"comment": ["nori", "oh. wow. congrats!! (i’m fine)"]}, {"flag": "mika_told"}, {"unflag": "mika_go"}]},
-  {"id": "mika_stays", "if": {"flag": ["mika_thinking"], "after": ["mika_secret", 12]}, "chance": 0.4, "do": [{"post": ["mika", "decided something. one more year with the band. college can wait. dex stop looking at me like that"]}, {"comment": ["dex", "wasn’t looking. allergies"]}, {"flag": "mika_told"}, {"unflag": "mika_thinking"}]},
-  {"id": "tiff_rival", "per": true, "if": {"flag": ["featured@{g}"], "online": "tiff"}, "do": [{"post": ["tiff", "funny how some ppl get featured in GLOSS once and think they invented clothes. not naming names. it’s {me}"]}, {"comment": ["cruz", "meow"]}, {"rel": ["tiff", {"r": 14, "f": 6}]}, {"note": ["Tiff posted about you…", ["web"]]}]},
-  {"id": "tiff_truce", "per": true, "if": {"rel": [["tiff", "r", 25, null], ["tiff", "f", 25, null]], "online": "tiff", "after": ["tiff_rival", 6]}, "chance": 0.4, "do": [{"dm": ["tiff", "tiff_truce"]}]},
-  {"id": "theo_song", "per": true, "if": {"rel": ["theo", "a", 40, null], "online": "theo", "slot": [3]}, "chance": 0.5, "do": [{"post": ["theo", "this next one goes out to someone with very good taste, who should really be asleep by now."]}, {"mem": ["theo", "song"]}, {"note": ["Theo dedicated a song to… someone ☾", ["web"]]}]},
-  {"id": "nori_doll", "per": true, "if": {"rel": ["nori", "w", 40, null], "online": "nori"}, "chance": 0.5, "do": [{"post": ["nori", "made a pixel doll of {me} ✧ she has the outfit and everything (pic coming soon, the scanner is still eating things)"]}, {"mem": ["nori", "doll"]}, {"rel": ["nori", {"w": 3}]}]},
-  {"id": "dex_lyric", "per": true, "if": {"rel": ["dex", "a", 50, null]}, "do": [{"set": ["dex", {"away": "‘she logs on and the static clears’ (working title)"}]}]},
-  {"id": "ethan_request", "per": true, "if": {"nofriend": "ethan", "online": "ethan"}, "chance": 0.8, "do": [{"request": "ethan"}]},
-  {"id": "ethan_hello", "per": true, "if": {"friend": "ethan", "online": "ethan"}, "do": [{"dm": ["ethan", "ethan_hello"]}]},
-  {"id": "ethan_talk", "per": true, "if": {"rel": [["ethan", "t", 30, null], ["ethan", "u", 22, null]], "online": "ethan", "after": ["ethan_hello", 8]}, "chance": 0.5, "do": [{"dm": ["ethan", "ethan_talk"]}]},
-  {"id": "ethan_jealous", "per": true, "if": {"rel": ["ethan", "f", 50, null], "other": ["ethan", "a", 50], "online": "ethan"}, "chance": 0.5, "do": [{"dm": ["ethan", "ethan_jealous"]}, {"rel": ["ethan", {"u": 8}]}]},
-  {"id": "ethan_party", "every": 28, "if": {"wd": [6], "slot": [2]}, "do": [{"post": ["ethan", "lake house is OPEN. bring a jacket, it gets cold by the water"]}, {"comment": ["cruz", "i’ll allow it. my parties are still better"]}, {"comment": ["tiff", "wearing white. nobody else wear white"]}, {"comment": ["dex", "hard pass. (what time)"]}]},
-  {"id": "marshall_hello", "per": true, "if": {"rel": ["marshall", "f", 10, null], "online": "marshall"}, "chance": 0.7, "do": [{"dm": ["marshall", "marshall_hello"]}]},
-  {"id": "marshall_article", "per": true, "if": {"rel": [["marshall", "t", 25, null], ["marshall", "f", 35, null]], "online": "marshall", "after": ["marshall_hello", 8]}, "chance": 0.5, "do": [{"dm": ["marshall", "marshall_article"]}]},
-  {"id": "marshall_jealous", "per": true, "if": {"rel": [["marshall", "a", 30, null], ["dex", "f", 35, null]], "online": "marshall"}, "chance": 0.5, "do": [{"post": ["marshall", "My brother has apparently mistaken being insufferable for having a personality."]}, {"comment": ["dex", "love u 2, professor"]}, {"rel": ["marshall", {"u": 10}]}, {"note": ["Marshall posted something pointed…", ["web"]]}]},
-  {"id": "dex_jealous", "per": true, "if": {"rel": [["dex", "a", 30, null], ["marshall", "f", 35, null]], "online": "dex"}, "chance": 0.6, "do": [{"dm": ["dex", "dex_jealous"]}]},
-  {"id": "dex_roof", "per": true, "if": {"rel": [["dex", "a", 35, null], ["dex", "p", 12, null]], "online": "dex", "slot": [3]}, "chance": 0.5, "do": [{"dm": ["dex", "dex_roof"]}]},
-  {"id": "dex_gift", "per": true, "if": {"rel": [["dex", "w", 40, null], ["dex", "t", 30, null]], "online": "dex"}, "chance": 0.4, "do": [{"dm": ["dex", "dex_gift"]}, {"mem": ["dex", "gift"]}]},
-  {"id": "bro_fight", "if": {"day": [2, null]}, "chance": 0.3, "do": [{"post": ["marshall", "Dean’s List, seventh consecutive term. Mother has already framed it."]}, {"comment": ["dex", "congrats on being good at homework"]}, {"comment": ["marshall", "Congratulations on being good at nothing in particular."]}, {"comment": ["ethan", "ok ok. both of you. truce at the lake house saturday?"]}, {"bond": ["dex", "marshall", {"ten": 15, "aff": -8}]}, {"flag": "bro_fight"}]},
-  {"id": "bro_truce", "if": {"flag": ["bro_fight"], "after": ["bro_fight", 10]}, "chance": 0.3, "do": [{"post": ["dex", "some guy at the show called my brother a nerd. only i get 2 do that. handled it"]}, {"comment": ["marshall", "…Thank you. Please don’t get arrested on my behalf."]}, {"comment": ["mika", "he did not ‘handle it’. i handled it. he held my jacket"]}, {"bond": ["dex", "marshall", {"ten": -20, "aff": 15}]}]},
-  {"id": "confront", "per": true, "for": "feels", "every": 16, "if": {"rel": ["$who", "d", 22, null], "online": "$who"}, "chance": 0.7, "do": [{"dm": ["$who", "confront"]}]},
-  {"id": "unfriend", "per": true, "for": "feels", "every": 40, "if": {"like": ["$who", null, -55], "friend": "$who"}, "do": [{"unfriend": "$who"}]},
-  {"id": "ping", "per": true, "for": "romance", "every": 6, "if": {"rel": ["$who", "f", 30, null], "online": "$who", "friend": "$who"}, "chance": 0.12, "do": [{"ping": "$who"}]},
-  {"id": "ping_tiff", "per": true, "every": 8, "if": {"rel": [["tiff", "f", 35, null], ["tiff", "w", 20, null]], "online": "tiff", "friend": "tiff"}, "chance": 0.12, "do": [{"ping": "tiff"}]},
-  {"id": "confess", "per": true, "for": "romance", "every": 28, "if": {"rel": [["$who", "a", 75, null], ["$who", "t", 55, null], ["$who", "f", 60, null]], "online": "$who", "single": true}, "chance": 0.5, "do": [{"dm": ["$who", "confess"]}]}
+  {
+   "id": "welcome",
+   "per": true,
+   "do": [
+    {
+     "dm": [
+      "pixie",
+      "pixie_welcome"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "first_post",
+   "do": [
+    {
+     "post": [
+      "pixie",
+      "✧ happy new year PixiePage!! it’s the year 2000 and the site did NOT crash. u’re welcome ✧"
+     ]
+    },
+    {
+     "comment": [
+      "nori",
+      "happy new year!! ♡"
+     ]
+    },
+    {
+     "comment": [
+      "cruz",
+      "best party of the millennium was mine btw"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "new year same me. u can’t improve on this"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trend",
+   "every": 4,
+   "if": {
+    "wd": [
+     1
+    ],
+    "slot": [
+     0
+    ]
+   },
+   "do": [
+    {
+     "trend": 1
+    }
+   ]
+  },
+  {
+   "id": "trend0",
+   "do": [
+    {
+     "trend": 1
+    }
+   ]
+  },
+  {
+   "id": "fitcheck0",
+   "if": {
+    "day": [
+     1,
+     null
+    ],
+    "slot": [
+     1,
+     2
+    ]
+   },
+   "do": [
+    {
+     "fitcheck": 1
+    }
+   ]
+  },
+  {
+   "id": "fitcheck",
+   "every": 24,
+   "if": {
+    "wd": [
+     3
+    ],
+    "slot": [
+     1
+    ]
+   },
+   "do": [
+    {
+     "fitcheck": 1
+    }
+   ]
+  },
+  {
+   "id": "nori_request",
+   "per": true,
+   "if": {
+    "day": [
+     0,
+     null
+    ],
+    "nofriend": "nori",
+    "online": "nori"
+   },
+   "chance": 0.7,
+   "do": [
+    {
+     "request": "nori"
+    }
+   ]
+  },
+  {
+   "id": "mika_request",
+   "per": true,
+   "if": {
+    "day": [
+     1,
+     null
+    ],
+    "nofriend": "mika",
+    "online": "mika",
+    "rel": [
+     "mika",
+     "f",
+     3,
+     null
+    ]
+   },
+   "chance": 0.6,
+   "do": [
+    {
+     "request": "mika"
+    }
+   ]
+  },
+  {
+   "id": "cruz_request",
+   "per": true,
+   "if": {
+    "day": [
+     1,
+     null
+    ],
+    "nofriend": "cruz",
+    "online": "cruz"
+   },
+   "chance": 0.4,
+   "do": [
+    {
+     "request": "cruz"
+    }
+   ]
+  },
+  {
+   "id": "birthday",
+   "for": "people",
+   "every": 1200,
+   "if": {
+    "bday": true,
+    "online": "$who"
+   },
+   "do": [
+    {
+     "post": [
+      "$who",
+      "it’s my birthday and i’m making it everyone’s problem ✧",
+      {
+       "bday": 1
+      }
+     ]
+    },
+    {
+     "comment": [
+      "pixie",
+      "✧ happy birthday {who}!! ✧"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "band_gig",
+   "every": 20,
+   "if": {
+    "wd": [
+     5
+    ],
+    "slot": [
+     2
+    ]
+   },
+   "do": [
+    {
+     "post": [
+      "dex",
+      "STATIC KISS WEBCAST 2NITE. late. new song. come or don’t. (mika says i have 2 say pls. pls)"
+     ]
+    },
+    {
+     "comment": [
+      "mika",
+      "it was sad. bring friends"
+     ]
+    },
+    {
+     "if": {
+      "friend": "dex"
+     },
+     "invite": [
+      "dex",
+      "Static Kiss webcast",
+      {
+       "slot": 3
+      },
+      "webcast"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "band_fight",
+   "if": {
+    "day": [
+     4,
+     null
+    ],
+    "no": [
+     "band_fight"
+    ]
+   },
+   "chance": 0.3,
+   "do": [
+    {
+     "post": [
+      "mika",
+      "some ppl need 2 learn what ‘practice at 6’ means. not naming names. it’s dex"
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "it was ONE time (this week)"
+     ]
+    },
+    {
+     "comment": [
+      "cruz",
+      "trouble in paradise?? don’t break up b4 ur show pls"
+     ]
+    },
+    {
+     "bond": [
+      "dex",
+      "mika",
+      {
+       "ten": 20,
+       "aff": -10
+      }
+     ]
+    },
+    {
+     "flag": "band_fight"
+    }
+   ]
+  },
+  {
+   "id": "band_makeup",
+   "if": {
+    "flag": [
+     "band_fight"
+    ],
+    "after": [
+     "band_fight",
+     10
+    ]
+   },
+   "chance": 0.35,
+   "do": [
+    {
+     "post": [
+      "dex",
+      "wrote a song called ‘six o’clock’. it’s not an apology. (it’s an apology.) i was on time 2day"
+     ]
+    },
+    {
+     "comment": [
+      "mika",
+      "...ok it’s a good song. ur still buying dinner"
+     ]
+    },
+    {
+     "comment": [
+      "theo",
+      "playing this one tonight."
+     ]
+    },
+    {
+     "bond": [
+      "dex",
+      "mika",
+      {
+       "ten": -25,
+       "aff": 15
+      }
+     ]
+    },
+    {
+     "flag": "band_ok"
+    }
+   ]
+  },
+  {
+   "id": "on_again",
+   "if": {
+    "day": [
+     3,
+     null
+    ],
+    "bond": [
+     "cruz",
+     "tiff",
+     "rom",
+     40,
+     null
+    ]
+   },
+   "chance": 0.25,
+   "do": [
+    {
+     "post": [
+      "tiff",
+      "ok so maybe i’m not single. don’t ask. (ask)"
+     ]
+    },
+    {
+     "comment": [
+      "cruz",
+      ";)"
+     ]
+    },
+    {
+     "comment": [
+      "julian",
+      "A sequel nobody asked for. I’ll be watching."
+     ]
+    },
+    {
+     "set": [
+      "tiff",
+      {
+       "status": "It’s complicated (cruz)"
+      }
+     ]
+    },
+    {
+     "set": [
+      "cruz",
+      {
+       "status": "It’s complicated (tiff)"
+      }
+     ]
+    },
+    {
+     "bond": [
+      "cruz",
+      "tiff",
+      {
+       "rom": 15
+      }
+     ]
+    },
+    {
+     "flag": "crutiff"
+    }
+   ]
+  },
+  {
+   "id": "off_again",
+   "if": {
+    "flag": [
+     "crutiff"
+    ],
+    "after": [
+     "on_again",
+     14
+    ]
+   },
+   "chance": 0.3,
+   "do": [
+    {
+     "post": [
+      "tiff",
+      "single and THRIVING. some ppl are a great first date and a terrible third one"
+     ]
+    },
+    {
+     "comment": [
+      "mika",
+      "who could have seen this coming. everyone. everyone could"
+     ]
+    },
+    {
+     "set": [
+      "tiff",
+      {
+       "status": "Single & thriving"
+      }
+     ]
+    },
+    {
+     "set": [
+      "cruz",
+      {
+       "status": "Single (ask again later)",
+       "away": "not answering. u know who u are"
+      }
+     ]
+    },
+    {
+     "bond": [
+      "cruz",
+      "tiff",
+      {
+       "rom": -30,
+       "ten": 20
+      }
+     ]
+    },
+    {
+     "unflag": "crutiff"
+    }
+   ]
+  },
+  {
+   "id": "zine",
+   "if": {
+    "day": [
+     5,
+     null
+    ]
+   },
+   "chance": 0.2,
+   "do": [
+    {
+     "post": [
+      "nori",
+      "julian and i are making a zine!! comics + movie reviews. issue 1 is 8 pages and 6 of them are him being mean about sequels"
+     ]
+    },
+    {
+     "comment": [
+      "julian",
+      "They’re fair reviews."
+     ]
+    },
+    {
+     "comment": [
+      "mika",
+      "put me down 4 a copy"
+     ]
+    },
+    {
+     "bond": [
+      "julian",
+      "nori",
+      {
+       "aff": 6
+      }
+     ]
+    },
+    {
+     "bond": [
+      "nori",
+      "mika",
+      {
+       "aff": 5,
+       "rom": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dex_hello",
+   "per": true,
+   "if": {
+    "rel": [
+     "dex",
+     "f",
+     10,
+     null
+    ],
+    "online": "dex"
+   },
+   "chance": 0.6,
+   "do": [
+    {
+     "dm": [
+      "dex",
+      "dex_hello"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "julian_hello",
+   "per": true,
+   "if": {
+    "rel": [
+     "julian",
+     "f",
+     14,
+     null
+    ],
+    "online": "julian"
+   },
+   "chance": 0.6,
+   "do": [
+    {
+     "dm": [
+      "julian",
+      "julian_hello"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cruz_hello",
+   "per": true,
+   "if": {
+    "rel": [
+     "cruz",
+     "f",
+     8,
+     null
+    ],
+    "online": "cruz"
+   },
+   "chance": 0.6,
+   "do": [
+    {
+     "dm": [
+      "cruz",
+      "cruz_hello"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "theo_hello",
+   "per": true,
+   "if": {
+    "rel": [
+     "theo",
+     "f",
+     8,
+     null
+    ],
+    "online": "theo",
+    "slot": [
+     3
+    ]
+   },
+   "chance": 0.7,
+   "do": [
+    {
+     "dm": [
+      "theo",
+      "theo_hello"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mika_secret",
+   "per": true,
+   "if": {
+    "rel": [
+     [
+      "mika",
+      "t",
+      30,
+      null
+     ],
+     [
+      "mika",
+      "f",
+      35,
+      null
+     ]
+    ],
+    "online": "mika",
+    "no": [
+     "mika_go",
+     "mika_thinking"
+    ]
+   },
+   "chance": 0.5,
+   "do": [
+    {
+     "dm": [
+      "mika",
+      "mika_secret"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mika_goes",
+   "if": {
+    "flag": [
+     "mika_go"
+    ],
+    "after": [
+     "mika_secret",
+     8
+    ]
+   },
+   "chance": 0.4,
+   "do": [
+    {
+     "post": [
+      "mika",
+      "big news: i’m going 2 college this fall. Static Kiss farewell tour is 2 shows. be there"
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "…congrats. i’m not writing a song about it. (i’m writing 3)"
+     ]
+    },
+    {
+     "comment": [
+      "nori",
+      "oh. wow. congrats!! (i’m fine)"
+     ]
+    },
+    {
+     "flag": "mika_told"
+    },
+    {
+     "unflag": "mika_go"
+    }
+   ]
+  },
+  {
+   "id": "mika_stays",
+   "if": {
+    "flag": [
+     "mika_thinking"
+    ],
+    "after": [
+     "mika_secret",
+     12
+    ]
+   },
+   "chance": 0.4,
+   "do": [
+    {
+     "post": [
+      "mika",
+      "decided something. one more year with the band. college can wait. dex stop looking at me like that"
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "wasn’t looking. allergies"
+     ]
+    },
+    {
+     "flag": "mika_told"
+    },
+    {
+     "unflag": "mika_thinking"
+    }
+   ]
+  },
+  {
+   "id": "tiff_rival",
+   "per": true,
+   "if": {
+    "flag": [
+     "featured@{g}"
+    ],
+    "online": "tiff"
+   },
+   "do": [
+    {
+     "post": [
+      "tiff",
+      "funny how some ppl get featured in GLOSS once and think they invented clothes. not naming names. it’s {me}"
+     ]
+    },
+    {
+     "comment": [
+      "cruz",
+      "meow"
+     ]
+    },
+    {
+     "rel": [
+      "tiff",
+      {
+       "r": 14,
+       "f": 6
+      }
+     ]
+    },
+    {
+     "note": [
+      "Tiff posted about you…",
+      [
+       "web"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tiff_truce",
+   "per": true,
+   "if": {
+    "rel": [
+     [
+      "tiff",
+      "r",
+      25,
+      null
+     ],
+     [
+      "tiff",
+      "f",
+      25,
+      null
+     ]
+    ],
+    "online": "tiff",
+    "after": [
+     "tiff_rival",
+     6
+    ]
+   },
+   "chance": 0.4,
+   "do": [
+    {
+     "dm": [
+      "tiff",
+      "tiff_truce"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "theo_song",
+   "per": true,
+   "if": {
+    "rel": [
+     "theo",
+     "a",
+     40,
+     null
+    ],
+    "online": "theo",
+    "slot": [
+     3
+    ]
+   },
+   "chance": 0.5,
+   "do": [
+    {
+     "post": [
+      "theo",
+      "this next one goes out to someone with very good taste, who should really be asleep by now."
+     ]
+    },
+    {
+     "mem": [
+      "theo",
+      "song"
+     ]
+    },
+    {
+     "note": [
+      "Theo dedicated a song to… someone ☾",
+      [
+       "web"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nori_doll",
+   "per": true,
+   "if": {
+    "rel": [
+     "nori",
+     "w",
+     40,
+     null
+    ],
+    "online": "nori"
+   },
+   "chance": 0.5,
+   "do": [
+    {
+     "post": [
+      "nori",
+      "made a pixel doll of {me} ✧ she has the outfit and everything (pic coming soon, the scanner is still eating things)"
+     ]
+    },
+    {
+     "mem": [
+      "nori",
+      "doll"
+     ]
+    },
+    {
+     "rel": [
+      "nori",
+      {
+       "w": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dex_lyric",
+   "per": true,
+   "if": {
+    "rel": [
+     "dex",
+     "a",
+     50,
+     null
+    ]
+   },
+   "do": [
+    {
+     "set": [
+      "dex",
+      {
+       "away": "‘she logs on and the static clears’ (working title)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ethan_request",
+   "per": true,
+   "if": {
+    "nofriend": "ethan",
+    "online": "ethan"
+   },
+   "chance": 0.8,
+   "do": [
+    {
+     "request": "ethan"
+    }
+   ]
+  },
+  {
+   "id": "ethan_hello",
+   "per": true,
+   "if": {
+    "friend": "ethan",
+    "online": "ethan"
+   },
+   "do": [
+    {
+     "dm": [
+      "ethan",
+      "ethan_hello"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ethan_talk",
+   "per": true,
+   "if": {
+    "rel": [
+     [
+      "ethan",
+      "t",
+      30,
+      null
+     ],
+     [
+      "ethan",
+      "u",
+      22,
+      null
+     ]
+    ],
+    "online": "ethan",
+    "after": [
+     "ethan_hello",
+     8
+    ]
+   },
+   "chance": 0.5,
+   "do": [
+    {
+     "dm": [
+      "ethan",
+      "ethan_talk"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ethan_jealous",
+   "per": true,
+   "if": {
+    "rel": [
+     "ethan",
+     "f",
+     50,
+     null
+    ],
+    "other": [
+     "ethan",
+     "a",
+     50
+    ],
+    "online": "ethan"
+   },
+   "chance": 0.5,
+   "do": [
+    {
+     "dm": [
+      "ethan",
+      "ethan_jealous"
+     ]
+    },
+    {
+     "rel": [
+      "ethan",
+      {
+       "u": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ethan_party",
+   "every": 28,
+   "if": {
+    "wd": [
+     6
+    ],
+    "slot": [
+     2
+    ]
+   },
+   "do": [
+    {
+     "post": [
+      "ethan",
+      "lake house is OPEN. bring a jacket, it gets cold by the water"
+     ]
+    },
+    {
+     "comment": [
+      "cruz",
+      "i’ll allow it. my parties are still better"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "wearing white. nobody else wear white"
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "hard pass. (what time)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marshall_hello",
+   "per": true,
+   "if": {
+    "rel": [
+     "marshall",
+     "f",
+     10,
+     null
+    ],
+    "online": "marshall"
+   },
+   "chance": 0.7,
+   "do": [
+    {
+     "dm": [
+      "marshall",
+      "marshall_hello"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marshall_article",
+   "per": true,
+   "if": {
+    "rel": [
+     [
+      "marshall",
+      "t",
+      25,
+      null
+     ],
+     [
+      "marshall",
+      "f",
+      35,
+      null
+     ]
+    ],
+    "online": "marshall",
+    "after": [
+     "marshall_hello",
+     8
+    ]
+   },
+   "chance": 0.5,
+   "do": [
+    {
+     "dm": [
+      "marshall",
+      "marshall_article"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marshall_jealous",
+   "per": true,
+   "if": {
+    "rel": [
+     [
+      "marshall",
+      "a",
+      30,
+      null
+     ],
+     [
+      "dex",
+      "f",
+      35,
+      null
+     ]
+    ],
+    "online": "marshall"
+   },
+   "chance": 0.5,
+   "do": [
+    {
+     "post": [
+      "marshall",
+      "My brother has apparently mistaken being insufferable for having a personality."
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "love u 2, professor"
+     ]
+    },
+    {
+     "rel": [
+      "marshall",
+      {
+       "u": 10
+      }
+     ]
+    },
+    {
+     "note": [
+      "Marshall posted something pointed…",
+      [
+       "web"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dex_jealous",
+   "per": true,
+   "if": {
+    "rel": [
+     [
+      "dex",
+      "a",
+      30,
+      null
+     ],
+     [
+      "marshall",
+      "f",
+      35,
+      null
+     ]
+    ],
+    "online": "dex"
+   },
+   "chance": 0.6,
+   "do": [
+    {
+     "dm": [
+      "dex",
+      "dex_jealous"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dex_roof",
+   "per": true,
+   "if": {
+    "rel": [
+     [
+      "dex",
+      "a",
+      35,
+      null
+     ],
+     [
+      "dex",
+      "p",
+      12,
+      null
+     ]
+    ],
+    "online": "dex",
+    "slot": [
+     3
+    ]
+   },
+   "chance": 0.5,
+   "do": [
+    {
+     "dm": [
+      "dex",
+      "dex_roof"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dex_gift",
+   "per": true,
+   "if": {
+    "rel": [
+     [
+      "dex",
+      "w",
+      40,
+      null
+     ],
+     [
+      "dex",
+      "t",
+      30,
+      null
+     ]
+    ],
+    "online": "dex"
+   },
+   "chance": 0.4,
+   "do": [
+    {
+     "dm": [
+      "dex",
+      "dex_gift"
+     ]
+    },
+    {
+     "mem": [
+      "dex",
+      "gift"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bro_fight",
+   "if": {
+    "day": [
+     2,
+     null
+    ]
+   },
+   "chance": 0.3,
+   "do": [
+    {
+     "post": [
+      "marshall",
+      "Dean’s List, seventh consecutive term. Mother has already framed it."
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "congrats on being good at homework"
+     ]
+    },
+    {
+     "comment": [
+      "marshall",
+      "Congratulations on being good at nothing in particular."
+     ]
+    },
+    {
+     "comment": [
+      "ethan",
+      "ok ok. both of you. truce at the lake house saturday?"
+     ]
+    },
+    {
+     "bond": [
+      "dex",
+      "marshall",
+      {
+       "ten": 15,
+       "aff": -8
+      }
+     ]
+    },
+    {
+     "flag": "bro_fight"
+    }
+   ]
+  },
+  {
+   "id": "bro_truce",
+   "if": {
+    "flag": [
+     "bro_fight"
+    ],
+    "after": [
+     "bro_fight",
+     10
+    ]
+   },
+   "chance": 0.3,
+   "do": [
+    {
+     "post": [
+      "dex",
+      "some guy at the show called my brother a nerd. only i get 2 do that. handled it"
+     ]
+    },
+    {
+     "comment": [
+      "marshall",
+      "…Thank you. Please don’t get arrested on my behalf."
+     ]
+    },
+    {
+     "comment": [
+      "mika",
+      "he did not ‘handle it’. i handled it. he held my jacket"
+     ]
+    },
+    {
+     "bond": [
+      "dex",
+      "marshall",
+      {
+       "ten": -20,
+       "aff": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "confront",
+   "per": true,
+   "for": "feels",
+   "every": 16,
+   "if": {
+    "rel": [
+     "$who",
+     "d",
+     22,
+     null
+    ],
+    "online": "$who"
+   },
+   "chance": 0.7,
+   "do": [
+    {
+     "dm": [
+      "$who",
+      "confront"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unfriend",
+   "per": true,
+   "for": "feels",
+   "every": 40,
+   "if": {
+    "like": [
+     "$who",
+     null,
+     -55
+    ],
+    "friend": "$who"
+   },
+   "do": [
+    {
+     "unfriend": "$who"
+    }
+   ]
+  },
+  {
+   "id": "ping",
+   "per": true,
+   "for": "romance",
+   "every": 6,
+   "if": {
+    "rel": [
+     "$who",
+     "f",
+     30,
+     null
+    ],
+    "online": "$who",
+    "friend": "$who"
+   },
+   "chance": 0.12,
+   "do": [
+    {
+     "ping": "$who"
+    }
+   ]
+  },
+  {
+   "id": "ping_tiff",
+   "per": true,
+   "every": 8,
+   "if": {
+    "rel": [
+     [
+      "tiff",
+      "f",
+      35,
+      null
+     ],
+     [
+      "tiff",
+      "w",
+      20,
+      null
+     ]
+    ],
+    "online": "tiff",
+    "friend": "tiff"
+   },
+   "chance": 0.12,
+   "do": [
+    {
+     "ping": "tiff"
+    }
+   ]
+  },
+  {
+   "id": "confess",
+   "per": true,
+   "for": "romance",
+   "every": 28,
+   "if": {
+    "rel": [
+     [
+      "$who",
+      "a",
+      75,
+      null
+     ],
+     [
+      "$who",
+      "t",
+      55,
+      null
+     ],
+     [
+      "$who",
+      "f",
+      60,
+      null
+     ]
+    ],
+    "online": "$who",
+    "single": true,
+    "no": [
+     "confessed_{who}@{g}"
+    ]
+   },
+   "chance": 0.5,
+   "do": [
+    {
+     "dm": [
+      "$who",
+      "confess"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dex_hairtie",
+   "per": true,
+   "if": {
+    "mem": [
+     "dex",
+     "ride"
+    ],
+    "online": "dex",
+    "friend": "dex"
+   },
+   "chance": 0.6,
+   "do": [
+    {
+     "dm": [
+      "dex",
+      "dex_hairtie"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dex_3am",
+   "per": true,
+   "if": {
+    "rel": [
+     [
+      "dex",
+      "t",
+      32,
+      null
+     ]
+    ],
+    "mood": [
+     "dex",
+     "raw"
+    ],
+    "slot": [
+     3
+    ],
+    "online": "dex",
+    "friend": "dex"
+   },
+   "do": [
+    {
+     "dm": [
+      "dex",
+      "dex_3am"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dex_asks",
+   "per": true,
+   "if": {
+    "rel": [
+     [
+      "dex",
+      "f",
+      38,
+      null
+     ],
+     [
+      "dex",
+      "t",
+      24,
+      null
+     ]
+    ],
+    "saw": [
+     "lot_dex_ride"
+    ],
+    "nosaw": [
+     "cafe_dex"
+    ],
+    "online": "dex",
+    "friend": "dex"
+   },
+   "chance": 0.5,
+   "do": [
+    {
+     "meet": [
+      "dex",
+      "cafe_dex"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dex_night",
+   "per": true,
+   "every": 12,
+   "if": {
+    "rel": [
+     [
+      "dex",
+      "a",
+      62,
+      null
+     ],
+     [
+      "dex",
+      "t",
+      50,
+      null
+     ]
+    ],
+    "nosaw": [
+     "lot_dex_night"
+    ],
+    "no": [
+     "told@{g}"
+    ],
+    "single": true,
+    "online": "dex",
+    "friend": "dex",
+    "nomem": [
+     "dex",
+     "friendzone"
+    ]
+   },
+   "chance": 0.6,
+   "do": [
+    {
+     "meet": [
+      "dex",
+      "lot_dex_night"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dex_told",
+   "per": true,
+   "if": {
+    "flag": [
+     "told@{g}"
+    ]
+   },
+   "do": [
+    {
+     "dm": [
+      "dex",
+      "dex_told"
+     ]
+    },
+    {
+     "rel": [
+      "dex",
+      {
+       "t": -22,
+       "d": 26,
+       "w": -6
+      }
+     ]
+    },
+    {
+     "mood": [
+      "dex",
+      "raw"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bro_breakfast",
+   "per": true,
+   "if": {
+    "flag": [
+     "told@{g}"
+    ],
+    "after": [
+     "dex_told",
+     10
+    ]
+   },
+   "do": [
+    {
+     "post": [
+      "marshall",
+      "Breakfast with my brother. He ordered for me. He remembered my order. I have been wrong about something for two years, and I’m told the pancakes were good."
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "he cried in2 the syrup. i have witnesses"
+     ]
+    },
+    {
+     "comment": [
+      "mika",
+      "FINALLY"
+     ]
+    },
+    {
+     "bond": [
+      "dex",
+      "marshall",
+      {
+       "ten": -20,
+       "aff": 15
+      }
+     ]
+    },
+    {
+     "rel": [
+      "dex",
+      {
+       "d": -14,
+       "t": 8
+      }
+     ]
+    },
+    {
+     "flag": "dex_told_him"
+    }
+   ]
+  },
+  {
+   "id": "dex_tells",
+   "per": true,
+   "if": {
+    "flag": [
+     "dex_will@{g}"
+    ],
+    "no": [
+     "told@{g}"
+    ],
+    "online": "dex"
+   },
+   "chance": 0.2,
+   "do": [
+    {
+     "flag": "dex_told_him"
+    },
+    {
+     "bond": [
+      "dex",
+      "marshall",
+      {
+       "ten": -35,
+       "aff": 25
+      }
+     ]
+    },
+    {
+     "dm": [
+      "dex",
+      "dex_did_it"
+     ]
+    },
+    {
+     "post": [
+      "marshall",
+      "I owe my brother an apology that is two years overdue and a thank-you I don’t have the vocabulary for. I’m working on both."
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "ur welcome. stop posting about it"
+     ]
+    },
+    {
+     "comment": [
+      "ethan",
+      "this is the best thing i’ve read all year"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ethan_flake",
+   "per": true,
+   "if": {
+    "rel": [
+     [
+      "ethan",
+      "f",
+      52,
+      null
+     ]
+    ],
+    "saw": [
+     "field_ethan_1"
+    ],
+    "online": "ethan",
+    "friend": "ethan",
+    "day": [
+     4,
+     null
+    ]
+   },
+   "chance": 0.3,
+   "do": [
+    {
+     "dm": [
+      "ethan",
+      "ethan_flake"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ethan_sorry",
+   "per": true,
+   "if": {
+    "mem": [
+     "ethan",
+     "flaked"
+    ],
+    "after": [
+     "ethan_flake",
+     6
+    ],
+    "nosaw": [
+     "cafe_ethan"
+    ],
+    "online": "ethan"
+   },
+   "do": [
+    {
+     "meet": [
+      "ethan",
+      "cafe_ethan"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ethan_gameday",
+   "per": true,
+   "if": {
+    "wd": [
+     5
+    ],
+    "slot": [
+     3
+    ],
+    "rel": [
+     [
+      "ethan",
+      "f",
+      45,
+      null
+     ]
+    ],
+    "online": "ethan",
+    "friend": "ethan"
+   },
+   "chance": 0.7,
+   "do": [
+    {
+     "dm": [
+      "ethan",
+      "ethan_gameday"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ethan_photo",
+   "per": true,
+   "if": {
+    "rel": [
+     [
+      "ethan",
+      "t",
+      28,
+      null
+     ]
+    ],
+    "online": "ethan",
+    "friend": "ethan",
+    "after": [
+     "ethan_hello",
+     12
+    ]
+   },
+   "chance": 0.4,
+   "do": [
+    {
+     "dm": [
+      "ethan",
+      "ethan_photo"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ethan_night",
+   "per": true,
+   "every": 12,
+   "if": {
+    "rel": [
+     [
+      "ethan",
+      "a",
+      60,
+      null
+     ],
+     [
+      "ethan",
+      "t",
+      50,
+      null
+     ],
+     [
+      "ethan",
+      "u",
+      null,
+      29
+     ]
+    ],
+    "nosaw": [
+     "lot_ethan_truck"
+    ],
+    "single": true,
+    "online": "ethan",
+    "friend": "ethan",
+    "nomem": [
+     "ethan",
+     "friendzone"
+    ]
+   },
+   "chance": 0.6,
+   "do": [
+    {
+     "meet": [
+      "ethan",
+      "lot_ethan_truck"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "game_win",
+   "every": 28,
+   "if": {
+    "wd": [
+     6
+    ],
+    "slot": [
+     2
+    ]
+   },
+   "chance": 0.6,
+   "do": [
+    {
+     "post": [
+      "ethan",
+      "WOLVES WIN. 24–17. i can’t feel my arm. worth it"
+     ]
+    },
+    {
+     "comment": [
+      "cruz",
+      "afterparty is MINE. don’t let him tell u otherwise"
+     ]
+    },
+    {
+     "comment": [
+      "marshall",
+      "Sixty-eight percent completion. Not that anyone was counting."
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "fine. that last throw was ok"
+     ]
+    },
+    {
+     "mood": [
+      "ethan",
+      "sunny"
+     ]
+    },
+    {
+     "flag": "gameweek"
+    }
+   ]
+  },
+  {
+   "id": "game_loss",
+   "every": 28,
+   "if": {
+    "wd": [
+     6
+    ],
+    "slot": [
+     2
+    ],
+    "no": [
+     "gameweek"
+    ]
+   },
+   "do": [
+    {
+     "post": [
+      "ethan",
+      "tough one today. that’s on me. we’ll get it back next week"
+     ]
+    },
+    {
+     "comment": [
+      "mika",
+      "u threw 3 touchdowns. it is not on u"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "the uniforms looked great at least"
+     ]
+    },
+    {
+     "mood": [
+      "ethan",
+      "flat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "game_reset",
+   "every": 28,
+   "if": {
+    "wd": [
+     1
+    ],
+    "slot": [
+     0
+    ]
+   },
+   "do": [
+    {
+     "unflag": "gameweek"
+    }
+   ]
+  },
+  {
+   "id": "marshall_q1",
+   "per": true,
+   "if": {
+    "rel": [
+     [
+      "marshall",
+      "f",
+      26,
+      null
+     ]
+    ],
+    "online": "marshall",
+    "friend": "marshall",
+    "slot": [
+     2,
+     3
+    ],
+    "after": [
+     "marshall_hello",
+     6
+    ]
+   },
+   "chance": 0.4,
+   "do": [
+    {
+     "dm": [
+      "marshall",
+      "marshall_q1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marshall_q2",
+   "per": true,
+   "if": {
+    "rel": [
+     [
+      "marshall",
+      "f",
+      40,
+      null
+     ]
+    ],
+    "online": "marshall",
+    "friend": "marshall",
+    "slot": [
+     3
+    ],
+    "after": [
+     "marshall_q1",
+     10
+    ]
+   },
+   "chance": 0.4,
+   "do": [
+    {
+     "dm": [
+      "marshall",
+      "marshall_q2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marshall_draft",
+   "per": true,
+   "if": {
+    "rel": [
+     [
+      "marshall",
+      "t",
+      36,
+      null
+     ],
+     [
+      "marshall",
+      "a",
+      30,
+      null
+     ]
+    ],
+    "online": "marshall",
+    "friend": "marshall"
+   },
+   "chance": 0.4,
+   "do": [
+    {
+     "dm": [
+      "marshall",
+      "marshall_draft"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marshall_open",
+   "if": {
+    "day": [
+     2,
+     null
+    ]
+   },
+   "chance": 0.3,
+   "do": [
+    {
+     "post": [
+      "marshall",
+      "Open challenge: the courtyard chess tables, most afternoons. I have yet to lose to anyone who wasn’t me."
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "i beat u in 2009"
+     ]
+    },
+    {
+     "comment": [
+      "marshall",
+      "You knocked the board over, Dexter."
+     ]
+    },
+    {
+     "comment": [
+      "nori",
+      "i’ll play!! i only know how the horse moves"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marshall_night",
+   "per": true,
+   "every": 12,
+   "if": {
+    "rel": [
+     [
+      "marshall",
+      "a",
+      58,
+      null
+     ],
+     [
+      "marshall",
+      "t",
+      52,
+      null
+     ]
+    ],
+    "nosaw": [
+     "court_marsh_walk"
+    ],
+    "single": true,
+    "online": "marshall",
+    "friend": "marshall",
+    "nomem": [
+     "marshall",
+     "friendzone"
+    ]
+   },
+   "chance": 0.6,
+   "do": [
+    {
+     "meet": [
+      "marshall",
+      "court_marsh_walk"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "campus_hint",
+   "per": true,
+   "if": {
+    "day": [
+     0,
+     null
+    ],
+    "slot": [
+     1,
+     2,
+     3
+    ]
+   },
+   "do": [
+    {
+     "post": [
+      "pixie",
+      "✧ site tip: PixiePage is great but have u tried Going Outside? half of u are at westbrook anyway. say hi 2 each other in person ✧"
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "no"
+     ]
+    },
+    {
+     "comment": [
+      "ethan",
+      "the field’s open to everybody! come watch practice"
+     ]
+    },
+    {
+     "comment": [
+      "marshall",
+      "The library is open until evening. The third floor is quietest."
+     ]
+    }
+   ]
+  }
  ]
 }

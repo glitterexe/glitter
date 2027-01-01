@@ -1,5 +1,5 @@
 {
- "about": "What people say in PixieChat. lines: each person’s own words. hi = by closeness (strangers, familiar, friends, close); same = added when you share the interest you asked about; ask = one answer per interest; compliment = [guarded, warm]; flirt = [too soon, shy, into it]; gossip = what they think of someone else; nogossip = when they don’t trust you enough; invite = [no, yes]; hang0-2 = an evening online together; ping = messages they send on their own; room = what a Lobby regular says there by themselves, back = their answer when she talks in the room, random = answers to ‘ask something random’, egg = their own secret word {hear, text}; confess0-2 = [asking, you said yes, you said no]; mem = said once after something they remember; confront0-3 = [calling her out, she said sorry, she meant it, she explained]. convs: conversations. A node says its lines (a line starting with @ is taken from the speaker’s own lines), then offers choices. A choice has a tone (how it lands depends on who hears it), fx (the same effects as story.json), go (next node, or a list of {if, to} with a last fallback), cold (the node when flirting came too soon). A node with go and no choices moves on by itself. {me} = the girl.",
+ "about": "What people say in PixieChat. lines: each person’s own words. hi = by closeness (strangers, familiar, friends, close); same = added when you share the interest you asked about; ask = one answer per interest; compliment = [guarded, warm]; flirt = [too soon, shy, into it]; gossip = what they think of someone else; nogossip = when they don’t trust you enough; invite = [no, yes]; hang0-2 = an evening online together; ping = messages they send on their own; room = what a Lobby regular says there by themselves, back = their answer when she talks in the room, random = answers to ‘ask something random’, egg = their own secret word {hear, text}; confess0-2 = [asking, you said yes, you said no]; mem = said once after something they remember; confront0-3 = [calling her out, she said sorry, she meant it, she explained]. convs: conversations. A node says its lines (a line starting with @ is taken from the speaker’s own lines), then offers choices. A choice has a tone (how it lands depends on who hears it), fx (the same effects as story.json), go (next node, or a list of {if, to} with a last fallback), cold (the node when flirting came too soon). A node with go and no choices moves on by itself. {me} = the girl. In person (going out): irl = how they greet her face to face, by closeness like hi; notice = what they say about her look (love = their taste, odd = far from it, hair = she changed it, extra = jewelry, face = makeup); moods = what she sees when they are in that mood; meet0-2 = time together in person, meetask = [no, yes] when she asks to meet up.",
  "lines": {
   "pixie": {
    "hi": [
@@ -101,12 +101,56 @@
    "mem": {
     "loved_look": "that thing u wore. yeah. i noticed. shut up",
     "stoodup": "u didn’t show. whatever. (it wasn’t whatever. don’t do that)",
-    "showed": "u actually came 2 the webcast. huh. ok"
+    "showed": "u actually came 2 the webcast. huh. ok",
+    "sawwith": "saw u out with someone. not my business. (noted tho)",
+    "ride": "the bike’s been asking about u. it’s needy",
+    "kept": "u didn’t tell anyone about the library. noticed. thanks",
+    "nopity": "u said sorry in the café. ppl don’t. been thinking about it",
+    "secret": "what i told u in the lot. i don’t regret it. yet",
+    "friendzone": "hey, 4am friend",
+    "roof": "can’t stop thinking about the roof. it’s ruining my reputation"
    },
    "confront0": "ok. u’ve been coming at me sideways. say it straight",
    "confront1": "…huh. nobody apologizes 2 me. fine. we’re square",
    "confront2": "ha. ok. at least u’re honest. i can work with honest",
-   "confront3": "yeah. i get those. next time just say that instead of swinging"
+   "confront3": "yeah. i get those. next time just say that instead of swinging",
+   "irl": [
+    "Yeah?",
+    "Oh. You again.",
+    "Hey, trouble. Pull up a curb.",
+    "There you are. I saved you the good side of the curb."
+   ],
+   "notice": {
+    "love": [
+     "That jacket. Yeah. Don’t let it go to your head.",
+     "You look like the best song on a bad album. That’s a compliment. Shut up."
+    ],
+    "odd": [
+     "That’s a lot of pink for a parking lot. …It’s fine. It’s brave.",
+     "You look like a cupcake. I didn’t say I don’t like cupcakes."
+    ],
+    "hair": [
+     "You did something to your hair. It’s good. That’s all I’m saying."
+    ],
+    "extra": [
+     "Nice hardware. The jewelry. I notice things."
+    ],
+    "face": [
+     "The eye thing you’re doing. It’s working. Carry on."
+    ]
+   },
+   "moods": {
+    "restless": "He’s pacing. He has picked up and put down the same wrench three times.",
+    "raw": "He’s quieter than usual. Whatever it is, he isn’t saying.",
+    "wired": "He’s drumming on everything. There’s a show tonight and it’s coming off him like static."
+   },
+   "meet0": "You showed. I had a whole speech ready for when you didn’t.",
+   "meet1": "Huh. I wasn’t bored for a whole hour. Mark the calendar.",
+   "meet2": "Go on, get home. …Text me when you’re in. It’s not a thing. Just do it.",
+   "meetask": [
+    "can’t. got a thing. (a real thing. not a dex thing)",
+    "…yeah. ok. don’t dress up. or do. whatever"
+   ]
   },
   "julian": {
    "hi": [
@@ -162,7 +206,13 @@
    "confront0": "A question. Your last few comments had teeth. Is this a bit, or do you actually dislike me?",
    "confront1": "Fine. Apology accepted. I’ve been told I’m ‘a lot’.",
    "confront2": "Noted. At least it’s an honest review.",
-   "confront3": "Understood. Bad days are permitted. Tell me next time."
+   "confront3": "Understood. Bad days are permitted. Tell me next time.",
+   "irl": [
+    "Yes?",
+    "Oh. It’s you. Good.",
+    "There you are. I have opinions and nobody to give them to.",
+    "Hi. I saved you a seat. Literally, this time."
+   ]
   },
   "cruz": {
    "hi": [
@@ -217,7 +267,13 @@
    "confront0": "hey. real quick. are we good? u came at me kinda hard",
    "confront1": "aw. ok. we’re good. i can’t stay mad, it’s a flaw",
    "confront2": "wow. ok. guess i know where i stand",
-   "confront3": "ok yeah. i get those. u could’ve just called"
+   "confront3": "ok yeah. i get those. u could’ve just called",
+   "irl": [
+    "Heyyy, gorgeous.",
+    "There she is.",
+    "My favorite person on this whole campus just walked in.",
+    "Hey, you. Real talk, I was having a bad day and then you showed up."
+   ]
   },
   "tiff": {
    "hi": [
@@ -270,7 +326,26 @@
    "confront0": "ok so are we enemies now or what. bc u need 2 tell me so i can dress 4 it",
    "confront1": "…fine. accepted. don’t let it happen again",
    "confront2": "HA. ok. so it’s like that. noted ✧",
-   "confront3": "ugh. fine. bad days are allowed. ONE"
+   "confront3": "ugh. fine. bad days are allowed. ONE",
+   "irl": [
+    "Um. Can I help you?",
+    "Oh, it’s you. Your shoes are almost right.",
+    "Babe! Sit. Tell me everything and leave out the boring parts.",
+    "FINALLY. I’ve been surrounded by amateurs all day."
+   ],
+   "notice": {
+    "love": [
+     "Stop. Turn around. …Okay, I’m furious. Where did you get that.",
+     "THAT is an outfit. I’m not copying it. I’m ‘inspired.’"
+    ],
+    "odd": [
+     "It’s giving… garage. On purpose? On purpose. Okay.",
+     "Hm. Brave."
+    ],
+    "hair": [
+     "New hair. Good. The old hair had run its course."
+    ]
+   }
   },
   "nori": {
    "hi": [
@@ -323,7 +398,21 @@
    "confront0": "um. hi. did i do something wrong? ur comments made me kind of sad",
    "confront1": "oh!! it’s ok!! thank u 4 saying that ♡ i was scared 2 ask",
    "confront2": "oh. ok. i’ll… give u some space then",
-   "confront3": "oh. i’m sorry u had a bad day. i hope it’s better now ♡"
+   "confront3": "oh. i’m sorry u had a bad day. i hope it’s better now ♡",
+   "irl": [
+    "Oh! Hi! Sorry, I didn’t see you!",
+    "Hi!! I was hoping I’d run into you!",
+    "Hiii! I drew something today and thought of you.",
+    "It’s you! Everything’s better now. Um. Anyway. Hi."
+   ],
+   "notice": {
+    "love": [
+     "Your outfit!! Can I draw it? I’m already drawing it."
+    ],
+    "hair": [
+     "Your HAIR. It’s so cute I could cry."
+    ]
+   }
   },
   "mika": {
    "hi": [
@@ -378,7 +467,21 @@
    "confront0": "hey. u got a problem with me? say it plain",
    "confront1": "ok. respect. we’re good",
    "confront2": "ok then. at least u said it 2 my face",
-   "confront3": "fine. happens. don’t make it a habit"
+   "confront3": "fine. happens. don’t make it a habit",
+   "irl": [
+    "Yeah?",
+    "Hey. What’s up.",
+    "There she is. What’s the news?",
+    "Hey, you. Good timing, I need to complain to someone I like."
+   ],
+   "notice": {
+    "love": [
+     "Okay, that fit goes hard. Who are we fighting?"
+    ],
+    "odd": [
+     "That’s a lot of ruffle. You pull it off. I’d look like a curtain."
+    ]
+   }
   },
   "theo": {
    "hi": [
@@ -489,12 +592,56 @@
    "mem": {
     "loved_look": "that outfit you posted… i showed it to no one and thought about it all practice",
     "stoodup": "hey. you didn’t make it. it’s okay. i guess now i know how that felt for you",
-    "talk": "i keep thinking about what you said. about me disappearing. you were right"
+    "talk": "i keep thinking about what you said. about me disappearing. you were right",
+    "sawwith": "i saw you out with someone. you looked happy. i’m working on being glad about that",
+    "field": "the guys keep asking when ‘oldest friend’ is coming back",
+    "usual": "i wrote your new order down. it’s on a post-it in the truck",
+    "bleachers": "i keep thinking about the bleachers. thank you for that",
+    "froze": "about the courtyard. i froze. i hate that i froze",
+    "calledout": "i left practice at 6 again today. on purpose. it feels illegal",
+    "friendzone": "hey, best friend. sunday dinner’s at 6",
+    "truck": "i drove past lot c today just to look at our parking spot. i’m a mess. hi"
    },
    "confront0": "hey. did i do something? you’ve been kind of sharp with me and i’d rather you just tell me",
    "confront1": "thank you. seriously. i’m sorry too, for my part. i hate when we’re off",
    "confront2": "…okay. wow. i guess i earned some of that",
-   "confront3": "okay. thanks for telling me. i’d rather know than guess"
+   "confront3": "okay. thanks for telling me. i’d rather know than guess",
+   "irl": [
+    "Hey! Hi. Sorry, I’m sweaty.",
+    "Hey, you! Look who it is.",
+    "There she is. I was literally just thinking about you.",
+    "Hi. Come here. I’ve been saving a story for you all day."
+   ],
+   "notice": {
+    "love": [
+     "Okay, wow. You look really nice. Is that allowed? I’m saying it.",
+     "That’s a great color on you. I don’t know what it’s called. The good one."
+    ],
+    "odd": [
+     "That’s… a lot of black. You look like you could beat me up. I kind of like it?",
+     "New style? It’s really different. Different’s good. I’m adjusting."
+    ],
+    "hair": [
+     "You changed your hair! I noticed! Mom says I never notice. I’m telling her."
+    ],
+    "extra": [
+     "Are those new earrings? They catch the light when you laugh."
+    ],
+    "face": [
+     "You’ve got sparkly stuff on your eyes. It’s really pretty."
+    ]
+   },
+   "moods": {
+    "nervous": "He’s bouncing on his heels and keeps glancing at a scoreboard that isn’t on.",
+    "flat": "He looks tired. The smile’s there, but it got here a second late."
+   },
+   "meet0": "You came! Okay, I’ve got an hour and nobody knows where I am. Best hour of my week.",
+   "meet1": "I haven’t laughed like that since… honestly, since the old us.",
+   "meet2": "I don’t want to go back yet. Walk the long way with me?",
+   "meetask": [
+    "i can’t today, team thing. tomorrow? i’m writing it on my hand",
+    "yes. absolutely. i’ll be early. i’m never early. watch me"
+   ]
   },
   "marshall": {
    "hi": [
@@ -550,12 +697,56 @@
    "confess2": "I see. Thank you for being clear; it’s a kindness. I’d still value the conversations, if you would.",
    "mem": {
     "loved_look": "Your recent outfit. I noticed. I’m told noticing is permitted.",
-    "stoodup": "You weren’t there the other night. I reread the same page eleven times. Draw your own conclusions."
+    "stoodup": "You weren’t there the other night. I reread the same page eleven times. Draw your own conclusions.",
+    "sawwith": "I saw you out with someone. I have no claim, of course. I merely noticed that I noticed.",
+    "carrel": "The wobbly chair has asked after you.",
+    "chess": "I’ve been replaying our game. You’re more dangerous than you let on.",
+    "spiral": "About the café. Thank you for not being alarmed by me.",
+    "poem": "You kept the poem. I saw it in your bag. I’ve decided to be flattered.",
+    "laughed": "About the poem. I’d rather we didn’t discuss it yet.",
+    "friendzone": "Hello, friend. Thursday. The chess table.",
+    "walk": "I took the long way round the courtyard today. Alone. It’s not the same."
    },
    "confront0": "I’d like to understand something. Your comments to me lately have had an edge. Have I earned it?",
    "confront1": "Apology accepted. I’m not always easy to be kind to. I’m aware.",
    "confront2": "I see. Then at least we know where we stand.",
-   "confront3": "That’s reasonable. I’d only ask that next time I’m not the nearest target."
+   "confront3": "That’s reasonable. I’d only ask that next time I’m not the nearest target.",
+   "irl": [
+    "Hello. Were all the other seats taken?",
+    "Ah. Hello again.",
+    "There you are. I’ve kept the chair. The wobbly one, as requested.",
+    "Hello. I was hoping those footsteps were yours."
+   ],
+   "notice": {
+    "love": [
+     "That’s a very well-argued outfit. I’d concede the point.",
+     "You look… the word I want is ‘considered.’ From me that’s high praise."
+    ],
+    "odd": [
+     "That’s a great deal of sparkle for daylight. The lamps are jealous.",
+     "Bold. I have no framework for it, but it seems to be working."
+    ],
+    "hair": [
+     "Your hair is different. I noticed at once and have been deciding whether to say so. It suits you."
+    ],
+    "extra": [
+     "The jewelry is new. I catalogue these things. It’s a habit."
+    ],
+    "face": [
+     "You’ve done something with your eyes. It’s distracting. That isn’t a complaint."
+    ]
+   },
+   "moods": {
+    "wired": "His knee is going under the table. There are three empty cups in front of him.",
+    "brittle": "He’s sitting very straight. Something went wrong today and he’s carrying it like a full glass."
+   },
+   "meet0": "You’re exactly on time. I was eleven minutes early and have regretted every one of them.",
+   "meet1": "…I hadn’t considered that. Give me a moment. No, give me a week.",
+   "meet2": "I’ve enjoyed this more than I planned for. Shall we say the same time again?",
+   "meetask": [
+    "Not today, I’m afraid. A paper is refusing to end.",
+    "Yes. I’d like that. I’ll bring a topic. Two, in case the first is a disaster."
+   ]
   },
   "coco": {
    "hi": [
@@ -588,7 +779,9 @@
     "STOP ur so nice. gerald is blushing (he’s grey. but still)"
    ],
    "egg": {
-    "hear": ["gerald"],
+    "hear": [
+     "gerald"
+    ],
     "text": "U KNOW GERALD?? he says hi. he’s 4 days old, which is a record"
    }
   },
@@ -623,7 +816,9 @@
     "that’s the nicest thing since the tomato incident"
    ],
    "egg": {
-    "hear": ["fountain"],
+    "hear": [
+     "fountain"
+    ],
     "text": "the galleria fountain grants wishes if u use a 1997 penny. i’ve said 2 much"
    }
   },
@@ -658,7 +853,10 @@
     "oh that’s going in the chart ✧"
    ],
    "egg": {
-    "hear": ["horoscope", "my sign"],
+    "hear": [
+     "horoscope",
+     "my sign"
+    ],
     "text": "ur sign is The Left Sock. it’s a good month 4 finding things"
    }
   },
@@ -693,7 +891,9 @@
     "…that’s the nicest thing anyone’s said in 4 centuries"
    ],
    "egg": {
-    "hear": ["garlic"],
+    "hear": [
+     "garlic"
+    ],
     "text": "*hisses* (it’s the bread. i’m allergic 2 the bread)"
    }
   },
@@ -728,7 +928,9 @@
     "u really get the whales"
    ],
    "egg": {
-    "hear": ["whale"],
+    "hear": [
+     "whale"
+    ],
     "text": "U LIKE THE WHALES?? ok this next one’s 4 u. *plays the only one*"
    }
   },
@@ -763,7 +965,9 @@
     "dude. that’s like. the nicest"
    ],
    "egg": {
-    "hear": ["the hill"],
+    "hear": [
+     "the hill"
+    ],
     "text": "we don’t talk about the hill"
    }
   },
@@ -798,7 +1002,9 @@
     "i’m glowing. more than usual"
    ],
    "egg": {
-    "hear": ["ghost"],
+    "hear": [
+     "ghost"
+    ],
     "text": "AAAH. oh. it’s u. u scared the ghost"
    }
   },
@@ -833,7 +1039,10 @@
     "that’s the nicest thing since the burrito"
    ],
    "egg": {
-    "hear": ["snack", "nacho"],
+    "hear": [
+     "snack",
+     "nacho"
+    ],
     "text": "finally, a person of taste. the corn nuts are in aisle 2. tell them gus sent u"
    }
   }
@@ -843,206 +1052,1378 @@
    "who": "pixie",
    "start": "a",
    "nodes": {
-    "a": {"say": ["hi {me}!! welcome to PixiePage ✧", "i’m Pixie. i’m everyone’s first friend. it’s my whole job", "wanna know how things work around here?"], "choices": [{"text": "yes please!", "go": "b"}, {"text": "i’ll figure it out ♡", "go": "z"}]},
-    "b": {"say": ["ok so: post a status or ur outfit on the Feed. ppl notice outfits. like, a LOT", "read someone’s page before u message them. some interests stay hidden till they know u better", "people log on at different times. night owls, morning ppl. if someone’s away, they answer later", "and time only moves when u want it 2: Pass time, or go 2 bed. no rush. ever ✧"], "choices": [{"text": "got it, thank you!", "tone": "sweet", "go": "z"}]},
-    "z": {"say": ["have fun!! and put something cute on ur page ✧"]}
+    "a": {
+     "say": [
+      "hi {me}!! welcome to PixiePage ✧",
+      "i’m Pixie. i’m everyone’s first friend. it’s my whole job",
+      "wanna know how things work around here?"
+     ],
+     "choices": [
+      {
+       "text": "yes please!",
+       "go": "b"
+      },
+      {
+       "text": "i’ll figure it out ♡",
+       "go": "z"
+      }
+     ]
+    },
+    "b": {
+     "say": [
+      "ok so: post a status or ur outfit on the Feed. ppl notice outfits. like, a LOT",
+      "read someone’s page before u message them. some interests stay hidden till they know u better",
+      "people log on at different times. night owls, morning ppl. if someone’s away, they answer later",
+      "and time only moves when u want it 2: Pass time, or go 2 bed. no rush. ever ✧"
+     ],
+     "choices": [
+      {
+       "text": "got it, thank you!",
+       "tone": "sweet",
+       "go": "z"
+      }
+     ]
+    },
+    "z": {
+     "say": [
+      "have fun!! and put something cute on ur page ✧"
+     ]
+    }
    }
   },
   "dex_hello": {
    "who": "dex",
    "start": "a",
    "nodes": {
-    "a": {"say": ["so ur the one mika won’t shut up about", "ur page is very… pink", "what do u even listen 2. and don’t say ‘everything’"], "choices": [{"text": "wow. do you neg everyone or am i special?", "tone": "bold", "go": "b"}, {"text": "whatever’s on at 3am", "tone": "deep", "go": "c"}, {"text": "you, apparently. you won’t stop talking", "tone": "shady", "go": "d"}]},
-    "b": {"say": ["ha. special. congrats, it’s a terrible prize"], "go": "z"},
-    "c": {"say": ["…ok. that’s actually the right answer. annoying"], "go": "z"},
-    "d": {"say": ["HA. ok. u’re kind of annoying, u know that?"], "go": "z"},
-    "d0": {"say": ["lol. ok"], "go": "z"},
-    "z": {"say": ["webcast’s fridays, late. come or don’t"], "fx": [{"rel": ["dex", {"f": 4}]}]}
+    "a": {
+     "say": [
+      "so ur the one mika won’t shut up about",
+      "ur page is very… pink",
+      "what do u even listen 2. and don’t say ‘everything’"
+     ],
+     "choices": [
+      {
+       "text": "wow. do you neg everyone or am i special?",
+       "tone": "bold",
+       "go": "b"
+      },
+      {
+       "text": "whatever’s on at 3am",
+       "tone": "deep",
+       "go": "c"
+      },
+      {
+       "text": "you, apparently. you won’t stop talking",
+       "tone": "shady",
+       "go": "d"
+      }
+     ]
+    },
+    "b": {
+     "say": [
+      "ha. special. congrats, it’s a terrible prize"
+     ],
+     "go": "z"
+    },
+    "c": {
+     "say": [
+      "…ok. that’s actually the right answer. annoying"
+     ],
+     "go": "z"
+    },
+    "d": {
+     "say": [
+      "HA. ok. u’re kind of annoying, u know that?"
+     ],
+     "go": "z"
+    },
+    "d0": {
+     "say": [
+      "lol. ok"
+     ],
+     "go": "z"
+    },
+    "z": {
+     "say": [
+      "webcast’s fridays, late. come or don’t"
+     ],
+     "fx": [
+      {
+       "rel": [
+        "dex",
+        {
+         "f": 4
+        }
+       ]
+      }
+     ]
+    }
    }
   },
   "julian_hello": {
    "who": "julian",
    "start": "a",
    "nodes": {
-    "a": {"say": ["I saw your page. The outfit posts are well composed. That’s not flirting, it’s a technical observation.", "Do you watch movies, or do you just have them on?"], "choices": [{"text": "i WATCH them. lights off, no talking", "tone": "deep", "go": "b"}, {"text": "i mostly watch the outfits", "tone": "funny", "go": "c"}]},
-    "b": {"say": ["Correct answer.", "Sunday evenings I run a double feature over chat. You’re invited, if you can follow the rule."], "go": "z"},
-    "c": {"say": ["...Honestly? Valid. Costume design is half the film.", "Sunday evening. Double feature over chat. Come critique the wardrobes."], "go": "z"},
-    "z": {"fx": [{"invite": ["julian", "Julian’s double feature", {"wd": 0, "slot": 2}, "movie_night"]}, {"rel": ["julian", {"f": 4}]}]}
+    "a": {
+     "say": [
+      "I saw your page. The outfit posts are well composed. That’s not flirting, it’s a technical observation.",
+      "Do you watch movies, or do you just have them on?"
+     ],
+     "choices": [
+      {
+       "text": "i WATCH them. lights off, no talking",
+       "tone": "deep",
+       "go": "b"
+      },
+      {
+       "text": "i mostly watch the outfits",
+       "tone": "funny",
+       "go": "c"
+      }
+     ]
+    },
+    "b": {
+     "say": [
+      "Correct answer.",
+      "Sunday evenings I run a double feature over chat. You’re invited, if you can follow the rule."
+     ],
+     "go": "z"
+    },
+    "c": {
+     "say": [
+      "...Honestly? Valid. Costume design is half the film.",
+      "Sunday evening. Double feature over chat. Come critique the wardrobes."
+     ],
+     "go": "z"
+    },
+    "z": {
+     "fx": [
+      {
+       "invite": [
+        "julian",
+        "Julian’s double feature",
+        {
+         "wd": 0,
+         "slot": 2
+        },
+        "movie_night"
+       ]
+      },
+      {
+       "rel": [
+        "julian",
+        {
+         "f": 4
+        }
+       ]
+      }
+     ]
+    }
    }
   },
   "cruz_hello": {
    "who": "cruz",
    "start": "a",
    "nodes": {
-    "a": {"say": ["heyyy {me}", "saw the page. ur exactly who the Velvet Room needs", "i’d put u on the list but the club’s not open 2 u yet (coming soon lol). so i’ll just talk 2 u here"], "choices": [{"text": "smooth. do you say that to everyone?", "tone": "bold", "go": "b"}, {"text": "aw, thank you!", "tone": "sweet", "go": "c"}, {"text": "what’s the real Cruz like, off the clock?", "tone": "deep", "go": "d"}]},
-    "b": {"say": ["...yeah. kinda. but nobody calls me on it. i like u"]},
-    "c": {"say": ["anytime gorgeous ✧"]},
-    "d": {"say": ["ha. um. nobody asks that", "quieter. don’t spread it around"], "fx": [{"rel": ["cruz", {"t": 4}]}]}
+    "a": {
+     "say": [
+      "heyyy {me}",
+      "saw the page. ur exactly who the Velvet Room needs",
+      "i’d put u on the list but the club’s not open 2 u yet (coming soon lol). so i’ll just talk 2 u here"
+     ],
+     "choices": [
+      {
+       "text": "smooth. do you say that to everyone?",
+       "tone": "bold",
+       "go": "b"
+      },
+      {
+       "text": "aw, thank you!",
+       "tone": "sweet",
+       "go": "c"
+      },
+      {
+       "text": "what’s the real Cruz like, off the clock?",
+       "tone": "deep",
+       "go": "d"
+      }
+     ]
+    },
+    "b": {
+     "say": [
+      "...yeah. kinda. but nobody calls me on it. i like u"
+     ]
+    },
+    "c": {
+     "say": [
+      "anytime gorgeous ✧"
+     ]
+    },
+    "d": {
+     "say": [
+      "ha. um. nobody asks that",
+      "quieter. don’t spread it around"
+     ],
+     "fx": [
+      {
+       "rel": [
+        "cruz",
+        {
+         "t": 4
+        }
+       ]
+      }
+     ]
+    }
    }
   },
   "theo_hello": {
    "who": "theo",
    "start": "a",
    "nodes": {
-    "a": {"say": ["hey. you’re up late too.", "i do the overnight show on WKSS. if you ever can’t sleep, i take requests.", "what kind of song are you tonight?"], "choices": [{"text": "something slow and a little sad", "tone": "deep", "go": "b"}, {"text": "something i can dance to in my room", "tone": "funny", "go": "c"}, {"text": "surprise me", "tone": "bold", "go": "d"}]},
-    "b": {"say": ["i know exactly the one. turn your radio on."], "go": "z"},
-    "c": {"say": ["ha. okay. volume up, neighbors be damned."], "go": "z"},
-    "d": {"say": ["dangerous thing to say to a DJ."], "go": "z"},
-    "z": {"fx": [{"mem": ["theo", "request"]}, {"rel": ["theo", {"f": 4}]}]}
+    "a": {
+     "say": [
+      "hey. you’re up late too.",
+      "i do the overnight show on WKSS. if you ever can’t sleep, i take requests.",
+      "what kind of song are you tonight?"
+     ],
+     "choices": [
+      {
+       "text": "something slow and a little sad",
+       "tone": "deep",
+       "go": "b"
+      },
+      {
+       "text": "something i can dance to in my room",
+       "tone": "funny",
+       "go": "c"
+      },
+      {
+       "text": "surprise me",
+       "tone": "bold",
+       "go": "d"
+      }
+     ]
+    },
+    "b": {
+     "say": [
+      "i know exactly the one. turn your radio on."
+     ],
+     "go": "z"
+    },
+    "c": {
+     "say": [
+      "ha. okay. volume up, neighbors be damned."
+     ],
+     "go": "z"
+    },
+    "d": {
+     "say": [
+      "dangerous thing to say to a DJ."
+     ],
+     "go": "z"
+    },
+    "z": {
+     "fx": [
+      {
+       "mem": [
+        "theo",
+        "request"
+       ]
+      },
+      {
+       "rel": [
+        "theo",
+        {
+         "f": 4
+        }
+       ]
+      }
+     ]
+    }
    }
   },
   "webcast": {
    "who": "dex",
    "start": "a",
    "nodes": {
-    "a": {"say": ["we’re live. if the stream dies it’s cruz’s fault", "*feedback, then a guitar comes in low*", "new one. tell me it’s bad so i can stop caring"], "choices": [{"text": "it’s really good. play it again", "tone": "sweet", "go": "b"}, {"text": "the bridge drags. the chorus is perfect though", "tone": "deep", "go": "c"}, {"text": "MIKA SOLO!! MIKA SOLO!!", "tone": "funny", "go": "d", "fx": [{"rel": ["mika", {"w": 5, "f": 3}]}]}]},
-    "b": {"say": ["…don’t be nice about it. (ok. again. this one’s 4 u. whatever)"], "go": "z"},
-    "c": {"say": ["huh. …yeah. it does. nobody tells me that. ok. respect"], "fx": [{"rel": ["dex", {"t": 4, "p": 4}]}], "go": "z"},
-    "d": {"say": ["mika’s doing a solo now. she’s pointing at the camera. i’m being upstaged at my own show"], "go": "z"},
-    "z": {"say": ["u showed up. noted"], "fx": [{"mem": ["dex", "showed"]}, {"rel": ["dex", {"f": 4, "w": 3}]}]}
+    "a": {
+     "say": [
+      "we’re live. if the stream dies it’s cruz’s fault",
+      "*feedback, then a guitar comes in low*",
+      "new one. tell me it’s bad so i can stop caring"
+     ],
+     "choices": [
+      {
+       "text": "it’s really good. play it again",
+       "tone": "sweet",
+       "go": "b"
+      },
+      {
+       "text": "the bridge drags. the chorus is perfect though",
+       "tone": "deep",
+       "go": "c"
+      },
+      {
+       "text": "MIKA SOLO!! MIKA SOLO!!",
+       "tone": "funny",
+       "go": "d",
+       "fx": [
+        {
+         "rel": [
+          "mika",
+          {
+           "w": 5,
+           "f": 3
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "b": {
+     "say": [
+      "…don’t be nice about it. (ok. again. this one’s 4 u. whatever)"
+     ],
+     "go": "z"
+    },
+    "c": {
+     "say": [
+      "huh. …yeah. it does. nobody tells me that. ok. respect"
+     ],
+     "fx": [
+      {
+       "rel": [
+        "dex",
+        {
+         "t": 4,
+         "p": 4
+        }
+       ]
+      }
+     ],
+     "go": "z"
+    },
+    "d": {
+     "say": [
+      "mika’s doing a solo now. she’s pointing at the camera. i’m being upstaged at my own show"
+     ],
+     "go": "z"
+    },
+    "z": {
+     "say": [
+      "u showed up. noted"
+     ],
+     "fx": [
+      {
+       "mem": [
+        "dex",
+        "showed"
+       ]
+      },
+      {
+       "rel": [
+        "dex",
+        {
+         "f": 4,
+         "w": 3
+        }
+       ]
+      }
+     ]
+    }
    }
   },
   "movie_night": {
    "who": "julian",
    "start": "a",
    "nodes": {
-    "a": {"say": ["The rule is we press play at the exact same second. Ready?", "Three. Two. One.", "*forty minutes in*", "Okay. Thoughts so far."], "choices": [{"text": "the lighting in that last scene?? gorgeous", "tone": "deep", "go": "b"}, {"text": "i’m sorry, is that guy wearing a wig", "tone": "funny", "go": "c"}, {"text": "honestly? i was watching you type", "tone": "flirty", "go": "d", "cold": "d0"}]},
-    "b": {"say": ["...You noticed the lighting. Nobody notices the lighting."], "go": "z"},
-    "c": {"say": ["It IS a wig. I’ve been saying this for years. Finally. A witness."], "go": "z"},
-    "d": {"say": ["I. That’s. We’re watching a film.", "(Keep doing that.)"], "go": "z"},
-    "d0": {"say": ["Let’s just watch the movie."], "go": "z"},
-    "z": {"say": ["Same time next Sunday. I’ll pick something worse."], "fx": [{"mem": ["julian", "movie"]}, {"rel": ["julian", {"f": 4, "w": 3}]}]}
+    "a": {
+     "say": [
+      "The rule is we press play at the exact same second. Ready?",
+      "Three. Two. One.",
+      "*forty minutes in*",
+      "Okay. Thoughts so far."
+     ],
+     "choices": [
+      {
+       "text": "the lighting in that last scene?? gorgeous",
+       "tone": "deep",
+       "go": "b"
+      },
+      {
+       "text": "i’m sorry, is that guy wearing a wig",
+       "tone": "funny",
+       "go": "c"
+      },
+      {
+       "text": "honestly? i was watching you type",
+       "tone": "flirty",
+       "go": "d",
+       "cold": "d0"
+      }
+     ]
+    },
+    "b": {
+     "say": [
+      "...You noticed the lighting. Nobody notices the lighting."
+     ],
+     "go": "z"
+    },
+    "c": {
+     "say": [
+      "It IS a wig. I’ve been saying this for years. Finally. A witness."
+     ],
+     "go": "z"
+    },
+    "d": {
+     "say": [
+      "I. That’s. We’re watching a film.",
+      "(Keep doing that.)"
+     ],
+     "go": "z"
+    },
+    "d0": {
+     "say": [
+      "Let’s just watch the movie."
+     ],
+     "go": "z"
+    },
+    "z": {
+     "say": [
+      "Same time next Sunday. I’ll pick something worse."
+     ],
+     "fx": [
+      {
+       "mem": [
+        "julian",
+        "movie"
+       ]
+      },
+      {
+       "rel": [
+        "julian",
+        {
+         "f": 4,
+         "w": 3
+        }
+       ]
+      }
+     ]
+    }
    }
   },
   "mika_secret": {
    "who": "mika",
    "start": "a",
    "nodes": {
-    "a": {"say": ["hey. can i tell u something i haven’t told the band", "i got in2 State. like, college. starts in the fall", "if i go, Static Kiss is done. dex doesn’t know"], "choices": [{"text": "you have to go. the band will survive", "tone": "bold", "go": "b", "fx": [{"flag": "mika_go"}]}, {"text": "what do YOU want?", "tone": "deep", "go": "c", "fx": [{"flag": "mika_thinking"}]}, {"text": "dex is gonna cry so hard", "tone": "funny", "go": "d", "fx": [{"flag": "mika_thinking"}]}]},
-    "b": {"say": ["...yeah. yeah. i think i needed someone 2 say it out loud"], "go": "z"},
-    "c": {"say": ["both. that’s the problem. but nobody’s asked me that. so thanks"], "go": "z"},
-    "d": {"say": ["HE IS. oh my god he’s gonna write a whole album about it", "ok that helped actually"], "go": "z"},
-    "z": {"say": ["don’t tell dex. i’ll do it myself"], "fx": [{"mem": ["mika", "secret"]}, {"rel": ["mika", {"t": 6, "f": 3}]}]}
+    "a": {
+     "say": [
+      "hey. can i tell u something i haven’t told the band",
+      "i got in2 State. like, college. starts in the fall",
+      "if i go, Static Kiss is done. dex doesn’t know"
+     ],
+     "choices": [
+      {
+       "text": "you have to go. the band will survive",
+       "tone": "bold",
+       "go": "b",
+       "fx": [
+        {
+         "flag": "mika_go"
+        }
+       ]
+      },
+      {
+       "text": "what do YOU want?",
+       "tone": "deep",
+       "go": "c",
+       "fx": [
+        {
+         "flag": "mika_thinking"
+        }
+       ]
+      },
+      {
+       "text": "dex is gonna cry so hard",
+       "tone": "funny",
+       "go": "d",
+       "fx": [
+        {
+         "flag": "mika_thinking"
+        }
+       ]
+      }
+     ]
+    },
+    "b": {
+     "say": [
+      "...yeah. yeah. i think i needed someone 2 say it out loud"
+     ],
+     "go": "z"
+    },
+    "c": {
+     "say": [
+      "both. that’s the problem. but nobody’s asked me that. so thanks"
+     ],
+     "go": "z"
+    },
+    "d": {
+     "say": [
+      "HE IS. oh my god he’s gonna write a whole album about it",
+      "ok that helped actually"
+     ],
+     "go": "z"
+    },
+    "z": {
+     "say": [
+      "don’t tell dex. i’ll do it myself"
+     ],
+     "fx": [
+      {
+       "mem": [
+        "mika",
+        "secret"
+       ]
+      },
+      {
+       "rel": [
+        "mika",
+        {
+         "t": 6,
+         "f": 3
+        }
+       ]
+      }
+     ]
+    }
    }
   },
   "tiff_truce": {
    "who": "tiff",
    "start": "a",
    "nodes": {
-    "a": {"say": ["ok. real question", "do u actually hate me or is this just like. a thing we’re doing"], "choices": [{"text": "i never hated you. you’re kind of iconic", "tone": "sweet", "go": "b"}, {"text": "it’s a thing we’re doing. and i’m winning", "tone": "shady", "go": "c"}, {"text": "why do you care what i think?", "tone": "deep", "go": "d"}]},
-    "b": {"say": ["...ok well. don’t make it weird", "(ur looks are good. there. i said it)"], "fx": [{"rel": ["tiff", {"r": -20, "w": 10}]}], "go": "z"},
-    "c": {"say": ["HA. ok. i respect that. game on then ✧"], "fx": [{"rel": ["tiff", {"r": 5, "w": 8}]}], "go": "z"},
-    "d": {"say": ["bc nobody on here says anything real 2 me", "everyone’s either scared or copying. u just... post ur stuff. it’s annoying. i like it"], "fx": [{"rel": ["tiff", {"r": -15, "t": 10}]}], "go": "z"},
-    "z": {"fx": [{"mem": ["tiff", "truce"]}]}
+    "a": {
+     "say": [
+      "ok. real question",
+      "do u actually hate me or is this just like. a thing we’re doing"
+     ],
+     "choices": [
+      {
+       "text": "i never hated you. you’re kind of iconic",
+       "tone": "sweet",
+       "go": "b"
+      },
+      {
+       "text": "it’s a thing we’re doing. and i’m winning",
+       "tone": "shady",
+       "go": "c"
+      },
+      {
+       "text": "why do you care what i think?",
+       "tone": "deep",
+       "go": "d"
+      }
+     ]
+    },
+    "b": {
+     "say": [
+      "...ok well. don’t make it weird",
+      "(ur looks are good. there. i said it)"
+     ],
+     "fx": [
+      {
+       "rel": [
+        "tiff",
+        {
+         "r": -20,
+         "w": 10
+        }
+       ]
+      }
+     ],
+     "go": "z"
+    },
+    "c": {
+     "say": [
+      "HA. ok. i respect that. game on then ✧"
+     ],
+     "fx": [
+      {
+       "rel": [
+        "tiff",
+        {
+         "r": 5,
+         "w": 8
+        }
+       ]
+      }
+     ],
+     "go": "z"
+    },
+    "d": {
+     "say": [
+      "bc nobody on here says anything real 2 me",
+      "everyone’s either scared or copying. u just... post ur stuff. it’s annoying. i like it"
+     ],
+     "fx": [
+      {
+       "rel": [
+        "tiff",
+        {
+         "r": -15,
+         "t": 10
+        }
+       ]
+      }
+     ],
+     "go": "z"
+    },
+    "z": {
+     "fx": [
+      {
+       "mem": [
+        "tiff",
+        "truce"
+       ]
+      }
+     ]
+    }
    }
   },
   "hang": {
    "start": "a",
    "nodes": {
-    "a": {"say": ["@hang0"], "choices": [{"text": "(tell a funny story about your day)", "tone": "funny", "go": "b"}, {"text": "(ask how they’re really doing)", "tone": "deep", "go": "b"}, {"text": "(flirt a little)", "tone": "flirty", "go": "b"}]},
-    "b": {"say": ["@hang1"], "choices": [{"text": "this was really nice ♡", "tone": "sweet", "go": "c"}, {"text": "same time next week?", "tone": "bold", "go": "c"}]},
-    "c": {"say": ["@hang2"], "fx": [{"mem": ["$who", "hung"]}, {"rel": ["$who", {"f": 4}]}]}
+    "a": {
+     "say": [
+      "@hang0"
+     ],
+     "choices": [
+      {
+       "text": "(tell a funny story about your day)",
+       "tone": "funny",
+       "go": "b"
+      },
+      {
+       "text": "(ask how they’re really doing)",
+       "tone": "deep",
+       "go": "b"
+      },
+      {
+       "text": "(flirt a little)",
+       "tone": "flirty",
+       "go": "b"
+      }
+     ]
+    },
+    "b": {
+     "say": [
+      "@hang1"
+     ],
+     "choices": [
+      {
+       "text": "this was really nice ♡",
+       "tone": "sweet",
+       "go": "c"
+      },
+      {
+       "text": "same time next week?",
+       "tone": "bold",
+       "go": "c"
+      }
+     ]
+    },
+    "c": {
+     "say": [
+      "@hang2"
+     ],
+     "fx": [
+      {
+       "mem": [
+        "$who",
+        "hung"
+       ]
+      },
+      {
+       "rel": [
+        "$who",
+        {
+         "f": 4
+        }
+       ]
+      }
+     ]
+    }
    }
   },
   "confess": {
    "start": "a",
    "nodes": {
-    "a": {"say": ["@confess0"], "choices": [{"text": "i like you too ♡", "go": "yes", "fx": [{"love": "$who"}]}, {"text": "i care about you... as a friend", "go": "no"}, {"text": "can i think about it?", "go": "wait"}]},
-    "yes": {"say": ["@confess1"]},
-    "no": {"say": ["@confess2"], "fx": [{"rel": ["$who", {"a": -30, "t": 5}]}, {"mem": ["$who", "friendzone"]}]},
-    "wait": {"say": ["take your time. i’m not going anywhere."]}
+    "a": {
+     "say": [
+      "@confess0"
+     ],
+     "choices": [
+      {
+       "text": "i like you too ♡",
+       "go": "yes",
+       "fx": [
+        {
+         "love": "$who"
+        }
+       ]
+      },
+      {
+       "text": "i care about you... as a friend",
+       "go": "no"
+      },
+      {
+       "text": "can i think about it?",
+       "go": "wait"
+      }
+     ]
+    },
+    "yes": {
+     "say": [
+      "@confess1"
+     ]
+    },
+    "no": {
+     "say": [
+      "@confess2"
+     ],
+     "fx": [
+      {
+       "rel": [
+        "$who",
+        {
+         "a": -30,
+         "t": 5
+        }
+       ]
+      },
+      {
+       "mem": [
+        "$who",
+        "friendzone"
+       ]
+      }
+     ]
+    },
+    "wait": {
+     "say": [
+      "take your time. i’m not going anywhere."
+     ]
+    }
    }
   },
   "dex_jealous": {
    "who": "dex",
    "start": "a",
    "nodes": {
-    "a": {"say": ["didn’t know u were in2 charity work. hanging out with my brother and everything"], "choices": [{"text": "jealous looks weird on you", "tone": "bold", "go": "b"}, {"text": "he’s kind to me. you could try it sometime", "tone": "deep", "go": "c"}, {"text": "he lets me win at chess. what do you offer?", "tone": "funny", "go": "d"}]},
-    "b": {"say": ["i’m not— whatever. (…a little. shut up)"], "fx": [{"rel": ["dex", {"p": 4, "u": 6}]}]},
-    "c": {"say": ["…yeah. he is. he’s better at that than me. always was"], "fx": [{"rel": ["dex", {"t": 5}]}]},
-    "d": {"say": ["a motorcycle and bad ideas. obviously the better deal"]}
+    "a": {
+     "say": [
+      "didn’t know u were in2 charity work. hanging out with my brother and everything"
+     ],
+     "choices": [
+      {
+       "text": "jealous looks weird on you",
+       "tone": "bold",
+       "go": "b"
+      },
+      {
+       "text": "he’s kind to me. you could try it sometime",
+       "tone": "deep",
+       "go": "c"
+      },
+      {
+       "text": "he lets me win at chess. what do you offer?",
+       "tone": "funny",
+       "go": "d"
+      }
+     ]
+    },
+    "b": {
+     "say": [
+      "i’m not— whatever. (…a little. shut up)"
+     ],
+     "fx": [
+      {
+       "rel": [
+        "dex",
+        {
+         "p": 4,
+         "u": 6
+        }
+       ]
+      }
+     ]
+    },
+    "c": {
+     "say": [
+      "…yeah. he is. he’s better at that than me. always was"
+     ],
+     "fx": [
+      {
+       "rel": [
+        "dex",
+        {
+         "t": 5
+        }
+       ]
+      }
+     ]
+    },
+    "d": {
+     "say": [
+      "a motorcycle and bad ideas. obviously the better deal"
+     ]
+    }
    }
   },
   "dex_roof": {
    "who": "dex",
    "start": "a",
    "nodes": {
-    "a": {"say": ["come outside. i found somewhere u’d like", "*a blurry photo: a rooftop, the whole city lit up underneath it*", "ok u can’t actually come, it’s 2am and it’s a fire escape. but i thought of u. so. here"], "choices": [{"text": "why did you think of me?", "tone": "deep", "go": "b"}, {"text": "next time, take me with you", "tone": "bold", "go": "c"}, {"text": "is this where you bring all the girls you’re mean to?", "tone": "funny", "go": "d"}]},
-    "b": {"say": ["bc u’re the only person who’d look at it instead of talking. …and then talk. a lot. but after"], "fx": [{"rel": ["dex", {"t": 5}]}]},
-    "c": {"say": ["…yeah. ok. next time"], "fx": [{"mem": ["dex", "roof"]}]},
-    "d": {"say": ["just the one. the list is short. it’s u. that’s the list"]}
+    "a": {
+     "say": [
+      "come outside. i found somewhere u’d like",
+      "*a blurry photo: a rooftop, the whole city lit up underneath it*",
+      "ok u can’t actually come, it’s 2am and it’s a fire escape. but i thought of u. so. here"
+     ],
+     "choices": [
+      {
+       "text": "why did you think of me?",
+       "tone": "deep",
+       "go": "b"
+      },
+      {
+       "text": "next time, take me with you",
+       "tone": "bold",
+       "go": "c"
+      },
+      {
+       "text": "is this where you bring all the girls you’re mean to?",
+       "tone": "funny",
+       "go": "d"
+      }
+     ]
+    },
+    "b": {
+     "say": [
+      "bc u’re the only person who’d look at it instead of talking. …and then talk. a lot. but after"
+     ],
+     "fx": [
+      {
+       "rel": [
+        "dex",
+        {
+         "t": 5
+        }
+       ]
+      }
+     ]
+    },
+    "c": {
+     "say": [
+      "…yeah. ok. next time"
+     ],
+     "fx": [
+      {
+       "mem": [
+        "dex",
+        "roof"
+       ]
+      }
+     ]
+    },
+    "d": {
+     "say": [
+      "just the one. the list is short. it’s u. that’s the list"
+     ]
+    }
    }
   },
   "dex_gift": {
    "who": "dex",
    "start": "a",
    "nodes": {
-    "a": {"say": ["don’t make a big deal out of it. i just remembered u liked those", "*a photo of a mixtape. the label says ‘songs almost as annoying as u’ in terrible handwriting*"], "choices": [{"text": "dex. this is really thoughtful", "tone": "sweet", "go": "b"}, {"text": "your handwriting is a crime", "tone": "funny", "go": "c"}, {"text": "admit you like me", "tone": "bold", "go": "d"}]},
-    "b": {"say": ["i said don’t make it a big deal. (…track 4 is the one. ok bye)"]},
-    "c": {"say": ["it’s called style"]},
-    "d": {"say": ["no. (…ask me again sometime)"]}
+    "a": {
+     "say": [
+      "don’t make a big deal out of it. i just remembered u liked those",
+      "*a photo of a mixtape. the label says ‘songs almost as annoying as u’ in terrible handwriting*"
+     ],
+     "choices": [
+      {
+       "text": "dex. this is really thoughtful",
+       "tone": "sweet",
+       "go": "b"
+      },
+      {
+       "text": "your handwriting is a crime",
+       "tone": "funny",
+       "go": "c"
+      },
+      {
+       "text": "admit you like me",
+       "tone": "bold",
+       "go": "d"
+      }
+     ]
+    },
+    "b": {
+     "say": [
+      "i said don’t make it a big deal. (…track 4 is the one. ok bye)"
+     ]
+    },
+    "c": {
+     "say": [
+      "it’s called style"
+     ]
+    },
+    "d": {
+     "say": [
+      "no. (…ask me again sometime)"
+     ]
+    }
    }
   },
   "ethan_hello": {
    "who": "ethan",
    "start": "a",
    "nodes": {
-    "a": {"say": ["hey stranger", "okay, that’s a weird thing to call someone i built a treehouse with", "i know i’ve been kind of terrible at keeping in touch"], "choices": [{"text": "you disappeared on me, ethan", "tone": "deep", "go": "b"}, {"text": "it’s okay! life got busy", "tone": "sweet", "go": "c"}, {"text": "who is this? i only know a kid with a bowl cut", "tone": "funny", "go": "d"}]},
-    "b": {"say": ["…yeah. i did. i don’t have a good excuse. i’d like to do better, if you’ll let me"], "fx": [{"rel": ["ethan", {"u": -8, "t": 4}]}], "go": "z"},
-    "c": {"say": ["it did. but that’s not really an excuse, is it. …anyway! what’s new with you"], "fx": [{"rel": ["ethan", {"u": 4}]}], "go": "z"},
-    "d": {"say": ["THE BOWL CUT. my mom has pictures. you are never seeing them again"], "go": "z"},
-    "z": {"say": ["it’s really good to talk to you"]}
+    "a": {
+     "say": [
+      "hey stranger",
+      "okay, that’s a weird thing to call someone i built a treehouse with",
+      "i know i’ve been kind of terrible at keeping in touch"
+     ],
+     "choices": [
+      {
+       "text": "you disappeared on me, ethan",
+       "tone": "deep",
+       "go": "b"
+      },
+      {
+       "text": "it’s okay! life got busy",
+       "tone": "sweet",
+       "go": "c"
+      },
+      {
+       "text": "who is this? i only know a kid with a bowl cut",
+       "tone": "funny",
+       "go": "d"
+      }
+     ]
+    },
+    "b": {
+     "say": [
+      "…yeah. i did. i don’t have a good excuse. i’d like to do better, if you’ll let me"
+     ],
+     "fx": [
+      {
+       "rel": [
+        "ethan",
+        {
+         "u": -8,
+         "t": 4
+        }
+       ]
+      }
+     ],
+     "go": "z"
+    },
+    "c": {
+     "say": [
+      "it did. but that’s not really an excuse, is it. …anyway! what’s new with you"
+     ],
+     "fx": [
+      {
+       "rel": [
+        "ethan",
+        {
+         "u": 4
+        }
+       ]
+      }
+     ],
+     "go": "z"
+    },
+    "d": {
+     "say": [
+      "THE BOWL CUT. my mom has pictures. you are never seeing them again"
+     ],
+     "go": "z"
+    },
+    "z": {
+     "say": [
+      "it’s really good to talk to you"
+     ]
+    }
    }
   },
   "ethan_talk": {
    "who": "ethan",
    "start": "a",
    "nodes": {
-    "a": {"say": ["can i ask you something real", "when did we stop being us? i keep trying to find the day and i can’t"], "choices": [{"text": "there wasn’t a day. you just kept picking them, a little at a time", "tone": "deep", "go": "b"}, {"text": "it doesn’t matter. we’re here now", "tone": "sweet", "go": "c"}, {"text": "we grew into different people. maybe that’s okay", "tone": "bold", "go": "d"}]},
-    "b": {"say": ["…yeah. that’s it exactly. i’m sorry. not the easy kind of sorry. the kind where i know what i did"], "fx": [{"rel": ["ethan", {"u": -20, "t": 6}]}, {"mem": ["ethan", "talk"]}]},
-    "c": {"say": ["yeah. we are. (you always let me off easy. i’m not sure i deserve it)"], "fx": [{"rel": ["ethan", {"u": -6}]}]},
-    "d": {"say": ["maybe. i hope we can be different people who still call each other"], "fx": [{"rel": ["ethan", {"u": -25, "a": -15, "t": 4}]}, {"flag": "ethan_apart@{g}"}]}
+    "a": {
+     "say": [
+      "can i ask you something real",
+      "when did we stop being us? i keep trying to find the day and i can’t"
+     ],
+     "choices": [
+      {
+       "text": "there wasn’t a day. you just kept picking them, a little at a time",
+       "tone": "deep",
+       "go": "b"
+      },
+      {
+       "text": "it doesn’t matter. we’re here now",
+       "tone": "sweet",
+       "go": "c"
+      },
+      {
+       "text": "we grew into different people. maybe that’s okay",
+       "tone": "bold",
+       "go": "d"
+      }
+     ]
+    },
+    "b": {
+     "say": [
+      "…yeah. that’s it exactly. i’m sorry. not the easy kind of sorry. the kind where i know what i did"
+     ],
+     "fx": [
+      {
+       "rel": [
+        "ethan",
+        {
+         "u": -20,
+         "t": 6
+        }
+       ]
+      },
+      {
+       "mem": [
+        "ethan",
+        "talk"
+       ]
+      }
+     ]
+    },
+    "c": {
+     "say": [
+      "yeah. we are. (you always let me off easy. i’m not sure i deserve it)"
+     ],
+     "fx": [
+      {
+       "rel": [
+        "ethan",
+        {
+         "u": -6
+        }
+       ]
+      }
+     ]
+    },
+    "d": {
+     "say": [
+      "maybe. i hope we can be different people who still call each other"
+     ],
+     "fx": [
+      {
+       "rel": [
+        "ethan",
+        {
+         "u": -25,
+         "a": -15,
+         "t": 4
+        }
+       ]
+      },
+      {
+       "flag": "ethan_apart@{g}"
+      }
+     ]
+    }
    }
   },
   "ethan_jealous": {
    "who": "ethan",
    "start": "a",
    "nodes": {
-    "a": {"say": ["hey. random", "sometimes i miss when it was just us", "i saw you’ve been talking to someone. that’s good! that’s… yeah. good"], "choices": [{"text": "are you jealous?", "tone": "deep", "go": "b"}, {"text": "you’ll always be my oldest friend", "tone": "sweet", "go": "c"}, {"text": "you can’t disappear for years and then miss me", "tone": "bold", "go": "d"}]},
-    "b": {"say": ["i think i assumed you’d always be there. that’s not fair to you. i’m figuring out what to do with that"], "fx": [{"rel": ["ethan", {"a": 3, "u": 5}]}]},
-    "c": {"say": ["oldest friend. yeah. (ouch. no, it’s good. it’s good)"]},
-    "d": {"say": ["…no. i can’t. you’re right. i’m going to earn it this time"], "fx": [{"rel": ["ethan", {"t": 5, "p": 4}]}]}
+    "a": {
+     "say": [
+      "hey. random",
+      "sometimes i miss when it was just us",
+      "i saw you’ve been talking to someone. that’s good! that’s… yeah. good"
+     ],
+     "choices": [
+      {
+       "text": "are you jealous?",
+       "tone": "deep",
+       "go": "b"
+      },
+      {
+       "text": "you’ll always be my oldest friend",
+       "tone": "sweet",
+       "go": "c"
+      },
+      {
+       "text": "you can’t disappear for years and then miss me",
+       "tone": "bold",
+       "go": "d"
+      }
+     ]
+    },
+    "b": {
+     "say": [
+      "i think i assumed you’d always be there. that’s not fair to you. i’m figuring out what to do with that"
+     ],
+     "fx": [
+      {
+       "rel": [
+        "ethan",
+        {
+         "a": 3,
+         "u": 5
+        }
+       ]
+      }
+     ]
+    },
+    "c": {
+     "say": [
+      "oldest friend. yeah. (ouch. no, it’s good. it’s good)"
+     ]
+    },
+    "d": {
+     "say": [
+      "…no. i can’t. you’re right. i’m going to earn it this time"
+     ],
+     "fx": [
+      {
+       "rel": [
+        "ethan",
+        {
+         "t": 5,
+         "p": 4
+        }
+       ]
+      }
+     ]
+    }
    }
   },
   "marshall_hello": {
    "who": "marshall",
    "start": "a",
    "nodes": {
-    "a": {"say": ["Good evening. I read your page. All of it. I’m thorough.", "You list your interests without ranking them. Deliberate, or do you not believe in hierarchies?"], "choices": [{"text": "ranking the things you love is how you stop loving them", "tone": "bold", "go": "b"}, {"text": "i ran out of room", "tone": "funny", "go": "c"}, {"text": "what would you rank first?", "tone": "deep", "go": "d"}]},
-    "b": {"say": ["Interesting. I’m not sure I agree, but I’d like to hear why you think that."], "fx": [{"rel": ["marshall", {"p": 4}]}], "go": "z"},
-    "c": {"say": ["Ha. An honest answer. Those are rarer than good ones."], "go": "z"},
-    "d": {"say": ["…Nobody asks me that. Chess, publicly. Privately, I’m not certain. I’ll get back to you."], "fx": [{"rel": ["marshall", {"t": 3}]}], "go": "z"},
-    "z": {"say": ["I’m usually in the library. By which I mean online, in the library."], "fx": [{"rel": ["marshall", {"f": 4}]}]}
+    "a": {
+     "say": [
+      "Good evening. I read your page. All of it. I’m thorough.",
+      "You list your interests without ranking them. Deliberate, or do you not believe in hierarchies?"
+     ],
+     "choices": [
+      {
+       "text": "ranking the things you love is how you stop loving them",
+       "tone": "bold",
+       "go": "b"
+      },
+      {
+       "text": "i ran out of room",
+       "tone": "funny",
+       "go": "c"
+      },
+      {
+       "text": "what would you rank first?",
+       "tone": "deep",
+       "go": "d"
+      }
+     ]
+    },
+    "b": {
+     "say": [
+      "Interesting. I’m not sure I agree, but I’d like to hear why you think that."
+     ],
+     "fx": [
+      {
+       "rel": [
+        "marshall",
+        {
+         "p": 4
+        }
+       ]
+      }
+     ],
+     "go": "z"
+    },
+    "c": {
+     "say": [
+      "Ha. An honest answer. Those are rarer than good ones."
+     ],
+     "go": "z"
+    },
+    "d": {
+     "say": [
+      "…Nobody asks me that. Chess, publicly. Privately, I’m not certain. I’ll get back to you."
+     ],
+     "fx": [
+      {
+       "rel": [
+        "marshall",
+        {
+         "t": 3
+        }
+       ]
+      }
+     ],
+     "go": "z"
+    },
+    "z": {
+     "say": [
+      "I’m usually in the library. By which I mean online, in the library."
+     ],
+     "fx": [
+      {
+       "rel": [
+        "marshall",
+        {
+         "f": 4
+        }
+       ]
+      }
+     ]
+    }
    }
   },
   "marshall_article": {
    "who": "marshall",
    "start": "a",
    "nodes": {
-    "a": {"say": ["I came across something today that reminded me of our conversation.", "An essay arguing that we only really argue with people we respect. I’d send it, but the file is enormous and the modem is not."], "choices": [{"text": "so you respect me", "tone": "deep", "go": "b"}, {"text": "i think the essay’s wrong", "tone": "bold", "go": "c"}, {"text": "you think about our conversations?", "tone": "flirty", "go": "d", "cold": "e"}]},
-    "b": {"say": ["That was the implication, yes. I’d hoped not to have to say it aloud."]},
-    "c": {"say": ["Of course you do. Go on. I’ve cleared my evening."], "fx": [{"rel": ["marshall", {"p": 4}]}]},
-    "d": {"say": ["More than is efficient."]},
-    "e": {"say": ["I think about many conversations."]}
+    "a": {
+     "say": [
+      "I came across something today that reminded me of our conversation.",
+      "An essay arguing that we only really argue with people we respect. I’d send it, but the file is enormous and the modem is not."
+     ],
+     "choices": [
+      {
+       "text": "so you respect me",
+       "tone": "deep",
+       "go": "b"
+      },
+      {
+       "text": "i think the essay’s wrong",
+       "tone": "bold",
+       "go": "c"
+      },
+      {
+       "text": "you think about our conversations?",
+       "tone": "flirty",
+       "go": "d",
+       "cold": "e"
+      }
+     ]
+    },
+    "b": {
+     "say": [
+      "That was the implication, yes. I’d hoped not to have to say it aloud."
+     ]
+    },
+    "c": {
+     "say": [
+      "Of course you do. Go on. I’ve cleared my evening."
+     ],
+     "fx": [
+      {
+       "rel": [
+        "marshall",
+        {
+         "p": 4
+        }
+       ]
+      }
+     ]
+    },
+    "d": {
+     "say": [
+      "More than is efficient."
+     ]
+    },
+    "e": {
+     "say": [
+      "I think about many conversations."
+     ]
+    }
    }
   },
   "confront": {
    "start": "a",
    "nodes": {
-    "a": {"say": ["@confront0"], "choices": [{"text": "i’m sorry. that was mean of me", "tone": "sorry", "go": "b"}, {"text": "i meant what i said", "tone": "shady", "go": "c"}, {"text": "i was having a bad day. it wasn’t about you", "tone": "deep", "go": "d", "fx": [{"rel": ["$who", {"d": -8}]}]}]},
-    "b": {"say": ["@confront1"], "fx": [{"mem": ["$who", "madeup"]}]},
-    "c": {"say": ["@confront2"], "fx": [{"mem": ["$who", "feud"]}]},
-    "d": {"say": ["@confront3"]}
+    "a": {
+     "say": [
+      "@confront0"
+     ],
+     "choices": [
+      {
+       "text": "i’m sorry. that was mean of me",
+       "tone": "sorry",
+       "go": "b"
+      },
+      {
+       "text": "i meant what i said",
+       "tone": "shady",
+       "go": "c"
+      },
+      {
+       "text": "i was having a bad day. it wasn’t about you",
+       "tone": "deep",
+       "go": "d",
+       "fx": [
+        {
+         "rel": [
+          "$who",
+          {
+           "d": -8
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "b": {
+     "say": [
+      "@confront1"
+     ],
+     "fx": [
+      {
+       "mem": [
+        "$who",
+        "madeup"
+       ]
+      }
+     ]
+    },
+    "c": {
+     "say": [
+      "@confront2"
+     ],
+     "fx": [
+      {
+       "mem": [
+        "$who",
+        "feud"
+       ]
+      }
+     ]
+    },
+    "d": {
+     "say": [
+      "@confront3"
+     ]
+    }
    }
   }
  }
