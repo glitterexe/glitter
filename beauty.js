@@ -9,6 +9,8 @@ set(m){change({...S.fits[who],Makeup:m})},
 split(m,own){return Object.fromEntries(Object.entries(m).filter(([k])=>!!this.parts[k]?.pick===own))},
 // A new piece starts with the part's first style and finish; a new shade, style or finish keeps the rest.
 edit(p,o){const m=this.look();if(this.parts[p].pick)return this.set({...m,[p]:o});const now=m[p]||{shade:this.group(this.parts[p].tab||p).map(k=>m[k]?.shade).find(s=>s)},P=this.parts[p];this.set({...m,[p]:{style:Object.keys(P.styles)[0],finish:P.finishes[0],...now,shade:now.shade||this.palettes[P.palettes[0]][0],...o}})},
+// Saves what is on her face, for any of the girls to wear again.
+keep(){const m=copy(this.look()),L=S.makeup;this.part='presets';this.section='';if(!Object.values(m).some(Boolean))App.banner('Put some makeup on her first ♡');else if(L.some(q=>this.is(m,q.look)))App.banner('You already saved this one ♡');else{L.push({look:m});App.banner('Makeup saved ♡ Name it below. All three girls can wear it.')}render()},
 // A part and those that share its tab, like top and bottom lashes.
 group(p){return Object.keys(this.parts).filter(k=>k===p||this.parts[k].tab===p)},
 random(){const any=l=>l[Math.random()*l.length|0],m=this.split(this.look(),true);for(const p in this.parts){const P=this.parts[p];if(P.pick)continue;m[p]=!p.startsWith('l')&&Math.random()<.08?null:{style:any(Object.keys(P.styles)),shade:p==='lashes'||p==='lower'?'black':any(this.palettes[P.palettes[p==='liner'?0:Math.random()*P.palettes.length|0]]),finish:any(P.finishes)}}this.set(m)},
@@ -78,12 +80,17 @@ async face(c,n,m,[l,t,w,h]=[417,58,188,188]){c.width=264;c.height=264*h/w;const 
 // ---- the counter
 open(){this.on=true;close=false;if(size==='down')resize('mid');kind='';render()},
 leave(){this.on=false;kind='';render()},
-tabs(){const m=this.look(),T=[['presets','Presets','M4 18.500h16V21H4zM3 7l5 4 4-7 4 7 5-4-1.800 10H4.800z'],...Object.entries(this.parts).filter(([,p])=>!p.tab).map(([k,p])=>[k,p.label,p.icon]),['soon','Soon',ICONS.more]];$('cats').style.setProperty('--n',5);
+tabs(){const m=this.look(),T=[['presets','Looks','M4 18.500h16V21H4zM3 7l5 4 4-7 4 7 5-4-1.800 10H4.800z'],...Object.entries(this.parts).filter(([,p])=>!p.tab).map(([k,p])=>[k,p.label,p.icon]),['soon','Soon',ICONS.more]];$('cats').style.setProperty('--n',5);
 for(const[k,t,i]of T){const b=el('cats',t,()=>{this.part=k;this.section='';if(size==='down')resize('mid');render()},k===this.part);b.prepend(icon(i));b.setAttribute('aria-pressed',k===this.part);if(this.group(k).some(q=>m[q]))b.classList.add('done')}},
 counter(){let p=this.part;const m=this.look();
 if(p==='soon'){for(const k in this.soon){const[t,i]=this.soon[k],b=el('items','',()=>{});b.className='theme soon';b.disabled=true;b.append(icon(i));App.make('span',t+'\ncoming soon ✨',b)}return}
 const card=(t,look,on=this.is(m,look),f=()=>this.set(copy(look)),view)=>{const b=el('items','',f,on);b.classList.add('theme','face',...view?['eye']:[]);b.setAttribute('aria-pressed',on);const c=document.createElement('canvas');b.append(c);this.face(c,who,look,view).catch(()=>0);App.make('span',(on?'✓ ':'')+t,b)};
-if(p==='presets'){const me=this.split(m,true),paint=this.split(m,false);for(const q of this.presets)card(q.name,{...me,...q.look},this.is(paint,q.look));card('Her original face',{});return}
+if(p==='presets'){const me=this.split(m,true),paint=this.split(m,false),L=S.makeup,at=L.findIndex(q=>this.is(m,q.look)),head=t=>App.make('p',t,$('items'));
+// Her own saved faces: any of the three girls can wear them. The one she has on can be named or deleted.
+if(at>=0){const q=L[at],r=App.make('div','',$('items')),top=App.make('div','',r),inp=App.make('input',0,top);r.className='tray';inp.value=q.name||'';inp.placeholder='Name this makeup';inp.maxLength=24;inp.setAttribute('aria-label','Name this makeup');inp.onchange=()=>{q.name=inp.value.trim();Save.write(S);setTimeout(render,300)};
+App.make('button','🗑 Delete',top,()=>{L.splice(at,1);render();App.banner('Makeup look deleted.',['Undo',()=>{L.splice(at,0,q);render()}])}).setAttribute('aria-label','Delete this makeup look')}
+else if(Object.values(m).some(Boolean))el('items','♡ Save this makeup',()=>this.keep()).classList.add('wide');
+if(L.length)head('My makeup');L.forEach((q,i)=>card(q.name||'My look '+(i+1),q.look));head('Ready-made');for(const q of this.presets)card(q.name,{...me,...q.look},this.is(paint,q.look));card('Her original face',{});return}
 const pill=(t,on,f)=>el('kinds',t,f,on).setAttribute('aria-pressed',!!on),all=this.group(p),cards=this.parts[p].cards;
 // Her features: a picture of each, and her own to go back to. Lip shape sits beside the lip colours.
 if(all.some(k=>this.parts[k].pick)&&all.length>1)for(const k of all){const on=(this.section||p)===k;pill(this.parts[k].pick?this.parts[k].cards:'Color',on,()=>{this.section=k;render()})}

@@ -4,6 +4,8 @@
 const Life={on:true,tab:'room',view:null,all:true,pick:null,re:null,was:'',shots:new Map(),line:Promise.resolve(),FULL:[222,40,580,1560],FACE:[376,60,270,270],
 mk(tag,cls,text,parent,f){const e=App.make(tag,text||'',parent,f);if(cls)e.className=cls;return e},
 open(tab='room',view=null){Beauty.on=false;this.on=true;S.at='home';this.tab=tab;this.view=view;this.pick=this.re=this.told=null;if(tab==='room')World.W.me[who].at=null;resize(tab==='room'&&!view?'mid':'up');render()},
+// From the closet or the vanity, back to whatever she was doing.
+back(){Beauty.on=false;this.on=true;S.at='home';resize(this.tab==='room'&&!this.view?'mid':'up');render()},
 reset(){this.tab='room';this.view=this.prep=this.pick=this.re=this.cm=this.told=null},
 // Back to the closet; when she is dressing for something, it opens on what suits that.
 leave(o='',k='event'){this.on=false;S.at='closet';Vibe.only(k,o);if(o&&!CATS[cat])cat='Tops';resize('mid');render()},
@@ -35,9 +37,8 @@ if(W.gained||W.grew){const t=[W.gained&&'+'+W.gained+' 💎',W.grew&&(W.grew>0?'
 const cine=!!sc&&this.tab==='out'&&World.scenes[sc.id].kind!=='generic';document.body.classList.toggle('cine',cine);document.body.classList.toggle('read',!cine&&['web','chat','cal'].includes(this.tab));
 if(cine){this.cast(sc);this.film(sc);return'life-film'}
 if(W.newmem){const m=World.mems[W.newmem];delete W.newmem;if(m)App.banner('✧ Memory kept: '+m.title,['Scrapbook',()=>this.open('room',['scrapbook'])])}
-// In a scene the stage belongs to the people in it; otherwise the doors and the clock are there.
-if(sc&&this.tab==='out')this.cast(sc);else{const door=(t,i,f)=>{const b=el('wears',t,f);b.className='door';b.prepend(icon(ICONS[i]))};door('Closet','closet',()=>this.leave());door('Beauty','lipstick',()=>{this.on=false;S.at='closet';Beauty.open()});
-el('acts','Pass time ▸',()=>{World.pass(g);if(!World.slot){App.banner('Good morning ☀ '+World.date().text);return this.open()}render()}).title='Move to the next part of the day'}
+// In a scene the stage belongs to the people in it; otherwise the clock is there.
+if(sc&&this.tab==='out')this.cast(sc);else el('acts','Pass time ▸',()=>{World.pass(g);if(!World.slot){App.banner('Good morning ☀ '+World.date().text);return this.open()}render()}).title='Move to the next part of the day';
 $('cats').style.setProperty('--n',Object.keys(World.tabs).length);
 for(const t in World.tabs){const[label,pic]=World.tabs[t],b=el('cats',label,()=>this.open(t),t===this.tab);b.prepend(icon(pic));b.setAttribute('aria-pressed',t===this.tab);
 if(t==='web'&&World.unread(g,false)+W.me[g].reqs.length||t==='chat'&&(World.unread(g,true)||Object.values(W.chats[g]).some(c=>c.conv))||t==='out'&&(sc||W.cal.some(e=>e.g===g&&e.scene&&e.state==='yes'&&e.t===W.t)))b.classList.add('new')}

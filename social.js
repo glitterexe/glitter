@@ -15,7 +15,7 @@ note(g,text,go){const N=this.W.notes,same=N.find(n=>n.new&&n.g===g&&n.text===tex
 unread(g,chat){return this.W.notes.filter(n=>n.new&&n.g===g&&(n.go?.[0]==='chat')===chat).length},
 // What she does there.
 share(g,text,fit){const me=this.W.me[g];if(!fit)return this.post(g,text);this.did(g,'look');me.shared=(me.shared|0)+1;const stars=this.level(fit,{vibe:this.top(fit)});
-if(me.posted!==this.day){me.posted=this.day;this.grow(g,this.pop.stars[stars]+(this.top(fit)===this.trend.vibe?this.pop.trend:0))}return this.post(g,text,{fit:copy(fit),bg:S.rooms[g].bg,stars})},
+if(me.posted!==this.day){me.posted=this.day;this.grow(g,this.pop.stars[stars]+(this.top(fit)===this.trend.vibe?this.pop.trend:0))}return this.post(g,text,{fit:copy(fit),bg:room(g).bg,stars})},
 heart(g,p){if(p.likes.includes(g))return;p.likes.push(g);if(this.P[p.by])this.bump(this.W.rel[g][p.by],{f:1})},
 // The first comment of the day to someone is the one that lands.
 remark(g,p,tone,text){this.did(g,'nice',2);text=text||'';tone=this.hear(tone,text);this.comment(p,g,text||this.pick(this.say[tone]));(p.said??=[]).push(g);if(this.P[p.by])this.land(g,p,p.by,tone,text)},

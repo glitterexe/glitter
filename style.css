@@ -27,8 +27,8 @@ button.on{background:var(--on);color:var(--on-ink);box-shadow:var(--on-shade)}
 @container (max-height:235px){#wears button:nth-child(n+7){display:none}}
 @container (max-height:195px){#wears button:nth-child(n+6){display:none}}
 @container (max-height:160px){#acts button{flex-basis:30px}#wears button:nth-child(n+4){display:none}}
-#closet{flex:none;height:44%;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;border-top:3px solid var(--edge);border-radius:24px 24px 0 0;color:var(--text);background:var(--closet);box-shadow:var(--closet-frame);transition:height .24s ease-out}
-[data-closet=down] #closet{height:calc(125px + var(--foot))}[data-closet=up] #closet{height:calc(100% - 226px - var(--title-room))}#closet.drag{transition:none;min-height:calc(125px + var(--foot));max-height:calc(100% - 226px - var(--title-room))}
+#closet{flex:none;height:47%;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box;border-top:3px solid var(--edge);border-radius:24px 24px 0 0;color:var(--text);background:var(--closet);box-shadow:var(--closet-frame);transition:height .24s ease-out}
+[data-closet=down] #closet{height:calc(165px + var(--foot))}[data-closet=up] #closet{height:calc(100% - 244px - var(--title-room))}#closet.drag{transition:none;min-height:calc(165px + var(--foot));max-height:calc(100% - 244px - var(--title-room))}
 #pull{flex:none;touch-action:none;user-select:none;-webkit-user-select:none}
 #grip{display:block;width:100%;height:24px;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
 #grip::before{content:'';display:block;width:46px;height:5px;margin:auto;border-radius:3px;background:var(--grip)}
@@ -51,7 +51,6 @@ button.on{background:var(--on);color:var(--on-ink);box-shadow:var(--on-shade)}
 #items .theme:disabled{background:none;border:2px dashed var(--text);color:var(--text);box-shadow:none;align-items:center;opacity:.85}#items .theme:disabled span{white-space:pre-line;color:var(--text);background:none}
 #items p{grid-column:1/-1;margin:8px;font-size:14px}
 /* ---- Beauty Bar. Only theme variables, so every theme dresses it. Pans: --shade is the colour, the class is the finish. */
-#wears .door{display:flex;align-items:center;gap:5px}#wears .door svg{width:17px;height:17px;fill:currentColor}.vanity #wears .door{order:-1}
 #cats .done::after{content:'';position:absolute;top:4px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--dot);border:1px solid var(--dot-ring)}
 #kinds i{flex:none;width:2px;margin:6px 3px;border-radius:1px;background:var(--grip);opacity:.45}
 .vanity #items{grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:9px 7px}
@@ -126,7 +125,7 @@ button.on{background:var(--on);color:var(--on-ink);box-shadow:var(--on-shade)}
 @media(min-width:700px){.box{min-height:120px;padding:16px 20px}.box .now{font-size:19px}.opts button{font-size:16px;padding:12px 18px}.mug{width:150px}.bust{--w:330px;margin-right:18px}.asking .bust{--w:270px}}
 /* ---- reading on a phone (PixiePage, chat, calendar): her picture makes way for a slim bar with the time and the doors */
 @media(max-width:699px){.read #stage{flex:none;height:50px;display:flex;align-items:center;gap:6px;padding:0 6px;border-width:2px;border-radius:16px;container-type:normal}.read #doll{display:none}
-.read .side{position:static;flex-flow:row;gap:5px}.read .side button{flex:none;height:36px}.read #wears{order:2}.read #wears .door{width:40px;padding:0;justify-content:center;font-size:0}
+.read .side{position:static;flex-flow:row;gap:5px}.read .side button{flex:none;height:36px}
 .read #stage::after{position:static;order:1;flex:1;max-width:none;min-width:0;padding:4px 8px;font-size:11px;box-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.read #closet{flex:1;height:auto}.read #grip{height:10px;pointer-events:none}.read #grip::before{display:none}}
 /* things that fold away, and her scrapbook */
@@ -200,3 +199,14 @@ body{max-width:none;display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,
 
 /* the end of a chapter */
 #turned{position:fixed;inset:0;z-index:60;display:grid;place-items:center;overflow:auto;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));background:#1a0f1fcc;animation:plate-in .5s ease-out}@keyframes plate-in{from{opacity:0}}#turned .card{width:min(400px,100%);box-sizing:border-box;margin:0;padding:22px;border:2px solid var(--line);border-radius:22px;background:var(--note);color:var(--note-ink);font:var(--font);text-align:center;box-shadow:0 10px 40px #0008}#turned h3{margin:4px 0 8px;font:italic 800 22px Georgia,serif}#turned p{font-size:14px;line-height:1.4;font-weight:400}#turned .todo{margin:3px 0;text-decoration:none;opacity:.8}#turned hr{border:0;border-top:2px dashed var(--line);margin:14px 0}#turned button{margin-top:10px;padding:12px 24px;border:2px solid var(--line);border-radius:99px;background:var(--on);color:var(--on-ink);font:var(--font);font-size:15px;cursor:pointer}
+
+/* Home, Closet, Beauty: one bar that never moves */
+#modes{display:flex;gap:3px;margin:0 8px 6px;padding:3px;border:2px solid var(--line);border-radius:99px;background:var(--soft)}#modes button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:30px;padding:0 8px;border:0;border-radius:99px;background:none;box-shadow:none;color:var(--note-ink);font-size:13px}#modes button.on{background:var(--on);color:var(--on-ink);box-shadow:var(--shade)}#modes svg{width:16px;height:16px;fill:currentColor}
+@media(min-width:1000px) and (min-height:700px){#modes button{height:38px;font-size:15px}#modes svg{width:19px;height:19px}}
+/* a switch: on or off for one girl */
+#items .tray .switch{padding-right:5px}.switch::after{content:'';width:34px;height:20px;margin-left:5px;border-radius:99px;background:radial-gradient(circle at 10px 50%,#fff 0 7px,#fff0 8px),#b9a3b3;transition:background-position .2s}.switch[aria-checked=true]::after{background:radial-gradient(circle at 24px 50%,#fff 0 7px,#fff0 8px),#e0358f}.tray>b{text-align:left;font-size:14px}
+/* soft changes */
+#stage .ghost{pointer-events:none}.wash{position:absolute;inset:0;pointer-events:none}button{transition:transform .12s ease-out,filter .12s;-webkit-tap-highlight-color:transparent}button:active:not(:disabled){transform:scale(.96);filter:brightness(.97)}#grip:active{transform:none!important}
+#banner{animation:drop .28s cubic-bezier(.2,.8,.3,1)}@keyframes drop{from{opacity:0;transform:translateY(-10px)}}dialog[open]{animation:rise .24s cubic-bezier(.2,.8,.3,1)}@keyframes rise{from{opacity:0;transform:translateY(16px)}}#kinds,#page,#items{scroll-behavior:auto}
+@media(prefers-reduced-motion:reduce){#banner,dialog[open],#turned{animation:none}button,.switch::after{transition:none}}
+#items .wide{grid-column:1/-1;aspect-ratio:auto;min-height:46px;font-size:14px}.tray{color:var(--ink)}.vanity #items>p{margin:4px 4px 0;text-align:left;font-weight:700}
