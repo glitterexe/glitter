@@ -1,6 +1,210 @@
 {
- "about": "Things that can happen. Each time passes, every storylet whose if is true may happen (chance, default 1), at most a few at once, earlier ones first. It happens once, or again after every (in parts of a day). per = once for each girl. for = tried for each person (people) or each person with that field (romance); $who is that person. if: day [from, to], slot [0-3], wd [weekdays, 0 = Sunday], flag / no (flags), bond [a, b, aff|rom|ten, from, to], rel [person, f|t|a|w|r, from, to] or a list of those (how they feel about the girl playing), like [person, from, to] (her like bar with them), other [person, stat, at least] (someone else she could date has that much), friend, mem [person, memory], nomem, online, after [storylet, parts of a day], bday, single, wear [styles] (what she has on reads as one of them), has [racks] (she is wearing something from each), mood [person, mood], saw / nosaw [scenes she has been in or not], know [person, interest], with (her partner), at [person, spot]. do: post [who, text], comment [who, text, (on whose latest post)], bond [a, b, changes], rel [person, changes], flag, unflag, mem [person, memory], dm [person, conversation], ping (they message her), note [text], invite [person, title, when, conversation], set [person, {status, away}], request (they ask to be friends), trend (GLOSS announces the week’s trend), unfriend (they remove her), fitcheck (someone posts an outfit to battle, if battles are on), meet [person, scene] (they ask her to meet for that scene), mood [person, mood], know [person, interest], later [parts of a day, steps] (those steps happen that much later), keep (a memory for her scrapbook), love. A step may have its own if. {me} = her name, {g} = her id, {who} = $who’s name. New story = a new entry; no code.",
+ "about": "Things that can happen. Each time passes, every storylet whose if is true may happen (chance, default 1), at most a few at once, earlier ones first (so what the main story needs is at the top). It happens once, or again after every (in parts of a day). per = once for each girl. for = tried for each person (people) or each person with that field (romance); $who is that person. if: day [from, to], slot [0-3], wd [weekdays, 0 = Sunday], flag / no (flags), bond [a, b, aff|rom|ten, from, to], rel [person, f|t|a|w|r, from, to] or a list of those (how they feel about the girl playing), like [person, from, to] (her like bar with them), other [person, stat, at least] (someone else she could date has that much), friend, mem [person, memory], nomem, online, after [storylet, parts of a day], bday, single, wear [styles] (what she has on reads as one of them), has [racks] (she is wearing something from each), mood [person, mood], saw / nosaw [scenes she has been in or not], know [person, interest], with (her partner), at [person, spot], noplan (no plan for that scene in her calendar), or [conditions] (any one of them). do: post [who, text], comment [who, text, (on whose latest post)], bond [a, b, changes], rel [person, changes], flag, unflag, mem [person, memory], dm [person, conversation], ping (they message her), note [text], plan [person, scene] (a date she has already said yes to), invite [person, title, when, conversation], set [person, {status, away}], request (they ask to be friends), trend (GLOSS announces the week’s trend), unfriend (they remove her), fitcheck (someone posts an outfit to battle, if battles are on), meet [person, scene] (they ask her to meet for that scene), mood [person, mood], know [person, interest], later [parts of a day, steps] (those steps happen that much later), keep (a memory for her scrapbook), love. A step may have its own if. {me} = her name, {g} = her id, {who} = $who’s name. New story = a new entry; no code.",
  "storylets": [
+  {
+   "id": "lake_invite",
+   "per": true,
+   "if": {
+    "no": [
+     "lake_asked@{g}",
+     "lake_over@{g}"
+    ]
+   },
+   "do": [
+    {
+     "post": [
+      "ethan",
+      "LAKE HOUSE. saturday night. the whole team, static kiss is playing (dex said yes!!). bring a jacket, it gets cold by the water"
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "i said “fine.” that’s not the same as yes"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "wearing white. nobody else wear white"
+     ]
+    },
+    {
+     "comment": [
+      "marshall",
+      "I’m told my attendance would be “good for me.” I’ll be the one near an exit."
+     ]
+    },
+    {
+     "comment": [
+      "cruz",
+      "i’ll allow it. my parties are still better"
+     ]
+    },
+    {
+     "dm": [
+      "ethan",
+      "lake_ask"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lake_again",
+   "per": true,
+   "every": 2,
+   "if": {
+    "flag": [
+     "lake_asked@{g}"
+    ],
+    "no": [
+     "lake_over@{g}"
+    ],
+    "noplan": "lake_party"
+   },
+   "do": [
+    {
+     "dm": [
+      "ethan",
+      "lake_again"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lake_gate",
+   "per": true,
+   "if": {
+    "flag": [
+     "lake_over@{g}"
+    ]
+   },
+   "do": [
+    {
+     "dm": [
+      "ethan",
+      "lake_gate"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "whispers_start",
+   "if": {
+    "flag": [
+     "lake_done"
+    ]
+   },
+   "do": [
+    {
+     "post": [
+      "whispers",
+      "new page. we see everything @ westbrook. don’t ask who. first item: the blake toast. u know the one ✧"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "finally. competition"
+     ]
+    },
+    {
+     "comment": [
+      "marshall",
+      "Anonymous commentary is cowardice with a font."
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "lol"
+     ]
+    },
+    {
+     "comment": [
+      "julian",
+      "Everyone will think it’s me. It isn’t. I’d have better cinematography."
+     ]
+    },
+    {
+     "comment": [
+      "cruz",
+      "who would DO this. (bookmarked)"
+     ]
+    },
+    {
+     "flag": "whispers_on"
+    }
+   ]
+  },
+  {
+   "id": "ball_news",
+   "per": true,
+   "if": {
+    "wd": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "do": [
+    {
+     "post": [
+      "gloss",
+      "✧ THE SNOW BALL ✧ this saturday, the westbrook gym. dress code: like you mean it. a snow queen WILL be crowned. by vote. behave accordingly"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "i’ve had my dress since october. just so everyone knows what they’re up against"
+     ]
+    },
+    {
+     "comment": [
+      "cruz",
+      "afterparty is mine. obviously"
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "no"
+     ]
+    },
+    {
+     "comment": [
+      "mika",
+      "he’s going. i have his jacket hostage"
+     ]
+    },
+    {
+     "comment": [
+      "marshall",
+      "Is there a rubric for the voting?"
+     ]
+    },
+    {
+     "meet": [
+      "nori",
+      "snow_ball"
+     ]
+    },
+    {
+     "flag": "ball_on@{g}"
+    },
+    {
+     "note": [
+      "The Snow Ball is this Saturday. Say yes in your Calendar ✧",
+      [
+       "cal"
+      ]
+     ]
+    }
+   ]
+  },
   {
    "id": "welcome",
    "per": true,
@@ -1315,266 +1519,6 @@
    ]
   },
   {
-   "id": "lake_invite",
-   "per": true,
-   "if": {
-    "friend": "ethan",
-    "rel": [
-     [
-      "ethan",
-      "f",
-      38,
-      null
-     ]
-    ],
-    "wd": [
-     3,
-     4
-    ],
-    "day": [
-     2,
-     null
-    ],
-    "online": "ethan",
-    "no": [
-     "lake_asked@{g}"
-    ]
-   },
-   "do": [
-    {
-     "post": [
-      "ethan",
-      "LAKE HOUSE. saturday night. the whole team, static kiss is playing (dex said yes!!). bring a jacket, it gets cold by the water"
-     ]
-    },
-    {
-     "comment": [
-      "dex",
-      "i said “fine.” that’s not the same as yes"
-     ]
-    },
-    {
-     "comment": [
-      "tiff",
-      "wearing white. nobody else wear white"
-     ]
-    },
-    {
-     "comment": [
-      "marshall",
-      "I’m told my attendance would be “good for me.” I’ll be the one near an exit."
-     ]
-    },
-    {
-     "comment": [
-      "cruz",
-      "i’ll allow it. my parties are still better"
-     ]
-    },
-    {
-     "meet": [
-      "ethan",
-      "lake_party"
-     ]
-    },
-    {
-     "flag": "lake_asked@{g}"
-    }
-   ]
-  },
-  {
-   "id": "lake_plusone",
-   "per": true,
-   "if": {
-    "friend": "mika",
-    "rel": [
-     [
-      "mika",
-      "f",
-      22,
-      null
-     ]
-    ],
-    "wd": [
-     4,
-     5
-    ],
-    "day": [
-     2,
-     null
-    ],
-    "online": "mika",
-    "no": [
-     "lake_asked@{g}"
-    ]
-   },
-   "do": [
-    {
-     "post": [
-      "mika",
-      "static kiss is playing a LAKE HOUSE on saturday. there’s a boat. we’re not allowed near the boat"
-     ]
-    },
-    {
-     "comment": [
-      "dex",
-      "i said fine. once. under pressure"
-     ]
-    },
-    {
-     "comment": [
-      "ethan",
-      "you’re allowed near the boat! just not ON the boat. everyone’s invited!!"
-     ]
-    },
-    {
-     "meet": [
-      "mika",
-      "lake_party"
-     ]
-    },
-    {
-     "flag": "lake_asked@{g}"
-    },
-    {
-     "note": [
-      "Mika wants you at the lake house on Saturday",
-      [
-       "cal"
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "id": "lake_missed",
-   "per": true,
-   "if": {
-    "flag": [
-     "lake_asked@{g}"
-    ],
-    "no": [
-     "lake_over@{g}"
-    ],
-    "nosaw": [
-     "lake_party"
-    ],
-    "wd": [
-     0
-    ],
-    "slot": [
-     0,
-     1
-    ]
-   },
-   "do": [
-    {
-     "post": [
-      "tiff",
-      "so the blake party. mr. blake insulted BOTH valentines in one toast, dex left before he played, and nobody said a word. i have never been so bored and so scandalized at once"
-     ]
-    },
-    {
-     "comment": [
-      "mika",
-      "we drove an hour 2 not play. i’m billing someone"
-     ]
-    },
-    {
-     "comment": [
-      "marshall",
-      "I’d prefer this weren’t discussed."
-     ]
-    },
-    {
-     "comment": [
-      "ethan",
-      "i should have said something. i didn’t. i’m sorry, dex"
-     ]
-    },
-    {
-     "bond": [
-      "dex",
-      "marshall",
-      {
-       "ten": 8
-      }
-     ]
-    },
-    {
-     "rel": [
-      "ethan",
-      {
-       "u": 5
-      }
-     ]
-    },
-    {
-     "flag": "lake_over@{g}"
-    },
-    {
-     "flag": "lake_done"
-    },
-    {
-     "note": [
-      "You missed the lake house. Everyone’s talking about it…",
-      [
-       "web"
-      ]
-     ]
-    }
-   ]
-  },
-  {
-   "id": "whispers_start",
-   "if": {
-    "flag": [
-     "lake_done"
-    ]
-   },
-   "do": [
-    {
-     "post": [
-      "whispers",
-      "new page. we see everything @ westbrook. don’t ask who. first item: the blake toast. u know the one ✧"
-     ]
-    },
-    {
-     "comment": [
-      "tiff",
-      "finally. competition"
-     ]
-    },
-    {
-     "comment": [
-      "marshall",
-      "Anonymous commentary is cowardice with a font."
-     ]
-    },
-    {
-     "comment": [
-      "dex",
-      "lol"
-     ]
-    },
-    {
-     "comment": [
-      "julian",
-      "Everyone will think it’s me. It isn’t. I’d have better cinematography."
-     ]
-    },
-    {
-     "comment": [
-      "cruz",
-      "who would DO this. (bookmarked)"
-     ]
-    },
-    {
-     "flag": "whispers_on"
-    }
-   ]
-  },
-  {
    "id": "whispers_spoke",
    "per": true,
    "if": {
@@ -2486,75 +2430,6 @@
    ]
   },
   {
-   "id": "ball_news",
-   "per": true,
-   "if": {
-    "day": [
-     12,
-     null
-    ],
-    "wd": [
-     0,
-     1
-    ]
-   },
-   "do": [
-    {
-     "post": [
-      "gloss",
-      "✧ THE SNOW BALL ✧ this saturday, the westbrook gym. dress code: like you mean it. a snow queen WILL be crowned. by vote. behave accordingly"
-     ]
-    },
-    {
-     "comment": [
-      "tiff",
-      "i’ve had my dress since october. just so everyone knows what they’re up against"
-     ]
-    },
-    {
-     "comment": [
-      "cruz",
-      "afterparty is mine. obviously"
-     ]
-    },
-    {
-     "comment": [
-      "dex",
-      "no"
-     ]
-    },
-    {
-     "comment": [
-      "mika",
-      "he’s going. i have his jacket hostage"
-     ]
-    },
-    {
-     "comment": [
-      "marshall",
-      "Is there a rubric for the voting?"
-     ]
-    },
-    {
-     "meet": [
-      "nori",
-      "snow_ball"
-     ]
-    },
-    {
-     "flag": "ball_on@{g}"
-    },
-    {
-     "note": [
-      "The Snow Ball is this Saturday. Say yes in your Calendar ✧",
-      [
-       "cal"
-      ]
-     ]
-    }
-   ]
-  },
-  {
    "id": "ball_ethan",
    "per": true,
    "if": {
@@ -2812,10 +2687,6 @@
     "flag": [
      "tiff_met@{g}"
     ],
-    "day": [
-     10,
-     null
-    ],
     "rep": [
      "buzz",
      32,
@@ -2907,11 +2778,7 @@
    "per": true,
    "if": {
     "flag": [
-     "tiff_met@{g}"
-    ],
-    "day": [
-     11,
-     null
+     "tiff_settled@{g}"
     ],
     "no": [
      "gloss_cover"

@@ -1,7 +1,7 @@
 // Her place: Today and the things in it, and the page each thing opens. Screen only; the rules are in world.js.
 // A page is a function here, page(g, box, tab): which girl, where to draw, and which of its tabs is open. To add one: write it, then give it a thing in world.json (things: go = its name, or [name, tab]) and put that in the girls' homes.
 const Home={
-show(g,box,[name,...tab]){const h=World.homes[g];if(!name)return this.today(g,h);el('kinds','‹ '+h.name,()=>Life.open());this[name](g,box,...tab)},
+show(g,box,[name,...tab]){const h=World.homes[g];if(!name)return this.today(g,h);el('kinds','‹ Home',()=>Life.open());this[name](g,box,...tab)},
 // The tabs across the top of a page. Returns the open one.
 tabs(name,T,now){now=T[now]?now:Object.keys(T)[0];for(const k in T)el('kinds',T[k],()=>this.turn(name,k),k===now);return now},
 turn(...view){Life.view=view;render()},
@@ -21,13 +21,14 @@ const c=mk('section','card',0,box);mk('h3',0,'Start a new game ✧',c);if(!free)
 mk('p',0,'Day one again: new story, nobody knows you yet. The game you’re in now stays saved.',c);const r=mk('div','chips',0,c),go=looks=>{Save.write(S);const n=Save.add(S,looks);if(n)play(n)};
 mk('button','on','Start fresh ▸',r,()=>go(false));mk('button',0,'Start, and bring my saved looks',r,()=>go(true))},
 // ---- Today
-today(g,h){const W=World.W,mk=Life.mk;World.journal(g);const ch=World.chapter(g),C=World.sem.chapters[ch],next=World.sem.goals.find(q=>q.ch===ch&&W.me[g].goals[q.id]==null);const A=World.agenda(g),D=World.dailies(g),box=mk('section','today',0,$('items')),hd=mk('div','hd',0,box);mk('h3',0,'Today · '+World.date().text,hd);const un=World.unread(g,false)+W.me[g].reqs.length;if(un)mk('button','purse bell','🔔 '+un,hd,()=>Life.open('web',['alerts'])).setAttribute('aria-label',un+' new alerts');mk('button','purse',W.gems+' 💎',hd,()=>Life.open('room',['shop']));
-for(const a of A.slice(0,3))Life.step(a,box);const up=World.ahead(g);if(up)mk('button','soon','🗓 Coming up: '+up,box,()=>Life.open('cal'));
-const dl=mk('div','daily',0,box);mk('p','hint','Little things today · +'+World.gems.daily+' 💎 each, +'+World.gems.alldaily+' for all three',dl);for(const id of D.pick){const q=World.sem.daily.find(x=>x.id===id),ok=D.done[id]===true;mk('button',ok?'did':'',(ok?'✓ ':'○ ')+q.text,dl,()=>Life.take(q)).disabled=ok}
-const cb=mk('button','chap',0,box,()=>Life.open('room',['diary','goals'])),G=World.sem.goals.filter(q=>q.ch===ch),ok=G.filter(q=>W.me[g].goals[q.id]!=null).length,need=Math.min(C.need,G.length);mk('b',0,'Chapter '+(ch+1)+' · '+C.title,cb);mk('small',0,C.text,cb);if(C.need<99){mk('small',0,ok+' of '+need+' goals to move on ▸',cb);mk('i',0,0,mk('span','prog',0,cb)).style.width=Math.min(100,ok/need*100)+'%'}
-const soon=h.things.filter(id=>World.things[id].soon);
+// The story first: her chapter, how far along it is and the one thing that moves it on. Then what else is going on, and the little things.
+today(g,h){const W=World.W,mk=Life.mk;const box=mk('section','today',0,$('items')),hd=mk('div','hd',0,box);mk('h3',0,World.date().text+' · '+World.date().slot,hd);const un=World.unread(g,false)+W.me[g].reqs.length;if(un)mk('button','purse bell','🔔 '+un,hd,()=>Life.open('web',['alerts'])).setAttribute('aria-label',un+' new alerts');mk('button','purse',W.gems+' 💎',hd,()=>Life.open('room',['shop']));
+const ch=World.chapter(g),C=World.sem.chapters[ch],M=World.musts(g),next=World.step(g),cb=mk('button','chap',0,box,()=>Life.open('room',['diary','story']));mk('small',0,'Chapter '+(ch+1)+' of '+World.sem.chapters.length,cb);mk('b',0,C.title+' ▸',cb);
+if(M.length){const d=mk('span','dots',0,cb);for(const q of M)mk('i',W.me[g].goals[q.id]!=null?'on':'',0,d);mk('small',0,M.filter(q=>W.me[g].goals[q.id]!=null).length+' of '+M.length+' done',d)}else mk('small',0,C.text,cb);if(next)Life.step(next,box,'main');
+const A=World.agenda(g).filter(a=>!(a.plan&&a.plan===next?.plan)&&!(a.who&&a.who===next?.who&&a.go?.[0]==='chat')).slice(0,next?2:3);if(A.length)mk('p','hint','Also going on',box);for(const a of A)Life.step(a,box);const up=World.ahead(g);if(up&&up.e!==next?.skip)mk('button','soon','🗓 '+up.t,box,()=>Life.open('cal'));
+const D=World.dailies(g),dl=mk('details','daily',0,box);dl.open=!!this.little;dl.ontoggle=()=>this.little=dl.open;mk('summary',0,'Little things · '+D.pick.filter(id=>D.done[id]===true).length+' of 3 · +'+World.gems.daily+' 💎 each',dl);for(const id of D.pick){const q=World.sem.daily.find(x=>x.id===id),ok=D.done[id]===true;mk('button',ok?'did':'',(ok?'✓ ':'○ ')+q.text,dl,()=>Life.take(q)).disabled=ok}
 for(const id of h.things){const t=World.things[id];if(t.soon||t.if&&!World.test(t.if,{g}))continue;const b=el('items','',()=>this.use(g,id)),hint=this.hints[id]?.(g)??t.hint;b.className='thing';b.append(icon(t.icon||ICONS.more));App.make('span',t.label+(hint?'\n'+hint:''),b)}
-if(soon.length)note('Coming soon ✨ '+soon.map(id=>World.things[id].label).join(' · '));},
+},
 // ---- the pages
 themes(g,box,tab){looks(this.tabs('themes',RACK.Backdrop.kinds,tab))},
 mag(g,page){const mk=Life.mk;const t=World.trend,c=mk('section','card',0,page),fit=S.fits[g],top=World.top(fit);mk('h3',0,'GLOSS zine ✧ this week: '+t.name,c);mk('p',0,t.text,c);
@@ -58,20 +59,28 @@ else if(tab==='hair')rack('Hair salon',World.salon,sale.filter(i=>i.cat==='Hair'
 else if(tab==='beauty')rack('Beauty shop',World.beautyshop,[]);
 else if(tab==='gifts'){const row=mk('div','shelf',0,page);for(const k in World.gifts){const q=World.gifts[k],b=mk('button','gift'+(W.gems<q.price?' dear':''),0,row,()=>{if(World.buy(g,k))App.banner('In your bag: '+q.label+'. Give it in Chat, or when you’re at the same place.');else App.banner('You need '+(q.price-W.gems)+' more 💎 for that.');render()});mk('i',0,q.icon,b);mk('b',0,q.label,b);mk('small',0,q.text,b);mk('span','cost',q.price+' 💎'+(me.bag[k]?' · you have '+me.bag[k]:''),b)}
 mk('p','hint','Everyone has something they love. What you’ve learned about them is the best clue.',page)}
-else{const c=mk('section','card',0,page),q=World.gems;for(const[k,t]of[['daily','Do a little thing from Today (three a day)'],['alldaily','Do all three in a day'],['goal','Finish a goal in your diary'],['chapter','Finish a chapter'],['memory','Keep a memory'],['win','Win a style battle'],['egg','Find a Lobby secret'],['day','Start a new day']])mk('p','goal','+'+q[k]+' 💎  '+t,c)}},
+else{const c=mk('section','card',0,page),q=World.gems;for(const[k,t]of[['daily','Do a little thing from Today (three a day)'],['alldaily','Do all three in a day'],['goal','Finish something on your story list'],['chapter','Finish a chapter'],['memory','Keep a memory'],['win','Win a style battle'],['egg','Find a Lobby secret'],['day','Start a new day']])mk('p','todo','+'+q[k]+' 💎  '+t,c)}},
 // She is asked before she buys, and a piece is new in her closet afterwards.
 offer(id){const i=ITEM[id],n=World.W.gems;if(!World.locked(id))return App.banner(i.label+' is in your closet.',['Wear it',()=>{Life.leave();cat=i.cat;tap(cat,id)}]);
 if(n<i.gems)return App.banner(i.label+' is '+i.gems+' 💎. You need '+(i.gems-n)+' more.',['Earn gems',()=>Life.open('room',['shop','how'])]);
 App.banner('Buy '+i.label+' for '+i.gems+' 💎? You have '+n+'.',['Buy it',()=>{World.own(id);render();this.offer(id)}])},
+// Every chapter: the one she is in with its list, the ones behind her, and a way back to where this one began.
+story(g,page){const W=World.W,mk=Life.mk,C=World.sem.chapters,me=W.me[g],ch=me.ch,next=World.step(g),c=mk('section','card',0,page),line=(q,box,now)=>{const d=me.goals[q.id]!=null,p=mk('p','todo'+(d?' done':now?' now':''),(d?'✓ ':'○ ')+q.text,box);if(!d&&!now)mk('small',0,q.hint,p)};
+mk('small',0,'Chapter '+(ch+1)+' of '+C.length,c);mk('h3',0,C[ch].title,c);mk('p',0,C[ch].text,c);const M=World.musts(g),X=World.sem.goals.filter(q=>q.ch===ch&&!q.must);let first=next;
+for(const q of M){const now=first&&me.goals[q.id]==null;line(q,c,now);if(now){Life.step({...first,t:'Do this next'},c,'main');first=null}}if(M.length)mk('p','hint','Finish these to start chapter '+(ch+2)+'.',c);
+if(X.length){const x=mk('section','card',0,page);mk('h3',0,'If you feel like it',x);for(const q of X)line(q,x)}
+const old=mk('details','card',0,page);if(ch){mk('summary',0,'✓ Finished chapters',old);for(let i=ch-1;i>=0;i--){mk('b',0,'Chapter '+(i+1)+' · '+C[i].title,old);for(const q of World.sem.goals)if(q.ch===i&&me.goals[q.id]!=null)line(q,old)}}else old.remove();
+const k=Save.marked(g,ch);if(k){const z=mk('section','card',0,page),r=(mk('h3',0,'Checkpoint',z),mk('p',0,'The start of this chapter: '+Life.when(k.world.t)+'.',z),mk('div','chips',0,z));
+if(this.sure==='mark'){mk('span',0,'Go back there? Everything since then is undone, for all three girls. Your outfits and looks stay.',r);mk('button',0,'Yes, go back',r,()=>{this.sure=0;const own=W.owned;S.world=k.world;S.world.owned=[...new Set([...k.world.owned,...own])];Life.reset();Life.open()});mk('button','on','Stay here',r,()=>{this.sure=0;render()})}
+else mk('button',0,'↺ Go back to it',r,()=>{this.sure='mark';render()})}},
 yearbook(g,page){const W=World.W,mk=Life.mk;const me=W.me[g],T=World.sem.traits[World.trait(g)]||World.sem.unknown,c=mk('section','card year',0,page);mk('h3',0,'Westbrook 2000 ✧ '+World.name(g),c);c.append(Life.face(g,84));mk('p','best',T.best,c);
 mk('p',0,'Known as '+T.title+(me.love?' · with '+World.first(me.love):'')+(W.flags['queen@'+g]!=null?' · Snow Queen':'')+'.',c);mk('p','hint','Memories '+World.count(g,'mems')+' · Friends '+World.count(g,'pals')+' · Lobby secrets '+World.count(g,'eggs'),c);
 mk('h3',0,'Signatures',page);let n=0;for(const id of World.ids){const t=!World.P[id].page&&World.sign(g,id);if(!t)continue;n++;const b=mk('section','card sig',0,page);b.append(Life.face(id,40));mk('p',0,World.fill(t,{g,who:id}),b)}
 mk('p','hint',n?'What people write changes as things change between you.':'Nobody has signed it yet. People sign once they know you.',page)},
-// Her diary: what she wrote (entries), what she wants (goals, by chapter), who she knows (people) and the clues she has picked up (secrets). All from semester.json.
-diary(g,page,tab){const W=World.W,mk=Life.mk,me=W.me[g],Sm=World.sem,ch=World.chapter(g);tab=this.tabs('diary',{entries:'Entries',goals:'Goals',people:'People',secrets:'Secrets'},tab);
+// Her diary: the story so far and what is next (story), what she wrote (entries), who she knows (people) and the clues she has picked up (secrets). All from semester.json.
+diary(g,page,tab){const W=World.W,mk=Life.mk,me=W.me[g],Sm=World.sem,ch=World.chapter(g);tab=this.tabs('diary',{story:'Story',entries:'Entries',people:'People',secrets:'Secrets'},tab);
 if(tab==='entries'){for(const[t,id]of[...me.diary].reverse()){const e=Sm.entries.find(e=>e.id===id);if(!e)continue;const c=mk('section','card leaf',0,page);mk('p','hint',Life.when(t),c);mk('p',0,World.fill(e.text,{g}),c)}if(!me.diary.length)mk('p','hint','Nothing written yet. Go live a little ♡',page)}
-else if(tab==='goals')for(let i=ch;i>=0;i--){const c=Sm.chapters[i],now=i===ch,box=mk(now?'section':'details','card',0,page);mk(now?'h3':'summary',0,(now?'':'✓ ')+'Chapter '+(i+1)+' · '+c.title,box);mk('p',0,c.text,box);
-for(const q of Sm.goals.filter(q=>q.ch===i)){const d=me.goals[q.id]!=null,p=mk('p','goal'+(d?' done':''),(d?'✓ ':'○ ')+q.text,box);if(!d)mk('small',0,q.hint,p)}if(now&&c.need<9)mk('p','hint','Any '+c.need+' of these move the story on.',box)}
+else if(tab==='story')this.story(g,page);
 else if(tab==='secrets'){const C=W.clues||{},H=World.hidden;mk('p','hint',Object.keys(W.eggs).length+' of '+H.length+' Lobby secrets found. Say the word in the Lobby (PixiePage › Lobby) and see what happens.',page);
 for(const e of H){const f=W.eggs[e.id]!=null;if(!f&&C[e.id]==null)continue;const c=mk('section','card'+(f?'':' leaf'),0,page);mk('h3',0,f?'✧ “'+e.hear[0]+'”':'A clue',c);mk('p',0,f?e.text:e.clue,c)}
 mk('p','hint','Clues turn up when you stay a while somewhere, and when you do things with friends.',page)}

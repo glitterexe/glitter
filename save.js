@@ -13,12 +13,15 @@ load(dolls,n){this.dolls=dolls;this.first=false;try{this.n=n||+localStorage.getI
 for(const k of[this.key,this.key+'-backup']){let t=null;
 try{t=localStorage.getItem(k);if(t)return this.fresh(dolls,this.read(t))}catch(e){try{if(t)localStorage.setItem(this.key+'-damaged',t)}catch(e){}}}this.first=true;return this.fresh(dolls)},
 write(s){try{localStorage.setItem(this.key,JSON.stringify(s));return true}catch(e){if(!this.warned){this.warned=1;App.banner('This browser is not letting me save. Copy a save code from 💌 before you close.')}return false}},
+// The checkpoint: her world as it was when the chapter she is in began. One per game.
+mark(s,g){try{localStorage.setItem(this.key+'-mark',JSON.stringify({g,ch:s.world.me[g].ch,world:s.world}))}catch(e){}},
+marked(g,ch){try{const m=JSON.parse(localStorage.getItem(this.key+'-mark'));return m&&m.g===g&&m.ch===ch?m:null}catch(e){return null}},
 // A copy from before each new version, in case an update ever goes wrong.
 backup(){try{const t=localStorage.getItem(this.key);if(t){this.read(t);localStorage.setItem(this.key+'-backup',t)}}catch(e){}},
 // Every slot: the saved game in it, or null. A new game goes in an empty one; what she has already seen in the closet stays seen, and her saved looks can come along.
 list(){return Array.from({length:this.SLOTS},(_,i)=>{try{const t=localStorage.getItem(this.at(i+1));return t?this.read(t):null}catch(e){return null}})},
-add(s,looks){const n=this.list().indexOf(null)+1;if(!n)return 0;try{for(const end of['-backup','-damaged'])localStorage.removeItem(this.at(n)+end);localStorage.setItem(this.at(n),JSON.stringify({fits:{},books:looks?s.books:{},met:s.met,peek:s.peek,who:s.who}));return n}catch(e){return 0}},
-drop(n){try{for(const end of['','-backup','-damaged'])localStorage.removeItem(this.at(n)+end)}catch(e){}},
+add(s,looks){const n=this.list().indexOf(null)+1;if(!n)return 0;try{for(const end of['-backup','-damaged','-mark'])localStorage.removeItem(this.at(n)+end);localStorage.setItem(this.at(n),JSON.stringify({fits:{},books:looks?s.books:{},met:s.met,peek:s.peek,who:s.who}));return n}catch(e){return 0}},
+drop(n){try{for(const end of['','-backup','-damaged','-mark'])localStorage.removeItem(this.at(n)+end)}catch(e){}},
 // Save codes move looks between the test game, the app and other phones. Restoring adds looks and never deletes any.
 code:s=>'GLITTER1.'+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({...s,met:undefined,peek:undefined})))),
 merge(s,code){const m=/GLITTER1\.([A-Za-z0-9+/=]+)/.exec(code.replace(/\s/g,''));if(!m)throw Error('no code');

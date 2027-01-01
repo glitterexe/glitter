@@ -9,14 +9,14 @@
 // me[girl] also holds her semester: rep (how often she talks each way) and buzz (how talked-about she is), top (her Top 8), wall (what people wrote on her page),
 // diary (what she wrote, and when), goals (the ones done), been (where she has been). The words for all of it are in semester.json.
 const World={
-load(w,p,s,t,y,pl,sc,sem){Object.assign(this,w,{sem,P:p.people,B0:p.bonds,posts:s,lines:t.lines,convs:{...t.convs,...sc.chats},story:y.storylets,areas:pl.areas,spots:pl.spots,scenes:sc.scenes,mems:sc.memories||{}});this.ids=Object.keys(this.P)},
+load(w,p,s,t,y,pl,sc,sem){Object.assign(this,w,{sem,P:p.people,B0:p.bonds,posts:s,lines:t.lines,convs:{...t.convs,...sc.chats},story:y.storylets,areas:pl.areas,spots:pl.spots,scenes:sc.scenes,mems:sc.memories||{}});this.ids=Object.keys(this.P);this.gate={};sem.chapters.forEach((c,i)=>{for(const id of c.opens||[])this.gate[id]=i})},
 get W(){return S.world},
 // Every girl and person gets their records; someone added in a later version gets theirs the first time the game opens.
 start(girls,g){this.girls=girls;const W=S.world??={t:0,rng:Math.random()*1e9|0,n:0,feed:[],me:{},rel:{},npc:{},bond:{},chats:{},notes:[],cal:[],flags:{},done:{},on:[]};
 for(const x of girls){W.me[x]??={bio:'',mood:this.moods[0],status:this.statuses[0],away:'',interests:[],song:this.songs[0],...copy(this.profiles[x]||{}),pic:null,friends:[...this.firstFriends,...girls.filter(o=>o!==x)],asked:{},reqs:[],views:0};W.rel[x]??={};W.chats[x]??={};
 for(const n of this.ids)W.rel[x][n]??={f:0,t:0,a:0,w:0,r:0,d:0,p:0,u:0,...this.P[n].start,mem:{},know:[],said:{}};for(const n of[...this.ids,...girls])W.chats[x][n]??={log:[],conv:null,wait:[]}}
 for(const n of this.ids)W.npc[n]??={used:[],seen:0};for(const[a,b,v]of this.B0)W.bond[this.key(a,b)]??=this.pair(v);
-for(const x of girls){W.me[x]={bag:{},gave:0,rep:{},buzz:0,top:[],wall:[],diary:[],goals:{},been:[],...W.me[x]};W.me[x].fans??=this.pop.start+Math.round(this.fame(x)*this.pop.buzz)}W.room??=[];W.eggs??={};W.owned??=[];
+for(const x of girls){W.me[x]={bag:{},gave:0,rep:{},buzz:0,top:[],wall:[],diary:[],goals:{},been:[],...W.me[x]};W.me[x].fans??=this.pop.start+Math.round(this.fame(x)*this.pop.buzz)}W.room??=[];W.eggs??={};W.owned??=[];for(const x of girls)W.me[x].ch??=this.place(x);
 // gems arrived later than some saves: what she had already done counts
 W.gems??=this.gems.start+girls.reduce((n,x)=>n+Object.keys(W.me[x].goals).length*this.gems.goal/2+Object.keys(W.kept?.[x]||{}).length*this.gems.memory/2,0);
 if(!W.rivals){W.rivals=1;const B=(a,b,v)=>{const o=this.bond(a,b);o.rom=v;o.base.rom=v};B('nori','mika',0);B('julian','nori',Math.max(35,this.bond('julian','nori').rom));B('dex','mika',Math.max(25,this.bond('dex','mika').rom))}
@@ -44,7 +44,7 @@ dailies(g){const me=this.W.me[g],D=this.sem.daily;if(me.today?.day!==this.day){c
 did(g,id,n=1){const T=this.dailies(g);if(!T.pick.includes(id)||T.done[id]===true)return;T.done[id]=(T.done[id]||0)+1;if(T.done[id]<n)return;T.done[id]=true;const all=T.pick.every(k=>T.done[k]===true);this.earn(this.gems.daily+(all?this.gems.alldaily:0))},
 // Scenes waiting to happen: id, who, where, and the part of today they can happen in. What depends on who is around right now is left out of the check.
 leads(g){const d=this.date().wd,out=[];for(const id in this.scenes){const q=this.scenes[id],last=this.W.done['scene:'+id+'@'+g],n=q.cast[0],p=this.spots[q.place];
-if(!p||!['talk','chance'].includes(q.kind)||last!=null&&!(q.every&&this.W.t-last>=q.every))continue;const{slot,wd,at,online,mood,...rest}=q.if||{};if(wd&&!wd.includes(d)||!this.test(rest,{g,who:n}))continue;
+if(!p||!['talk','chance'].includes(q.kind)||last!=null&&!(q.every&&this.W.t-last>=q.every)||this.early(g,id)||this.closed(g,q.place))continue;const{slot,wd,at,online,mood,...rest}=q.if||{};if(wd&&!wd.includes(d)||!this.test(rest,{g,who:n}))continue;
 for(let s=this.slot;s<4;s++){if(slot&&!slot.includes(s)||p.open&&!p.open[s])continue;const here=q.any||q.cast.every(c=>s===this.slot?this.W.at[c]===q.place:(this.P[c].at?.[q.place]?.[s]||0)>0);if(here){out.push({id,who:n,place:q.place,slot:s});break}}}
 return out.sort((a,b)=>a.slot-b.slot)},
 // Her next steps, most pressing first. Each one: t what, s why or where, and how the button gets her there (go = a tab and view, or lead / plan).
@@ -53,20 +53,21 @@ for(const e of W.cal)if(e.g===g&&e.state==='yes'&&e.t===W.t)A.push({t:'It’s ti
 for(const e of W.cal)if(e.g===g&&e.state==='asked')A.push({t:'Answer '+f(e.who)+'’s invitation',s:e.title,go:['cal']});
 for(const n in W.chats[g])if(W.chats[g][n].conv&&this.choices(g,n).length)A.push({t:f(n)+' is waiting for your answer',s:'In Chat',who:n,go:['chat','chat',n]});
 if(me.reqs.length)A.push({t:f(me.reqs[0])+' wants to be friends',s:'Accept the request',who:me.reqs[0],go:['web','who',me.reqs[0]]});
-const L=this.leads(g),hid=l=>this.P[l.who]?.secret?.includes(l.place),seen=new Set;for(const l of L){if(seen.has(l.who))continue;seen.add(l.who);const now=l.slot===this.slot,p=this.spots[l.place].name,any=this.scenes[l.id].any;
+const own=this.step(g)?.lead?.id,L=this.leads(g).filter(l=>l.id!==own),hid=l=>this.P[l.who]?.secret?.includes(l.place),seen=new Set;for(const l of L){if(seen.has(l.who))continue;seen.add(l.who);const now=l.slot===this.slot,p=this.spots[l.place].name,any=this.scenes[l.id].any;
 A.push({t:any||hid(l)?'Something’s happening at '+p:f(l.who)+(now?' has something to say':' will be around later'),s:(any||hid(l)?'':p+' · ')+(now?'right now':this.calendar.slots[l.slot].toLowerCase()),who:any||hid(l)?null:l.who,lead:l})}
 // With no story waiting, there is always somebody to spend time with: whoever she is closest to who is around today and has not been seen yet.
-const ch=this.chapter(g),G=this.sem.goals.filter(q=>q.ch===ch&&me.goals[q.id]==null),goal=q=>({t:q.text,s:q.hint,gem:this.gems.goal,go:q.go.map(x=>x==='$me'?g:x)}),pal=this.company(g);
-A.push(...G.filter(q=>!q.wait).map(goal));if(pal)A.push(pal);
-if(this.slot>2)A.push({t:'Call it a night',s:'Sleep till morning. New day, new things to do.',sleep:1});A.push(...G.filter(q=>q.wait).map(goal));
+const pal=this.company(g);if(pal)A.push(pal);if(this.slot>2)A.push({t:'Call it a night',s:'Sleep till morning. New day, new things to do.',sleep:1});
 if(!pal&&this.slot<3)A.push({t:'Nobody’s around just now',s:'Let some time go by and see who turns up',wait:1});return A},
 company(g){const W=this.W,B=n=>{const r=W.rel[g][n];return r.f+r.a*2+r.w},N=this.ids.filter(n=>this.P[n].at&&W.rel[g][n].f>=5&&this.like(g,n)>=0&&W.rel[g][n].said.seen!==this.day).sort((a,b)=>B(b)-B(a));
-for(let s=this.slot;s<4;s++)for(const n of N){const p=s===this.slot?W.at[n]:Object.entries(this.P[n].at).filter(([,c])=>c[s]>=.3).sort((a,b)=>b[1][s]-a[1][s])[0]?.[0];if(!p||this.P[n].secret?.includes(p)||this.spots[p].open&&!this.spots[p].open[s])continue;
+for(let s=this.slot;s<4;s++)for(const n of N){const p=s===this.slot?W.at[n]:Object.entries(this.P[n].at).filter(([k,c])=>c[s]>=.3&&!this.closed(g,k)).sort((a,b)=>b[1][s]-a[1][s])[0]?.[0];if(!p||this.closed(g,p)||this.P[n].secret?.includes(p)||this.spots[p].open&&!this.spots[p].open[s])continue;
 const r=W.rel[g][n],up=this.stages.find(x=>r.f<x),left=up?Math.ceil((up-r.f)/6):0;return{t:'Spend time with '+this.first(n),s:this.spots[p].name+' · '+(s===this.slot?'right now':this.calendar.slots[s].toLowerCase())+(up&&left<9?' · close to “'+this.stageNames[this.stages.indexOf(up)+1]+'”':''),who:n,lead:{who:n,place:p,slot:s}}}return null},
 // The next thing in her calendar that she has said yes to.
-ahead(g){const e=this.W.cal.filter(e=>e.g===g&&e.state==='yes'&&e.t>this.W.t).sort((a,b)=>a.t-b.t)[0];if(!e)return'';const d=(e.t>>2)-this.day;return e.title+' · '+(d?d===1?'tomorrow':'in '+d+' days':'later today')},
+ahead(g){const e=this.W.cal.filter(e=>e.g===g&&e.state==='yes'&&e.t>this.W.t).sort((a,b)=>a.t-b.t)[0];return e?{e,t:e.title+' · '+this.until(e.t)}:null},
+until(t){const d=(t>>2)-this.day;return d?d===1?'tomorrow':'in '+d+' days':'later today'},
+// Straight on to a plan: the time in between passes as usual.
+skip(g,e){while(this.W.t<e.t&&this.W.cal.includes(e))this.pass(g)},
 // Following a lead: wait for the right part of the day if need be, and they are there when she arrives.
-follow(g,l){const W=this.W;if(W.scene)return;while(this.slot<l.slot)this.pass(g);if(W.scene||W.cal.some(e=>e.g===g&&e.state==='yes'&&e.t===W.t))return;const q=this.scenes[l.id];for(const c of q?q.cast:[l.who])W.at[c]=l.place;const me=W.me[g];me.at=l.place;me.came=l.place+W.t;if(!me.been.includes(l.place))me.been.push(l.place);if(!q)W.rel[g][l.who].said.seen=this.day;else if(this.test(q.if,{g,who:l.who}))this.play(g,l.id,l.who)},
+follow(g,l){const W=this.W;if(W.scene)return;if(l.next)this.sleep(g);while(this.slot<l.slot)this.pass(g);if(W.scene||W.cal.some(e=>e.g===g&&e.state==='yes'&&e.t===W.t))return;const q=this.scenes[l.id];for(const c of q?q.cast:[l.who])W.at[c]=l.place;const me=W.me[g];me.at=l.place;me.came=l.place+W.t;if(!me.been.includes(l.place))me.been.push(l.place);if(!q)W.rel[g][l.who].said.seen=this.day;else if(this.test(q.if,{g,who:l.who}))this.play(g,l.id,l.who)},
 // ---- gems (gems, gifts in world.json): one purse for all three girls. W.owned = special pieces she has bought. The screen shows what just came in (W.gained).
 earn(n){const W=this.W;if(!n)return;W.gems+=n;W.gained=(W.gained||0)+n},
 spend(n){if(this.W.gems<n)return false;this.W.gems-=n;return true},
@@ -80,18 +81,34 @@ return L?L[had?3:2-h]:h?'Thank you!! ♡':'Oh! Um. Thank you.'},
 // ---- her semester (semester.json). What she is known for is the way she talks most; how known is her buzz, her style wins and her page views.
 trait(g){if(this.W.flags['bully@'+g]!=null)return'mean';const R=this.W.me[g].rep,k=Object.keys(this.sem.traits).sort((a,b)=>(R[b]||0)-(R[a]||0))[0];return(R[k]||0)>=this.sem.known?k:''},
 fame(g){const me=this.W.me[g];return Math.round(me.buzz+(me.wins||0)*4+me.views/25)},
-// A chapter is finished when enough of its goals are; the story then moves on by itself.
-chapter(g){const G=this.W.me[g].goals,C=this.sem.chapters,i=C.findIndex((c,i)=>this.sem.goals.filter(q=>q.ch===i&&G[q.id]!=null).length<c.need);return i<0?C.length-1:i},
+// ---- the story, chapter by chapter. me.ch = the one she is in. It ends when all its `must` goals are done; whatever a later chapter opens stays shut until then (early).
+chapter(g){return this.W.me[g].ch},
+musts(g,ch=this.chapter(g)){return this.sem.goals.filter(q=>q.ch===ch&&q.must)},
+early(g,id){return(this.gate[id]||0)>this.chapter(g)&&!this.W.me[g].been.includes(id)},
+// A place that is not on her map: invitation only (until `free`, if it has one), or later in the story.
+closed(g,s){const p=this.spots[s];return!!p&&(!!p.invite&&!(p.free&&this.test({flag:p.free},{g}))||this.early(g,s))},
+// Saves from before chapters were kept: where she is by what has happened to her.
+place(g){const G=this.W.me[g].goals,f=k=>this.W.flags[k+'@'+g]!=null,n=(...L)=>L.filter(k=>G[k]!=null).length;
+return f('ball_over')?6:this.W.kept?.[g]?.whispers!=null?5:f('lake_over')?f('tiff_settled')?4:3:n('pals','been','irl','shared')<3?0:n('knows','did','top','close','mems','gift','battle')<3?1:2},
+// The one thing that moves the story on, as a step for her to take: a scene to walk into, a plan to wait for, a message to answer, or a page to open.
+step(g){const W=this.W,q=this.musts(g).find(q=>W.me[g].goals[q.id]==null);if(!q)return null;const a={t:q.text,s:q.hint,gem:this.gems.goal,go:q.go.map(x=>x==='$me'?g:x)};
+if(q.scenes){const l=q.scenes.map(i=>this.way_to(g,i)).find(Boolean);return l?{...a,lead:l}:{...a,wait:1}}
+if(q.plan){const e=W.cal.find(e=>e.g===g&&e.scene===q.plan);return!e?{...a,wait:1}:e.state!=='yes'?{...a,s:'Answer '+this.first(e.who)+'’s invitation'}:e.t===W.t?{...a,s:'It’s time!',plan:e,hot:1}:{...a,s:this.date(e.t).text+' · '+this.date(e.t).slot+' · '+this.until(e.t),skip:e}}
+if(q.chat)return W.chats[g][q.chat].conv?{...a,s:this.first(q.chat)+' is waiting for your answer',who:q.chat,go:['chat','chat',q.chat]}:{...a,who:q.chat,wait:1};return a},
+// The next time a scene could happen, today or tomorrow, as a lead.
+way_to(g,id){const q=this.scenes[id],p=this.spots[q.place],{slot,...rest}=q.if||{};if(this.W.done['scene:'+id+'@'+g]!=null||this.early(g,id)||!this.test(rest,{g,who:q.cast[0]}))return null;
+const ok=s=>(!slot||slot.includes(s))&&(!p.open||p.open[s])&&(q.any||q.cast.every(c=>this.P[c].at?.[q.place]?.[s]>0));
+for(let i=0;i<8;i++){const s=i%4;if(i>=this.slot&&ok(s))return{id,who:q.cast[0],place:q.place,slot:s,next:i>3}}return null},
 count(g,k){const W=this.W,me=W.me[g],R=Object.entries(W.rel[g]).filter(([n])=>!this.P[n].page),N=f=>R.filter(([n,r])=>f(r,n)).length;
 return k==='pals'?me.friends.filter(n=>this.lines[n]&&n!=='pixie').length:k==='been'?me.been.length:k==='irl'?N(r=>r.said.irl!=null):k==='shared'?me.shared|0:k==='mems'?Object.keys(W.kept[g]||{}).length:
 k==='wall'?me.wall.length:k==='bowed'?me.bowed|0:k==='wins'?me.wins|0:k==='bully'?me.bully||0:k==='stars'?[...W.feed].reverse().find(p=>p.by===g&&p.fit)?.stars|0:k==='fans'?me.fans:k==='top'?!!me&&me.top.length:k==='did'?N(r=>r.mem.did!=null):k==='gave'?me.gave|0:k==='eggs'?Object.keys(W.eggs).length:k==='close'?N(r=>r.f>=this.stages[1]):k==='knows'?Math.max(0,...R.map(([n,r])=>r.know.filter(x=>this.interests[x]).length)):
 k==='ranked'?N((r,n)=>this.lines[n]?.top&&this.tops(n,g).indexOf(g)>=0):k==='signed'?N((r,n)=>this.sign(g,n)):0},
 // Goals tick themselves off and she writes in her diary when something worth writing about has happened.
-journal(g){const W=this.W,me=W.me[g],x={g},ch=this.chapter(g);let n=0;
-for(const q of this.sem.goals)if(q.ch<=ch&&me.goals[q.id]==null&&this.test(q.if,x)){me.goals[q.id]=W.t;me.buzz+=2;this.grow(g,this.pop.goal);this.earn(this.gems.goal);this.note(g,'✓ '+q.text+' · +'+this.gems.goal+' 💎',['room','diary','goals'])}
-if(this.chapter(g)>ch)this.earn(this.gems.chapter);if(this.chapter(g)>ch)this.note(g,'✧ New chapter: '+this.sem.chapters[this.chapter(g)].title,['room','diary','goals']);
+journal(g){const W=this.W,me=W.me[g],x={g};let n=0,on=0;
+for(let go=1;go;){go=0;for(const q of this.sem.goals)if(q.ch<=me.ch&&me.goals[q.id]==null&&this.test(q.if,x)){me.goals[q.id]=W.t;me.buzz+=2;this.grow(g,this.pop.goal);this.earn(this.gems.goal);this.note(g,'✓ '+q.text+' · +'+this.gems.goal+' 💎',['room','diary','story'])}
+const M=this.musts(g);if(M.length&&M.every(q=>me.goals[q.id]!=null)){me.ch++;go=on=1;me.turned=me.ch;this.earn(this.gems.chapter);this.note(g,'✧ Chapter '+(me.ch+1)+': '+this.sem.chapters[me.ch].title,['room','diary','story'])}}
 for(const e of this.sem.entries)if(n<2&&!me.diary.some(d=>d[1]===e.id)&&this.test(e.if,x)){me.diary.push([W.t,e.id]);n++}
-if(n)this.note(g,'You wrote in your diary ✎',['room','diary'])},
+if(n)this.note(g,'You wrote in your diary ✎',['room','diary']);if(on&&!W.scene)this.happen(g)},
 // His top friends, with her in it once she matters to him as much as his own people do.
 tops(n,g){const W=this.W,r=W.rel[g][n],sc=x=>{if(x===g)return r.w*.6+r.a*.5+r.t*.3-r.d;const b=this.bond(n,x);return b.aff+b.rom};
 return[...this.ids.filter(x=>x!==n&&!this.P[x].page&&W.bond[this.key(n,x)]),...(r.f>=this.stages[0]?[g]:[])].sort((a,b)=>sc(b)-sc(a)).slice(0,4)},
@@ -124,8 +141,8 @@ this.met(g,n);if(T.gate&&r.t<(p.pace||0)){this.bump(r,{a:-1,t:-2,f:1,d:3});r.mem
 if(m<0){this.bump(r,{w:3*m,t:2*m,d:-7*m,r:(T.fx.r||0)*-m,f:1});r.mem.hurt=this.W.t;return'bad'}
 const fx=m>1&&T.like||T.fx,d={f:1},shy=Object.entries(p.wary||{}).reduce((a,[k,v])=>this.W.flags[k+'@'+g]!=null?a*v:a,1);for(const k in fx)d[k]=(d[k]||0)+fx[k]*m*(fx[k]>0?shy:1);this.bump(r,d);if(d.d>0){r.mem.hurt=this.W.t;return'bad'}return m>1.2?'great':'ok'},
 // ---- conditions and effects: the two little languages that story.json and talk.json are written in.
-test(c,x={}){if(!c)return true;const W=this.W,d=this.date(),w=n=>n==='$who'?x.who:n,A=v=>Array.isArray(v)?v:[v],In=(v,a,b)=>v>=(a??-1e9)&&v<=(b??1e9),me=W.me[x.g];
-return Object.entries(c).every(([k,v])=>k==='day'?In(this.day,v[0],v[1]):k==='slot'?v.includes(this.slot):k==='wd'?v.includes(d.wd):
+test(c,x={}){if(!c)return true;const W=this.W,d=this.date(),w=n=>n==='$who'?x.who:n,A=v=>Array.isArray(v)?v:[v],In=(v,a,b)=>v>=(a??-1e9)&&v<=(b??1e9),me=W.me[x.g];   // or: any one of these; noplan: nothing in her calendar for that scene
+return Object.entries(c).every(([k,v])=>k==='or'?v.some(c=>this.test(c,x)):k==='noplan'?!W.cal.some(e=>e.g===x.g&&e.scene===v):k==='day'?In(this.day,v[0],v[1]):k==='slot'?v.includes(this.slot):k==='wd'?v.includes(d.wd):
 k==='flag'?A(v).every(f=>W.flags[this.fill(f,x)]!=null):k==='no'?A(v).every(f=>W.flags[this.fill(f,x)]==null):
 k==='bond'?In(this.bond(w(v[0]),w(v[1]))[v[2]],v[3],v[4]):k==='rel'?!!x.g&&(Array.isArray(v[0])?v:[v]).every(q=>In(W.rel[x.g][w(q[0])][q[1]]||0,q[2],q[3])):k==='like'?!!x.g&&In(this.like(x.g,w(v[0])),v[1],v[2]):
 k==='other'?!!x.g&&this.ids.some(n=>n!==w(v[0])&&this.P[n].romance&&(W.rel[x.g][n][v[1]]||0)>=v[2]):
@@ -152,7 +169,7 @@ else if(!g)continue;   // the rest is about the girl who is playing
 else if(k==='rel')this.bump(W.rel[g][w(v[0])],v[1]);
 else if(k==='mem')W.rel[g][w(v[0])].mem[v[1]]=W.t;else if(k==='rep')for(const q in v)q==='buzz'?(W.me[g].buzz+=v[q],this.grow(g,v[q]*this.pop.buzz)):W.me[g].rep[q]=(W.me[g].rep[q]||0)+v[q];else if(k==='fans')this.grow(g,v);
 else if(k==='know'){const K=W.rel[g][w(v[0])].know;if(!K.includes(v[1]))K.push(v[1])}
-else if(k==='meet')this.ask(g,w(v[0]),false,v[1]);
+else if(k==='meet'||k==='plan')this.ask(g,w(v[0]),k==='plan',v[1]);
 else if(k==='later')W.queue.push({t:W.t+v[0],g,who:x.who,do:v[1]});else if(k==='keep')for(const x of this.scenes[W.scene?.id]?.shared?this.girls:[g])this.hold(x,v);else if(k==='gems')this.earn(v);
 else if(k==='dm')this.begin(g,w(v[0]),v[1]);
 else if(k==='ping'){this.tell(g,w(v),this.pick(this.lines[w(v)].ping));this.note(g,this.first(w(v))+' sent you a message',['chat',w(v)])}
@@ -181,7 +198,7 @@ hold(g,i){const K=this.W.kept[g]??={};if(K[i]==null&&this.mems[i]){K[i]=this.W.t
 // Stories from story.json. A chat that is still open is never interrupted by another one.
 doneKey(s,x){return s.id+(s.per?'@'+x.g:'')+(s.for?'#'+x.who:'')},
 happen(g){const W=this.W;let n=0;
-for(const s of this.story)for(const who of s.for?this.ids.filter(i=>s.for==='people'||this.P[i][s.for]):[undefined]){const x={g,who},k=this.doneKey(s,x),last=W.done[k];
+for(const s of this.story)if(!this.early(g,s.id))for(const who of s.for?this.ids.filter(i=>s.for==='people'||this.P[i][s.for]):[undefined]){const x={g,who},k=this.doneKey(s,x),last=W.done[k];
 if(last!=null&&(!s.every||W.t-last<s.every))continue;if(s.do.some(o=>o.dm&&W.chats[g][o.dm[0]==='$who'?who:this.pal(g)(o.dm[0])].conv))continue;
 if(!this.test(s.if,x)||this.rnd()>(s.chance??1))continue;W.done[k]=W.t;this.run(s.do,x);if(++n>=this.keep.events)return}},
 // People who were away answer what she sent, and decide about her friend request, once they are online.
@@ -197,8 +214,8 @@ else if(e.t<W.t){const r=W.rel[e.g][e.who];r.mem.stoodup=W.t;this.bump(r,{t:-6,w
 W.cal=W.cal.filter(e=>e.t>=W.t&&e.state!=='no')},
 plan(g,n){return this.W.cal.find(e=>e.g===g&&e.who===n&&e.state==='yes'&&e.t===this.W.t)},
 // A plan to meet in person: the next date they have in them for her (scenes.json), or just time together where they usually are.
-ask(g,n,yes,id,spot){if(this.W.cal.some(e=>e.g===g&&e.who===n&&e.scene))return;id??=Object.keys(this.scenes).find(i=>{const q=this.scenes[i];return q.kind==='date'&&q.cast[0]===n&&this.W.done['scene:'+i+'@'+g]==null&&this.test(q.if,{g,who:n})})||'meetup';
-const q=this.scenes[id],s=q.place||spot||Object.keys(this.P[n].at).find(k=>!this.P[n].secret?.includes(k));this.invite(g,n,(q.title||(this.spots[s].with?.label||'Meet up')+' with '+this.first(n))+' · '+this.spots[s].name,q.when||{slot:this.slot<1?1:2},null,yes,[id,s])},
+ask(g,n,yes,id,spot){if(this.W.cal.some(e=>e.g===g&&(id?e.scene===id:e.who===n&&e.scene)))return;id??=Object.keys(this.scenes).find(i=>{const q=this.scenes[i];return q.kind==='date'&&q.cast[0]===n&&this.W.done['scene:'+i+'@'+g]==null&&this.test(q.if,{g,who:n})})||'meetup';
+const q=this.scenes[id],s=q.place||spot||Object.keys(this.P[n].at).find(k=>!this.closed(g,k)&&!this.P[n].secret?.includes(k));this.invite(g,n,(q.title||(this.spots[s].with?.label||'Meet up')+' with '+this.first(n))+' · '+this.spots[s].name,q.when||{slot:this.slot<1?1:2},null,yes,[id,s])},
 today(g,s){return this.W.cal.filter(e=>e.g===g&&e.scene&&e.place===s&&e.state==='yes'&&e.t===this.W.t)},
 arrive(g,e){const W=this.W;W.cal=W.cal.filter(x=>x!==e);W.me[g].at=e.place;W.rel[g][e.who].mem.showed??=W.t;W.at[e.who]=e.place;this.play(g,e.scene,e.who)},
 join(g,e){const W=this.W;W.cal=W.cal.filter(x=>x!==e);W.chats[g][e.who].conv=null;W.rel[g][e.who].mem.showed??=W.t;this.begin(g,e.who,e.conv,true)},
@@ -217,7 +234,7 @@ topics(g,n){const L=this.lines[n]||{},T=[];if(L.hi)T.push(['hi','Say hi',0]);
 const ask=this.shown(g,n).filter(i=>L.ask?.[i.id]).map(i=>[i.id,this.interests[i.id]]);if(ask.length)T.push(['ask','Ask about…',ask]);
 if(L.compliment)T.push(['compliment','Compliment',0]);if(L.flirt)T.push(['flirt','Flirt',0]);
 const gos=Object.keys(L.gossip||{}).map(i=>[i,this.first(i)]);if(gos.length)T.push(['gossip','Gossip about…',gos]);if(L.hang0)T.push(['invite','Hang out online…',Object.entries(this.online).map(([k,o])=>[k,o.label])]);
-const go=L.meet0?Object.keys(this.P[n].at||{}).filter(s=>this.spots[s].with&&!this.P[n].secret?.includes(s)).map(s=>[s,this.spots[s].with.label]):[];if(go.length)T.push(['meet','Meet up…',go]);if(L.random)T.push(['random','Ask something random',0]);
+const go=L.meet0?Object.keys(this.P[n].at||{}).filter(s=>!this.closed(g,s)&&this.spots[s].with&&!this.P[n].secret?.includes(s)).map(s=>[s,this.spots[s].with.label]):[];if(go.length)T.push(['meet','Meet up…',go]);if(L.random)T.push(['random','Ask something random',0]);
 const bag=Object.entries(this.W.me[g].bag).filter(([k,c])=>c>0&&this.gifts[k]).map(([k,c])=>[k,this.gifts[k].icon+' '+this.gifts[k].label+(c>1?' ×'+c:'')]);if(bag.length)T.push(['gift','Give a gift…',bag]);
 return T.map(t=>[...t,this.W.rel[g][n].said[t[0]]===this.day])},
 speak(g,n,k,a){const W=this.W;this.did(g,'hi');if(k==='invite')this.did(g,'online');if(k==='ask'&&!W.rel[g][n].know.includes(a))this.did(g,'learn');if(k==='gift'){if(!(W.me[g].bag[a]>0))return;W.me[g].bag[a]--}W.rel[g][n].said[k]=this.day;this.tell(g,n,this.fill(this.pick(this.say[k]),{arg:k==='ask'?this.interests[a]:k==='invite'?this.online[a].label.toLowerCase():k==='meet'?this.spots[a].with.label.toLowerCase():k==='gift'?this.gifts[a].label.toLowerCase():a&&this.first(a)}),g);

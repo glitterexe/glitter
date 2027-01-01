@@ -314,42 +314,92 @@
   },
   "lake": {
    "name": "The Blake Lake House",
-   "about": "Three houses sharing one roof, lanterns all the way down to the water.",
+   "about": "Ethan says you don’t have to call first. The lanterns are still up.",
    "invite": true,
    "bg": "radial-gradient(circle at 20% 30%,#ffe9a8 0 2%,#ffe9a800 6%),radial-gradient(circle at 50% 24%,#ffc4e4 0 2%,#ffc4e400 6%),radial-gradient(circle at 80% 30%,#ffe9a8 0 2%,#ffe9a800 6%),linear-gradient(#1c1b46,#4a3a78 46%,#2b5d56 46%,#173f3a)",
    "art": true,
    "pos": "40% 50%",
-   "wear": "party"
+   "wear": "party",
+   "free": "lake_free@{g}",
+   "tab": "The lawn",
+   "rooms": [
+    "lake_dock",
+    "lake_kitchen",
+    "lake_den"
+   ],
+   "away": "at the lake house. bad signal. good boat",
+   "do": {
+    "label": "Sit on the lawn by the water",
+    "text": [
+     "Somebody left one lantern lit. You watch it do its job.",
+     "The screen door bangs. Nobody comes out. It just does that.",
+     "You find a bass pick in the grass. You put it on the porch rail, where its owner will find it and say nothing.",
+     "The lake is so flat it has two sets of stars in it."
+    ]
+   },
+   "with": {
+    "label": "Take the boat out",
+    "text": [
+     "You and {who} take the rowboat out. One of you rows in a circle for ten minutes and calls it scenic.",
+     "You and {who} skip stones until it’s too dark to count.",
+     "You and {who} eat cereal on the porch steps, out of mugs, because nobody knows where the bowls are."
+    ],
+    "fits": [
+     "football",
+     "traditions",
+     "oldtimes",
+     "guitar",
+     "music",
+     "poetry",
+     "reading",
+     "games",
+     "film",
+     "comics",
+     "roadtrips",
+     "family",
+     "altmusic"
+    ]
+   },
+   "seats": {
+    "dex": "lake_dock",
+    "marshall": "lake_kitchen",
+    "mika": "lake_den",
+    "julian": "lake_den",
+    "nori": "lake_kitchen"
+   }
   },
   "lake_dock": {
    "name": "The dock",
-   "about": "The end of the Blakes’ dock.",
+   "about": "The end of the Blakes’ dock. Somebody’s boots are usually here.",
    "invite": true,
    "bg": "radial-gradient(circle at 74% 16%,#fff7d6 0 4%,#fff7d600 12%),linear-gradient(#141338,#3b3a78 50%,#20365f 50%,#101c3a 84%,#6b4a32 84%)",
    "art": true,
    "pos": "45% 60%",
    "wear": "party",
-   "in": "lake"
+   "in": "lake",
+   "tab": "The dock"
   },
   "lake_kitchen": {
    "name": "The Blakes’ kitchen",
-   "about": "A kitchen the size of a tennis court.",
+   "about": "The size of a tennis court. The spice rack is in alphabetical order now.",
    "invite": true,
    "bg": "repeating-linear-gradient(90deg,#f3e7da 0 58px,#e2d2c0 58px 60px) top/100% 52% no-repeat,linear-gradient(#f3e7da 52%,#b98d6a 52% 56%,#8a6a52 56%)",
    "art": true,
    "pos": "50% 60%",
    "wear": "party",
-   "in": "lake"
+   "in": "lake",
+   "tab": "Kitchen"
   },
   "lake_den": {
    "name": "The den",
-   "about": "Tiff’s territory.",
+   "about": "Tiff’s territory. She isn’t here, so it’s everybody’s.",
    "invite": true,
    "bg": "radial-gradient(circle at 20% 30%,#ffe9a8 0 2%,#ffe9a800 6%),radial-gradient(circle at 50% 24%,#ffc4e4 0 2%,#ffc4e400 6%),radial-gradient(circle at 80% 30%,#ffe9a8 0 2%,#ffe9a800 6%),linear-gradient(#5a2340,#8a3a5c 58%,#3a1a2c 58%)",
    "art": true,
    "pos": "35% 60%",
    "wear": "party",
-   "in": "lake"
+   "in": "lake",
+   "tab": "The den"
   },
   "gym": {
    "name": "The Westbrook gym",

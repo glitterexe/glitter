@@ -1,36 +1,76 @@
 {
- "about": "Her semester: the story's spine. chapters: in order, each finished when `need` of its goals are done. goals: ch = chapter, text = what her diary's to-do page says, hint = how, if = when it counts as done (conditions as in story.json, plus count [what, at least]: pals, been, irl, shared, mems, wall, top, did, close, knows, ranked, signed, eggs, gave). entries: what she writes in her diary, once each, the first time `if` is true. traits: what she gets known as when she talks one way `known` times (title), and her yearbook superlative (best). sign: what people write in her yearbook, by where the two of them ended up (love, crush, close, friend, cold); any = everyone without their own. go (on a goal or a daily) = where its button takes her: a tab, then its view ($me = her). daily: little things to do; three are picked each day and world.js marks them done as she does them (did). wait = a goal that comes to her by itself, so it is listed after things she can do now.",
+ "about": "Her semester: the story's spine. chapters: in order; the next one starts when every goal of this one marked `must` is done. opens = what stays shut until that chapter begins: scenes, stories (story.json) and places, by id. goals: ch = chapter, text = what the to-do list says, hint = how, if = when it counts as done (conditions as in story.json, plus count [what, at least]: pals, been, irl, shared, mems, wall, top, did, close, knows, ranked, signed, eggs, gave). Goals without `must` are extras. What a goal's button does: go = a tab, then its view ($me = her); scenes = walks her to the first of these she has not seen yet; plan = the calendar plan for that scene; chat = who will message her about it. entries: what she writes in her diary, once each, the first time `if` is true. traits: what she gets known as when she talks one way `known` times (title), and her yearbook superlative (best). sign: what people write in her yearbook, by where the two of them ended up (love, crush, close, friend, cold); any = everyone without their own. daily: little things to do; three are picked each day and world.js marks them done as she does them (did).",
  "known": 10,
  "chapters": [
   {
    "title": "New girl",
-   "text": "New semester, new page. Nobody at Westbrook knows who you are yet. Fix that.",
-   "need": 3
+   "text": "New semester, new page. Nobody at Westbrook knows who you are yet. Fix that."
   },
   {
    "title": "Somebody’s somebody",
-   "text": "You know names now. Time to know people: what they’re into, where they go, what they’re like when nobody’s watching.",
-   "need": 3
+   "text": "You know names now. Time to know people: what they’re into, where they go, what they’re like when nobody’s watching."
   },
   {
    "title": "The lake house",
    "text": "Ethan Blake throws one party a semester and everyone pretends not to care who’s invited.",
-   "need": 2
+   "opens": [
+    "cafe_tiff",
+    "lake_invite",
+    "lake_again",
+    "on_again",
+    "off_again",
+    "npc_viplist"
+   ]
+  },
+  {
+   "title": "The good light",
+   "text": "Tiffany Vale has run this school for two years. Now there’s you. And there’s something she really doesn’t want anyone to see.",
+   "opens": [
+    "tiff_line",
+    "tiff_hem",
+    "tiff_rival",
+    "tiff_truce",
+    "tiff_invite",
+    "bully_tiff",
+    "tiff_table",
+    "court_ethan_crowd",
+    "bella_column",
+    "cover_me",
+    "cover_tiff",
+    "pass_tiff",
+    "cruz_request",
+    "cruz_hello",
+    "lake_hang",
+    "lake_alone"
+   ]
   },
   {
    "title": "Whispers",
-   "text": "Somebody is writing about all of you. People are starting to have opinions about you, too.",
-   "need": 2
+   "text": "Somebody is writing about all of you. Everybody has a theory. The answer is behind a rope, under a pink neon V.",
+   "opens": [
+    "velvet",
+    "velvet_door",
+    "velvet_booth",
+    "cafe_julian",
+    "velvet_office",
+    "cruz_wedge_dex",
+    "cruz_wedge_ethan",
+    "cruz_wedge_marshall",
+    "whispers_booth",
+    "pals_cruz",
+    "pass_cruz"
+   ]
   },
   {
    "title": "The Snow Ball",
    "text": "One dance. One tiara. One question everyone keeps asking: who are you going with?",
-   "need": 2
+   "opens": [
+    "ball_news"
+   ]
   },
   {
    "title": "Second semester",
-   "text": "The yearbook’s signed and the story is yours now. There are still memories you haven’t made and secrets you haven’t found.",
-   "need": 99
+   "text": "The yearbook’s signed and the story is yours now. There are still memories you haven’t made and secrets you haven’t found."
   }
  ],
  "goals": [
@@ -38,7 +78,7 @@
    "id": "pals",
    "ch": 0,
    "text": "Make three friends on PixiePage",
-   "hint": "PixiePage › People. Add someone, then wait for them to come online.",
+   "hint": "PixiePage › People. Add someone, then pass time until they’re online.",
    "if": {
     "count": [
      "pals",
@@ -49,7 +89,8 @@
    "go": [
     "web",
     "people"
-   ]
+   ],
+   "must": 1
   },
   {
    "id": "been",
@@ -65,7 +106,8 @@
    },
    "go": [
     "out"
-   ]
+   ],
+   "must": 1
   },
   {
    "id": "irl",
@@ -81,7 +123,8 @@
    },
    "go": [
     "out"
-   ]
+   ],
+   "must": 1
   },
   {
    "id": "shared",
@@ -97,7 +140,8 @@
    },
    "go": [
     "web"
-   ]
+   ],
+   "must": 1
   },
   {
    "id": "knows",
@@ -113,7 +157,8 @@
    },
    "go": [
     "chat"
-   ]
+   ],
+   "must": 1
   },
   {
    "id": "did",
@@ -129,7 +174,8 @@
    },
    "go": [
     "out"
-   ]
+   ],
+   "must": 1
   },
   {
    "id": "top",
@@ -147,6 +193,41 @@
     "web",
     "who",
     "$me"
+   ],
+   "must": 1
+  },
+  {
+   "id": "gift",
+   "ch": 1,
+   "text": "Give someone a gift",
+   "hint": "My place › Gem Boutique. Then give it in Chat, or when you’re at the same place.",
+   "if": {
+    "count": [
+     "gave",
+     1,
+     null
+    ]
+   },
+   "go": [
+    "room",
+    "shop"
+   ]
+  },
+  {
+   "id": "battle",
+   "ch": 1,
+   "text": "Win a style battle",
+   "hint": "PixiePage › Feed. Find a Style battle post, dress for the challenge, then battle.",
+   "if": {
+    "count": [
+     "wins",
+     1,
+     null
+    ]
+   },
+   "go": [
+    "web",
+    "feed"
    ]
   },
   {
@@ -185,7 +266,7 @@
    "id": "asked",
    "ch": 2,
    "text": "Get invited to the lake house",
-   "hint": "Ethan invites his friends midweek. Mika can get you in too.",
+   "hint": "Ethan is going to message you about it. Watch your Chat.",
    "if": {
     "flag": [
      "lake_asked@{g}"
@@ -194,22 +275,24 @@
    "go": [
     "chat"
    ],
-   "wait": true
+   "chat": "ethan",
+   "must": 1
   },
   {
    "id": "lake",
    "ch": 2,
    "text": "Go to the party",
-   "hint": "Say yes in your Calendar, then Go out on Saturday evening.",
+   "hint": "Saturday evening. It’s in your Calendar.",
    "if": {
-    "saw": [
-     "lake_party"
+    "flag": [
+     "lake_over@{g}"
     ]
    },
    "go": [
     "cal"
    ],
-   "wait": true
+   "plan": "lake_party",
+   "must": 1
   },
   {
    "id": "known",
@@ -228,8 +311,7 @@
    },
    "go": [
     "chat"
-   ],
-   "wait": true
+   ]
   },
   {
    "id": "eggs",
@@ -250,32 +332,49 @@
    ]
   },
   {
-   "id": "who",
-   "ch": 3,
-   "text": "Find out who westbrook_whispers is",
-   "hint": "Everybody says it’s the guy who films everything. Ask him at the café. Then try the Velvet Room at night.",
-   "if": {
-    "kept": [
-     "whispers"
-    ]
-   },
+   "id": "meet",
+   "text": "Meet Tiffany Vale",
+   "hint": "She’s by the courtyard fountain, in the good light.",
+   "scenes": [
+    "tiff_line"
+   ],
    "go": [
     "out"
-   ]
+   ],
+   "if": {
+    "or": [
+     {
+      "flag": [
+       "tiff_met@{g}"
+      ]
+     },
+     {
+      "flag": [
+       "tiff_settled@{g}"
+      ]
+     }
+    ]
+   },
+   "ch": 3,
+   "must": 1
   },
   {
-   "id": "mic",
+   "id": "tiff",
    "ch": 3,
-   "text": "Get up at open mic",
-   "hint": "Thursday evenings at the Sugar Cube.",
+   "text": "Find out what Tiff is hiding",
+   "hint": "Give it a day. Then try the back booth at the Sugar Cube.",
    "if": {
     "flag": [
-     "mic_played@{g}"
+     "tiff_settled@{g}"
     ]
    },
    "go": [
     "out"
-   ]
+   ],
+   "scenes": [
+    "tiff_hem"
+   ],
+   "must": 1
   },
   {
    "id": "ranked",
@@ -311,8 +410,175 @@
    ]
   },
   {
-   "id": "date",
+   "id": "mic",
+   "ch": 3,
+   "text": "Get up at open mic",
+   "hint": "Thursday evenings at the Sugar Cube.",
+   "if": {
+    "flag": [
+     "mic_played@{g}"
+    ]
+   },
+   "go": [
+    "out"
+   ]
+  },
+  {
+   "id": "velvet",
    "ch": 4,
+   "text": "Get into the Velvet Room",
+   "hint": "It only opens in the evening. Dress for it.",
+   "if": {
+    "flag": [
+     "velvet_in@{g}"
+    ]
+   },
+   "go": [
+    "out"
+   ],
+   "scenes": [
+    "velvet_door"
+   ],
+   "must": 1
+  },
+  {
+   "id": "booth",
+   "text": "Sit in Cruz’s booth",
+   "hint": "Everybody tells him things. Another night, find out why.",
+   "scenes": [
+    "velvet_booth"
+   ],
+   "go": [
+    "out"
+   ],
+   "if": {
+    "or": [
+     {
+      "flag": [
+       "booth@{g}"
+      ]
+     },
+     {
+      "flag": [
+       "whispers_end"
+      ]
+     },
+     {
+      "flag": [
+       "whispers_kind"
+      ]
+     },
+     {
+      "kept": [
+       "whispers"
+      ]
+     }
+    ]
+   },
+   "ch": 4,
+   "must": 1
+  },
+  {
+   "id": "tape",
+   "text": "Ask the guy who films everything",
+   "hint": "Everybody says Whispers is Julian. He’s at the café.",
+   "scenes": [
+    "cafe_julian"
+   ],
+   "go": [
+    "out"
+   ],
+   "if": {
+    "or": [
+     {
+      "flag": [
+       "julian_tape@{g}"
+      ]
+     },
+     {
+      "flag": [
+       "whispers_end"
+      ]
+     },
+     {
+      "flag": [
+       "whispers_kind"
+      ]
+     },
+     {
+      "kept": [
+       "whispers"
+      ]
+     }
+    ]
+   },
+   "ch": 4,
+   "must": 1
+  },
+  {
+   "id": "who",
+   "ch": 4,
+   "text": "Find out who westbrook_whispers is",
+   "hint": "There’s a door at the Velvet Room marked STAFF.",
+   "if": {
+    "or": [
+     {
+      "flag": [
+       "whispers_end"
+      ]
+     },
+     {
+      "flag": [
+       "whispers_kind"
+      ]
+     },
+     {
+      "kept": [
+       "whispers"
+      ]
+     }
+    ]
+   },
+   "go": [
+    "out"
+   ],
+   "scenes": [
+    "velvet_office"
+   ],
+   "must": 1
+  },
+  {
+   "id": "fans_cruz",
+   "ch": 4,
+   "text": "Get more followers than Cruz",
+   "hint": "Post outfits that commit to one look, win style battles, finish goals. Your page shows who’s ahead.",
+   "if": {
+    "ahead": "cruz"
+   },
+   "go": [
+    "web",
+    "me"
+   ]
+  },
+  {
+   "id": "ball",
+   "ch": 5,
+   "text": "Go to the Snow Ball",
+   "hint": "GLOSS announces it. Say yes, then it’s Saturday evening.",
+   "if": {
+    "flag": [
+     "ball_over@{g}"
+    ]
+   },
+   "go": [
+    "cal"
+   ],
+   "plan": "snow_ball",
+   "must": 1
+  },
+  {
+   "id": "date",
+   "ch": 5,
    "text": "Decide who you’re going to the Snow Ball with",
    "hint": "Someone may ask. Going with your friends counts.",
    "if": {
@@ -322,27 +588,11 @@
    },
    "go": [
     "chat"
-   ],
-   "wait": true
-  },
-  {
-   "id": "ball",
-   "ch": 4,
-   "text": "Go to the Snow Ball",
-   "hint": "Say yes in your Calendar, then Go out on Saturday evening.",
-   "if": {
-    "saw": [
-     "snow_ball"
-    ]
-   },
-   "go": [
-    "cal"
-   ],
-   "wait": true
+   ]
   },
   {
    "id": "signed",
-   "ch": 4,
+   "ch": 5,
    "text": "Get five people to sign your yearbook",
    "hint": "It arrives after the dance. People only sign if they know you.",
    "if": {
@@ -358,88 +608,11 @@
    "go": [
     "room",
     "yearbook"
-   ],
-   "wait": true
-  },
-  {
-   "id": "tiff",
-   "ch": 2,
-   "text": "Find out what Tiff is hiding",
-   "hint": "She’s at the café or the courtyard by day. Meet her first. She doesn’t love it.",
-   "if": {
-    "flag": [
-     "tiff_settled@{g}"
-    ]
-   },
-   "go": [
-    "out"
    ]
-  },
-  {
-   "id": "gift",
-   "ch": 1,
-   "text": "Give someone a gift",
-   "hint": "My place › Gem Boutique. Then give it in Chat, or when you’re at the same place.",
-   "if": {
-    "count": [
-     "gave",
-     1,
-     null
-    ]
-   },
-   "go": [
-    "room",
-    "shop"
-   ]
-  },
-  {
-   "id": "velvet",
-   "ch": 2,
-   "text": "Get on the list at the Velvet Room",
-   "hint": "It’s around town, and it only opens in the evening.",
-   "if": {
-    "flag": [
-     "velvet_in@{g}"
-    ]
-   },
-   "go": [
-    "out"
-   ]
-  },
-  {
-   "id": "battle",
-   "ch": 1,
-   "text": "Win a style battle",
-   "hint": "PixiePage › Feed. Find a Style battle post, dress for the challenge, then battle.",
-   "if": {
-    "count": [
-     "wins",
-     1,
-     null
-    ]
-   },
-   "go": [
-    "web",
-    "feed"
-   ]
-  },
-  {
-   "id": "fans_cruz",
-   "ch": 3,
-   "text": "Get more followers than Cruz",
-   "hint": "Post outfits that commit to one look, win style battles, finish goals. Your page shows who’s ahead.",
-   "if": {
-    "ahead": "cruz"
-   },
-   "go": [
-    "web",
-    "me"
-   ],
-   "wait": true
   },
   {
    "id": "fans_tiff",
-   "ch": 4,
+   "ch": 5,
    "text": "Get more followers than Tiff",
    "hint": "She has the biggest page at Westbrook. Beating her in a style battle is worth triple.",
    "if": {
@@ -448,8 +621,7 @@
    "go": [
     "web",
     "me"
-   ],
-   "wait": true
+   ]
   }
  ],
  "traits": {
@@ -1103,6 +1275,20 @@
     ]
    },
    "text": "Somebody called me a bully today. I laughed, and then I went and read my own comments from the top. I stopped laughing around the fourth one. I did get a lot of followers, though. I don’t know how I feel about that being the first thing I checked."
+  },
+  {
+   "id": "lake_open",
+   "if": {
+    "count": [
+     "mems",
+     1,
+     null
+    ],
+    "flag": [
+     "lake_free@{g}"
+    ]
+   },
+   "text": "Ethan gave me the code to the lake house gate. Just like that. “You don’t have to call first.” I wrote it on my hand and then in here, and then I washed my hand."
   }
  ],
  "sign": {
