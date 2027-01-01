@@ -28,7 +28,7 @@ else{s.style.background='linear-gradient(135deg,'+p.color+')';s.style.fontSize=p
 lay(id){const c=document.createElement('canvas'),s=SPR['thumb-'+id],f=s?.frame;if(!s)return c;c.width=f.width;c.height=f.height;sheet(s.atlas).then(i=>c.getContext('2d').drawImage(i,f.x,f.y,f.width,f.height,0,0,f.width,f.height),()=>0);return c},
 // ---- the screen
 render(pg){const W=World.W,g=who;if(!W.scene&&World.spots[W.me[g].at]?.invite)W.me[g].at=null;   // the party is over: she is home
-const d=World.date(),st=$('stage'),page=$('page'),sc=W.scene,at=World.room(g),sp=World.spots[at];document.body.classList.remove('vanity');st.classList.remove('mirror','pair','crowd');$('doll').style.transform='';
+const d=World.date(),st=$('stage'),page=$('page'),sc=W.scene,at=sc&&this.tab==='out'?sc.place:World.room(g),sp=World.spots[at];document.body.classList.remove('vanity');st.classList.remove('mirror','pair','crowd');$('doll').style.transform='';
 st.dataset.when=(sp?sp.name+' · ':'')+d.mark+' '+d.text+' · '+d.slot;if(sp)st.style.background=this.scenery(at);
 // A scene that matters takes the whole screen (film). Reading tabs on a phone get the room instead of her picture (read in style.css).
 if(W.gained||W.grew){const t=[W.gained&&'+'+W.gained+' 💎',W.grew&&(W.grew>0?'+':'')+W.grew+' followers'].filter(Boolean).join(' · ');delete W.gained;delete W.grew;const e=this.mk('div','gain',t,document.body);setTimeout(()=>e.remove(),2200)}
