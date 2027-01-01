@@ -889,7 +889,7 @@
     "lake": "lounge",
     "gym": "ball"
    },
-   "tall": 1.02,
+   "tall": 0.93,
    "pics": [
     "p1",
     "p2",
@@ -1048,7 +1048,7 @@
     "lake": "lace",
     "gym": "ball"
    },
-   "tall": 0.95,
+   "tall": 0.91,
    "gifts": {
     "love": [
      "thread",
