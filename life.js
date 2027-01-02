@@ -133,7 +133,7 @@ for(const n of sc.cast){const fit=!B(n)&&DOLLS[n]&&World.outfit(n,sc.place),pic=
 if(!f){let ready;f=this.mk('figure','soon',0,c);f.dataset.n=n;f.dataset.pic=pic;if(B(n)){const im=this.mk('img',0,0,f);im.src='people/'+n+'/'+pic+'.webp';im.alt=World.first(n);ready=im.decode()}
 else if(fit){const cv=this.mk('canvas',0,0,f);cv.width=420;f.style.aspectRatio=this.FULL[2]+'/'+this.FULL[3];ready=this.snap(cv,n,fit,this.FULL)}else f.append(this.face(n,84));
 this.mk('figcaption',0,World.first(n),f);const show=()=>f.classList.replace('soon','in');Promise.resolve(ready).then(show,show)}
-f.classList.toggle('on',n===by);f.classList.toggle('off',!!by&&n!==by);if(tall.includes(n)){f.classList.add('tall');f.style.setProperty('--k',World.P[n]?.tall||.92);f.style.setProperty('--i',tall.indexOf(n));f.style.setProperty('--of',tall.length)}}
+f.classList.toggle('on',n===by);f.classList.toggle('off',!!by&&n!==by);if(tall.includes(n)){f.classList.add('tall');f.style.setProperty('--k',World.P[n]?.tall||(DOLLS[n]?.92:1));f.style.setProperty('--i',tall.indexOf(n));f.style.setProperty('--of',tall.length)}}
 for(const f of had.values()){delete f.dataset.n;if(calm())f.remove();else f.animate({opacity:0},{duration:240,easing:'ease-out',fill:'forwards'}).onfinish=()=>f.remove()}
 for(const[e,a]of from){if(e.id!=='doll'&&!e.dataset.n)continue;this.going.get(e)?.cancel();const z=size(e),dx=a.x-z.x,dy=a.y-z.y,k=a.h/z.h;if(Math.abs(dx)+Math.abs(dy)>4)this.going.set(e,e.animate([{transform:`translate(${dx}px,${dy}px) scale(${k})`},{transform:'none'}],{duration:480,easing:'cubic-bezier(.22,.8,.3,1)',composite:'add'}))}},
 going:new WeakMap,
