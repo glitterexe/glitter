@@ -232,3 +232,8 @@ body{max-width:none;display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,
 #page .com .mini{display:block;margin:3px 0 0;padding:0 10px}.com .reply{margin:6px 0 2px}
 /* trying things on in the shop */
 .fitting{position:sticky;top:0;z-index:3;display:flex;gap:6px;margin:0 0 8px;padding:6px;border:2px solid var(--dot);border-radius:16px;background:var(--note)}.fitting+.card .piece{margin:4px 0}.perk{font-size:12.5px;line-height:1.35;margin:5px 0;font-weight:700}#page .gift.trying{outline:3px solid var(--dot);outline-offset:-3px}.rack .shelf+.perk{margin-top:10px}
+
+/* a reply she only has because of something she found out */
+button.knew::before{content:'✎ ';color:var(--on)}
+/* comfortable tap targets for the small pills and name links */
+#items .today .purse{min-height:36px;align-items:center}#page .name{padding:8px 0;margin:-8px 0}

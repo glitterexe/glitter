@@ -32,6 +32,8 @@ level(fit,t){const a=this.aim(fit,t),n=this.stars.filter(([n,s])=>a.n>=n&&a.shar
 // star = one more star where the section belongs, fans = followers on the day's outfit post, win = points in a style battle, warm and respect = a better first impression of the day.
 blessings(fit,all){const ids=Object.values(fit).filter(i=>ITEM[i]?.gems&&(all||!this.locked(i))),L=[...new Set(ids.map(i=>ITEM[i].line))].filter(l=>this.ranges[l]?.perk).map(l=>[this.ranges[l].name,this.ranges[l].perk,this.ranges[l].for]);
 return[...L,...this.sets.filter(s=>s.of.every(i=>ids.includes(i))).map(s=>[s.name+' set',s.perk,this.ranges[ITEM[s.of[0]].line].for])]},
+// What she has on from the shop, and owns: the pieces, what they cost together, their racks, and any whole set among them.
+shopwear(fit){const ids=Object.values(fit).filter(i=>ITEM[i]?.gems&&!this.locked(i));return{ids,worth:ids.reduce((n,i)=>n+ITEM[i].gems,0),lines:[...new Set(ids.map(i=>ITEM[i].line))],sets:this.sets.filter(s=>s.of.every(i=>ids.includes(i))).map(s=>s.name)}},
 perks(fit,o){const p={star:0,fans:0,win:0,warm:0,respect:0};for(const[,k,where]of this.blessings(fit))for(const q in k)if(q!=='star'||where.includes(o))p[q]+=k[q];return p},
 boast(p,where){return[p.star&&'+'+p.star+' ★ for '+where.map(o=>this.occasionNames[o].toLowerCase()).join(', '),p.fans&&'+'+p.fans+' followers when you post it',p.win&&'+'+p.win+' in style battles',p.warm&&'people warm to you faster',p.respect&&'people respect you more'].filter(Boolean).join(' · ')},
 boasts(fit,all){return this.blessings(fit,all).map(([n,p,where])=>[n,this.boast(p,where)])},

@@ -69,7 +69,7 @@
   },
   {
    "title": "Second semester",
-   "text": "The yearbook’s signed and the story is yours now. There are still memories you haven’t made and secrets you haven’t found."
+   "text": "The yearbook’s signed and the story is yours now. Some things the first semester started still need finishing: a dinner, a box of napkins, a door marked STAFF."
   }
  ],
  "goals": [
@@ -719,6 +719,65 @@
    "go": [
     "web",
     "me"
+   ]
+  },
+  {
+   "id": "dinner",
+   "ch": 6,
+   "text": "Go to the Founders’ Dinner",
+   "hint": "An evening in the library, once both Valentines know you a little.",
+   "if": {
+    "saw": [
+     "founders_dinner"
+    ]
+   },
+   "go": [
+    "out"
+   ],
+   "scenes": [
+    "founders_dinner"
+   ]
+  },
+  {
+   "id": "napkins",
+   "ch": 6,
+   "text": "Help Tiff burn the napkins",
+   "hint": "First she has to tell you what the name’s for. Then try the fountain after dark.",
+   "if": {
+    "flag": [
+     "ecru@{g}"
+    ]
+   },
+   "go": [
+    "out"
+   ],
+   "scenes": [
+    "court_vale",
+    "tiff_ecru"
+   ]
+  },
+  {
+   "id": "noticed",
+   "ch": 6,
+   "text": "Wear something from the shop where someone will notice",
+   "hint": "Tiff and Cruz know what everything costs. Marshall goes quiet around a full prep set.",
+   "if": {
+    "or": [
+     {
+      "saw": [
+       "lib_marsh_dress"
+      ]
+     },
+     {
+      "saw": [
+       "court_tiff_gown"
+      ]
+     }
+    ]
+   },
+   "go": [
+    "room",
+    "shop"
    ]
   }
  ],

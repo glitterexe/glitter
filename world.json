@@ -1825,6 +1825,23 @@
    ]
   },
   {
+   "q": "Do people notice what I wear?",
+   "face": "happy",
+   "a": "oh they NOTICE. wear something from the shop near ppl & see. tiff & cruz know what everything costs. marshall goes v quiet around a full prep set. everyone says their thing once, so mix it up",
+   "go": [
+    "room",
+    "shop"
+   ]
+  },
+  {
+   "q": "How do I get people to open up?",
+   "face": "happy",
+   "a": "ask about something on their page & they’ll ask u something back. u can push further from there. a reply with a ✎ is one u only have bc of something u found out from somebody else. ppl talk about each other. use it",
+   "go": [
+    "chat"
+   ]
+  },
+  {
    "q": "Will I lose my game?",
    "face": "adoring",
    "a": "it saves by itself, all the time. u can have 3 games at once, & every chapter has a checkpoint in ur diary",

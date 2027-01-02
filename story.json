@@ -3048,6 +3048,420 @@
    ]
   },
   {
+   "id": "dinner_post",
+   "if": {
+    "saw": [
+     "founders_dinner"
+    ],
+    "flag": [
+     "dex_told_him"
+    ]
+   },
+   "do": [
+    {
+     "post": [
+      "marshall",
+      "The Founders’ Medal is heavier than advertised. My brother informs me it isn’t real gold. He held it for some time regardless."
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "it’s a chocolate coin"
+     ]
+    },
+    {
+     "comment": [
+      "ethan",
+      "PROUD OF U MAN"
+     ]
+    },
+    {
+     "comment": [
+      "mika",
+      "dex wore a JACKET. i have a photo. it’s going on the van"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dinner_post2",
+   "if": {
+    "saw": [
+     "founders_dinner"
+    ],
+    "no": [
+     "dex_told_him"
+    ]
+   },
+   "do": [
+    {
+     "post": [
+      "marshall",
+      "The Founders’ Medal is heavier than advertised. That is all I have to report."
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "speech was 2 long. (it was fine)"
+     ]
+    },
+    {
+     "comment": [
+      "nori",
+      "congratulations!! ♡"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vale_label",
+   "per": true,
+   "if": {
+    "flag": [
+     "ecru@{g}"
+    ]
+   },
+   "do": [
+    {
+     "post": [
+      "tiff",
+      "TIFFTIP #51: good linen doesn’t burn. it just waits 2 b something else ✧ (new labels. they say VALE. spelled right)"
+     ]
+    },
+    {
+     "comment": [
+      "ethan",
+      "THE NAPKINS!!"
+     ]
+    },
+    {
+     "comment": [
+      "gloss",
+      "we need a quote"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "no"
+     ]
+    },
+    {
+     "comment": [
+      "cruz",
+      "proud of u babe"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gown_chain",
+   "per": true,
+   "if": {
+    "saw": [
+     "court_tiff_gown"
+    ]
+   },
+   "do": [
+    {
+     "post": [
+      "tiff",
+      "TIFFTIP #52: a hem chain. 14 links 2 the inch. don’t ask how i know"
+     ]
+    },
+    {
+     "comment": [
+      "nori",
+      "what’s a hem chain"
+     ]
+    },
+    {
+     "comment": [
+      "cruz",
+      "how do u know"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "i SAID don’t ask"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dress_post",
+   "per": true,
+   "if": {
+    "saw": [
+     "lib_marsh_dress"
+    ]
+   },
+   "do": [
+    {
+     "post": [
+      "marshall",
+      "Question for the floor: is it still a uniform if one chooses it? A friend has made me reconsider my shirts."
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "u own 4 of the same shirt"
+     ]
+    },
+    {
+     "comment": [
+      "marshall",
+      "Five, as of today. The new one is blue. I’m told this is progress."
+     ]
+    },
+    {
+     "comment": [
+      "ethan",
+      "BLUE??"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cruz_tuesdays",
+   "if": {
+    "flag": [
+     "whispers_end"
+    ],
+    "after": [
+     "whispers_over",
+     8
+    ]
+   },
+   "do": [
+    {
+     "post": [
+      "cruz",
+      "tuesdays @ the velvet room. no list. no cover. no one, probably"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "i’ll come. don’t make it weird"
+     ]
+    },
+    {
+     "comment": [
+      "theo",
+      "i’ll say it on the air. somebody’ll hear"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "last_call_post",
+   "per": true,
+   "if": {
+    "flag": [
+     "last_call@{g}"
+    ]
+   },
+   "do": [
+    {
+     "post": [
+      "cruz",
+      "called my mom. 41 minutes. she asked if i’m eating. (i’m eating now, ma)"
+     ]
+    },
+    {
+     "comment": [
+      "ethan",
+      "THAT’S GREAT MAN"
+     ]
+    },
+    {
+     "comment": [
+      "nori",
+      "♡"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "finally"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "whispers_k1",
+   "per": true,
+   "if": {
+    "flag": [
+     "whispers_kind",
+     "tiff_kept@{g}"
+    ],
+    "after": [
+     "whispers_nice",
+     6
+    ]
+   },
+   "do": [
+    {
+     "post": [
+      "whispers",
+      "noticed: somebody at this school was handed the best secret on campus, put it in her pocket & left it there. u know who u r. so does she ✧"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "no idea what this is about"
+     ]
+    },
+    {
+     "comment": [
+      "nori",
+      "that’s so nice?? who"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "whispers_k2",
+   "if": {
+    "flag": [
+     "whispers_kind",
+     "dex_told_him"
+    ],
+    "saw": [
+     "founders_dinner"
+    ]
+   },
+   "do": [
+    {
+     "post": [
+      "whispers",
+      "noticed: two brothers holding one medal in the library. neither one let go first ✧"
+     ]
+    },
+    {
+     "comment": [
+      "dex",
+      "who is WRITING this"
+     ]
+    },
+    {
+     "comment": [
+      "marshall",
+      "The account is accurate. I object to it anyway."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "whispers_k3",
+   "per": true,
+   "if": {
+    "flag": [
+     "whispers_kind",
+     "mic_played@{g}"
+    ],
+    "after": [
+     "whispers_nice",
+     12
+    ]
+   },
+   "do": [
+    {
+     "post": [
+      "whispers",
+      "noticed: {me} got up at open mic. her hands shook. she did it anyway. that’s the whole item ✧"
+     ]
+    },
+    {
+     "comment": [
+      "mika",
+      "respect"
+     ]
+    },
+    {
+     "comment": [
+      "ethan",
+      "I’M MAKING A SIGN 4 NEXT TIME"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "whispers_k4",
+   "if": {
+    "flag": [
+     "whispers_kind"
+    ],
+    "after": [
+     "whispers_nice",
+     18
+    ]
+   },
+   "do": [
+    {
+     "post": [
+      "whispers",
+      "noticed: the quarterback carries the equipment manager’s bags. every game. nobody asked him 2 ✧"
+     ]
+    },
+    {
+     "comment": [
+      "ethan",
+      "how do u KNOW that"
+     ]
+    },
+    {
+     "comment": [
+      "cruz",
+      "wow. who could it b"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "cruz."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "whispers_k5",
+   "per": true,
+   "if": {
+    "flag": [
+     "whispers_kind",
+     "ecru@{g}"
+    ]
+   },
+   "do": [
+    {
+     "post": [
+      "whispers",
+      "noticed: the fountain @ midnight. 3 ppl, 40 napkins, no fire. best party of the semester & nobody was on the list ✧"
+     ]
+    },
+    {
+     "comment": [
+      "tiff",
+      "i was never there"
+     ]
+    },
+    {
+     "comment": [
+      "ethan",
+      "we were all there"
+     ]
+    }
+   ]
+  },
+  {
    "id": "ping",
    "per": true,
    "for": "romance",

@@ -1,5 +1,5 @@
 {
- "about": "What people post on PixiePage. status: their own updates, used one by one in a random order (a line may have its own if, like the ones in story.json). away: their away messages. comment: what they write under a post. nice = they like the person, tease = friendly, shade = tension, flirt = sparks, love = an outfit in their taste. {name} = whose post it is. A status may have pic = one of their photos. fit: what they write with an outfit post; battle: what they say when they lost or won a style battle. reply: what they answer when she comments: great = it landed, ok, bad = it hurt, cold = she flirted too soon. spotted: what a gossip posts after she is seen on a date ({me}, {who}, {place}). comment pools also: snark (a rival picking at her outfit posts), pet (the same rival once she is in her entourage), famous (used now and then once she has a following). sore = what a rival posts after losing a style battle. battle.X.bow = when she lets them win. reply: sweet, funny, flirty, bold, shady, mean, sorry and ask answer the way she said it; about = subjects (on = words) they have their own answer for, nice or mean; great/ok/bad/cold are the fallbacks and what they say in person. hear: words that decide how a typed comment lands. defend, stir and cheer: who steps in when she is mean. word: what people say about her (shown on pages with hears). gloss: what a rival writes under every outfit entered in the GLOSS challenge, by its stars (tiff), under the other girls’ (pals), and on trend weeks (trend); ethan and hey = him, and her answer to him. claim: for someone with claims in people.json: flirt under his posts, he = what he answers, shade = what she says to a girl who comments there a lot (from the second time, sharper each time), soft = the same once they get along, stop = him stepping in.",
+ "about": "What people post on PixiePage. status: their own updates, used one by one in a random order (a line may have its own if, like the ones in story.json). away: their away messages. comment: what they write under a post. nice = they like the person, tease = friendly, shade = tension, flirt = sparks, love = an outfit in their taste. {name} = whose post it is. A status may have pic = one of their photos. fit: what they write with an outfit post; battle: what they say when they lost or won a style battle. reply: what they answer when she comments: great = it landed, ok, bad = it hurt, cold = she flirted too soon. spotted: what a gossip posts after she is seen on a date ({me}, {who}, {place}). comment pools also: snark (a rival picking at her outfit posts), pet (the same rival once she is in her entourage), famous (used now and then once she has a following). sore = what a rival posts after losing a style battle. battle.X.bow = when she lets them win. reply: sweet, funny, flirty, bold, shady, mean, sorry and ask answer the way she said it; about = subjects (on = words) they have their own answer for, nice or mean; great/ok/bad/cold are the fallbacks and what they say in person. hear: words that decide how a typed comment lands. defend, stir and cheer: who steps in when she is mean. word: what people say about her (shown on pages with hears). gloss: what a rival writes under every outfit entered in the GLOSS challenge, by its stars (tiff), under the other girls’ (pals), and on trend weeks (trend); ethan and hey = him, and her answer to him. claim: for someone with claims in people.json: flirt under his posts, he = what he answers, shade = what she says to a girl who comments there a lot (from the second time, sharper each time), soft = the same once they get along, stop = him stepping in. wear = what they write under her outfit post when it has shop pieces in it: by rack (formal, academy, trendy), or rich when the whole outfit cost a lot; {piece} = its dearest piece.",
  "status": {
   "pixie": [
    "✧ welcome to all the new faces on PixiePage! be nice or be gone ✧",
@@ -2280,6 +2280,73 @@
     "tiff. b nice. she’s known me since i had no front teeth",
     "she can comment as much as she wants!! i like it",
     "hey!! that’s my oldest friend ur talking 2"
+   ]
+  }
+ },
+ "wear": {
+  "tiff": {
+   "rich": [
+    "ok WHO is funding this. i’m not mad i’m just calling the bank",
+    "that’s the {piece}. i had it on hold. in my head",
+    "babe that outfit has a comma in it"
+   ],
+   "formal": [
+    "a GOWN. post the back. 4 research"
+   ],
+   "trendy": [
+    "new rack. thursday drop. u were fast. i’m faster (i’m not)"
+   ],
+   "academy": [
+    "ok hall monitor. (the pleats r correct.)"
+   ]
+  },
+  "cruz": {
+   "rich": [
+    "rule 1: the shirt should cost more than the dinner. u r wearing the restaurant ;)",
+    "the {piece}?? front of the list. every night. forever"
+   ],
+   "formal": [
+    "tell me where this dress is going so i can move the party there"
+   ],
+   "trendy": [
+    "half my list just asked where that’s from. i said paris. don’t correct me"
+   ]
+  },
+  "marshall": {
+   "academy": [
+    "A complete thought, sartorially. I’ve saved the image. For reference.",
+    "Is the crest real? Don’t tell me. I’d rather wonder."
+   ]
+  },
+  "dex": {
+   "formal": [
+    "that’s a lot of dress. (it’s good. shut up)"
+   ],
+   "trendy": [
+    "ok that one’s good"
+   ],
+   "academy": [
+    "did my brother dress u"
+   ]
+  },
+  "ethan": {
+   "formal": [
+    "WHOA",
+    "ok wow. wow. ok"
+   ],
+   "trendy": [
+    "that’s so cool!! where’s it from (asking 4 tiff. she made me)"
+   ],
+   "academy": [
+    "picture day!!"
+   ]
+  },
+  "nori": {
+   "formal": [
+    "I’M DRAWING THIS. don’t change"
+   ],
+   "trendy": [
+    "!!!! the whole outfit. every piece"
    ]
   }
  }

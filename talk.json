@@ -1,5 +1,5 @@
 {
- "about": "What people say in PixieChat. lines: each person’s own words. hi = by closeness (strangers, familiar, friends, close); same = added when you share the interest you asked about; ask = one answer per interest; compliment = [guarded, warm]; flirt = [too soon, shy, into it]; gossip = what they think of someone else; nogossip = when they don’t trust you enough; invite = [no, yes]; hang0-2 = an evening online together; ping = messages they send on their own; room = what a Lobby regular says there by themselves, back = their answer when she talks in the room, random = answers to ‘ask something random’, egg = their own secret word {hear, text}; confess0-2 = [asking, you said yes, you said no]; mem = said once after something they remember; confront0-3 = [calling her out, she said sorry, she meant it, she explained]. convs: conversations. A node says its lines (a line starting with @ is taken from the speaker’s own lines), then offers choices. A choice has a tone (how it lands depends on who hears it), fx (the same effects as story.json), go (next node, or a list of {if, to} with a last fallback), cold (the node when flirting came too soon). A node with go and no choices moves on by itself. {me} = the girl. In person (going out): irl = how they greet her face to face, by closeness like hi; notice = what they say about her look (love = their taste, odd = far from it, hair = she changed it, extra = jewelry, face = makeup); moods = what she sees when they are in that mood; meet0-2 = time together in person, meetask = [no, yes] when she asks to meet up. takes = things on their mind that they bring up in small talk, one a day, in order: the later ones are only said to someone close. top = what they write on her page about her Top 8: [she put them first, she put them in, she took them out, she left them out though they are close]. wall = what they write on her page when they become friends, then close. with = what they say doing something together at a place: [everyday, when she remembered what they like]. recall = things they bring up in person because of what has happened (if as in story.json), each once, before their everyday thoughts (takes). egg.clue = how she can come across their secret word (at a place, or from a person). gift = what they say when she gives them something: [love it, like it, falls flat, the same thing again]. fit = what they say the first time they speak when she is dressed right (yes) or wrong (no) for the place and their taste. lines.bella / luna / angel: what each girl says as a best friend when another girl is being played (keys used by story/besties.txt and by story.json comments written as @key).",
+ "about": "What people say in PixieChat. lines: each person’s own words. hi = by closeness (strangers, familiar, friends, close); same = added when you share the interest you asked about; ask = one answer per interest; compliment = [guarded, warm]; flirt = [too soon, shy, into it]; gossip = what they think of someone else; nogossip = when they don’t trust you enough; invite = [no, yes]; hang0-2 = an evening online together; ping = messages they send on their own; room = what a Lobby regular says there by themselves, back = their answer when she talks in the room, random = answers to ‘ask something random’, egg = their own secret word {hear, text}; confess0-2 = [asking, you said yes, you said no]; mem = said once after something they remember; confront0-3 = [calling her out, she said sorry, she meant it, she explained]. convs: conversations. A node says its lines (a line starting with @ is taken from the speaker’s own lines), then offers choices. A choice has a tone (how it lands depends on who hears it), fx (the same effects as story.json), go (next node, or a list of {if, to} with a last fallback), cold (the node when flirting came too soon). A node with go and no choices moves on by itself. {me} = the girl. In person (going out): irl = how they greet her face to face, by closeness like hi; notice = what they say about her look (love = their taste, odd = far from it, hair = she changed it, extra = jewelry, face = makeup); moods = what she sees when they are in that mood; meet0-2 = time together in person, meetask = [no, yes] when she asks to meet up. takes = things on their mind that they bring up in small talk, one a day, in order: the later ones are only said to someone close. top = what they write on her page about her Top 8: [she put them first, she put them in, she took them out, she left them out though they are close]. wall = what they write on her page when they become friends, then close. with = what they say doing something together at a place: [everyday, when she remembered what they like]. recall = things they bring up in person because of what has happened (if as in story.json), each once, before their everyday thoughts (takes). egg.clue = how she can come across their secret word (at a place, or from a person). gift = what they say when she gives them something: [love it, like it, falls flat, the same thing again]. fit = what they say the first time they speak when she is dressed right (yes) or wrong (no) for the place and their taste. lines.bella / luna / angel: what each girl says as a best friend when another girl is being played (keys used by story/besties.txt and by story.json comments written as @key). wear = what they say, once each, about pieces from the shop: set (a whole set, by name), item (one piece, by id), rich (the outfit cost at least that many gems), line (its rack); a line may start with its face, [smirk]; fx = what it does to how they feel, by kind or by key.",
  "lines": {
   "pixie": {
    "hi": [
@@ -122,7 +122,11 @@
     "nopity": "u said sorry in the café. ppl don’t. been thinking about it",
     "secret": "what i told u in the lot. i don’t regret it. yet",
     "friendzone": "hey, 4am friend",
-    "roof": "can’t stop thinking about the roof. it’s ruining my reputation"
+    "roof": "can’t stop thinking about the roof. it’s ruining my reputation",
+    "bsides": "theo played that live tape again last nite. the one where they don’t know. thought of u. that’s all",
+    "helmet": "i cleaned the second helmet. it was dusty. that’s the only reason. it’s on the seat if u ever",
+    "nine": "the 9 leaves at 11:40. end of the line & back. i’m not inviting u. i’m telling u a bus schedule",
+    "line": "don’t ask 4 another line. …“it is not down on any map. true places never are.” ok that’s 2. ur cut off"
    },
    "confront0": "ok. u’ve been coming at me sideways. say it straight",
    "confront1": "…huh. nobody apologizes 2 me. fine. we’re square",
@@ -272,6 +276,41 @@
       ]
      },
      "text": "Can I ask you something? Does Nori look… outlined to you? Like, she’s got an edge. Never mind. I need to sleep more."
+    },
+    {
+     "if": {
+      "saw": [
+       "founders_dinner"
+      ],
+      "flag": [
+       "dex_told_him"
+      ]
+     },
+     "text": "Dad put the medal on the shelf in the shop. Between the carburettor and the radio. He dusts it. He doesn’t dust."
+    },
+    {
+     "if": {
+      "flag": [
+       "last_call@{g}"
+      ]
+     },
+     "text": "Cruz apologised. In writing. I’ve saved it. Not because it matters. In case I need to feel tall."
+    },
+    {
+     "if": {
+      "flag": [
+       "queen@{g}"
+      ]
+     },
+     "text": "Snow Queen. Do I bow? I’m not bowing. …I nodded. That’s the most anybody gets."
+    },
+    {
+     "if": {
+      "flag": [
+       "mika_go"
+      ]
+     },
+     "text": "Mika’s leaving in the fall. I’ve written four songs about it and told her I’m fine. Both of those are true."
     }
    ],
    "gift": [
@@ -326,6 +365,42 @@
      "radio",
      "he does the overnight show on WKSS. he’s better at it than anyone on in the daytime"
     ]
+   },
+   "wear": {
+    "item": {
+     "F_TOP_02": "[fluster] That’s. Yeah. Corset. Okay. I had a thing I was going to say, and it’s gone. Good for you.",
+     "F_JKT_02": "[tease] Ruffles. In black. You look like you’d haunt a record store. …I’d let you.",
+     "F_TOP_07": "[smug] Sequin butterflies. Dark ones. See, that’s how you do sparkle. Tell your friends.",
+     "F_SHOE_03": "[amused] Those boots have fur on them. On purpose. What’d they do, lose a fight with a cat?",
+     "F_TOP_10": "[skeptic] Is that top from a sword fight? …It’s good. I’d lose.",
+     "E_GOWN_01": "[shock] …That’s a whole gown. In a parking lot. There’s oil on the ground, you know. I’ll walk on the outside.",
+     "E_TOP_04": "[tease] Nice crest. You and my brother start a club? Do I need a blazer to talk to you now?",
+     "F_CAPE_01": "[tease] You’re wearing a snowstorm with a bow on it. …No, it’s good. You look expensive. I look like I’m parking your car."
+    },
+    "rich": {
+     "1500": "[skeptic] Mika says what you’ve got on cost more than the van. The van runs, though. Mostly."
+    },
+    "line": {
+     "formal": "[confused] You’re in a gown. I’m in yesterday’s shirt. One of us read the invitation. There wasn’t an invitation.",
+     "academy": "[tease] You look like Marshall’s study group. Blink twice if he’s holding you hostage.",
+     "trendy": "[soft] New? It’s good. I don’t know what it’s called. It’s good."
+    },
+    "fx": {
+     "item": {
+      "w": 2,
+      "a": 1
+     },
+     "line": {
+      "w": 1
+     },
+     "line.formal": {
+      "a": 1,
+      "w": 1
+     },
+     "rich": {
+      "p": 1
+     }
+    }
    }
   },
   "julian": {
@@ -378,7 +453,9 @@
    "mem": {
     "loved_look": "Your last outfit post. The composition was good. I looked at it for longer than I’m comfortable admitting.",
     "stoodup": "You missed the double feature. The second film was worse. You’d have loved hating it.",
-    "movie": "I keep thinking about what you said during the movie. Annoying."
+    "movie": "I keep thinking about what you said during the movie. Annoying.",
+    "thursday": "Thursday, after close. I’ve picked the film. The snack rule stands. No crinkling.",
+    "thirty": "I’ve chosen your thirty seconds. Then I re-cut them. Twice. Come by before I do it again."
    },
    "confront0": "A question. Your last few comments had teeth. Is this a bit, or do you actually dislike me?",
    "confront1": "Fine. Apology accepted. I’ve been told I’m ‘a lot’.",
@@ -442,7 +519,35 @@
      "literature",
      "He rents every Russian adaptation I carry and returns them with corrections."
     ]
-   }
+   },
+   "wear": {
+    "item": {
+     "E_GOWN_01": "[think] Sequins are terrible on video. They flare. In person, though. …I’m going to need a minute and a better camera."
+    },
+    "line": {
+     "formal": "[adjust] That’s a third-act dress. You’re wearing it in the first act. Bold structure.",
+     "academy": "[happy] Very “girl who solves the murder.” That’s the best character in any film, for the record.",
+     "trendy": "[sideeye] That’s new. I noticed. I notice continuity."
+    },
+    "fx": {
+     "item": {
+      "w": 2
+     },
+     "line": {
+      "w": 2
+     }
+    }
+   },
+   "recall": [
+    {
+     "if": {
+      "flag": [
+       "whispers_kind"
+      ]
+     },
+     "text": "A gossip page with a redemption arc. I’d call it unrealistic, but I’ve filmed this campus all year. It tracks."
+    }
+   ]
   },
   "cruz": {
    "hi": [
@@ -567,7 +672,75 @@
      "traditions",
      "he leaves every party by midnight on saturdays bc of some family dinner sunday. who has that"
     ]
-   }
+   },
+   "wear": {
+    "item": {
+     "F_CAPE_01": "[shocked] Is that a fur collar? Don’t answer. I’m moving you to the front of every line I control.",
+     "E_GOWN_01": "[whisper] Midnight Sequin. You know the lights in my room were hung for a dress like that? I’m calling the lighting guy. He needs to see his work.",
+     "F_GOWN_01": "[excited] The rainbow one. They only made one. I know, because I tried to borrow it for the front window.",
+     "E_GOWN_02": "[flirty] White tulle and black bows. You look like a first dance and a bad idea. That’s two compliments.",
+     "F_NECK_01": "[sideeye] Those orchids cost more than my couch. I can tell, because so did my couch.",
+     "F_CHOKER_02": "[smug] Amethyst. Old money wears amethyst. New money wears diamonds. I don’t make the rules, I just read the room.",
+     "F_SHOE_03": "[tongue] Fur boots. Somebody isn’t planning to stand in my line tonight. Good. You’re not going to."
+    },
+    "rich": {
+     "1500": "[calm] Rule one: the shirt should cost more than the dinner. Gorgeous, you’re wearing the restaurant.",
+     "600": "[smug] You went shopping. The good shopping. It walks different, you know. Money has a sound."
+    },
+    "line": {
+     "formal": "[flirty] A gown. Tell me where you’re going, so I can have it moved here.",
+     "trendy": "[excited] That’s off the new rack. Half my list wants it and doesn’t know where it’s from. Don’t tell them.",
+     "academy": "[innocent] Very… library. No, it’s cute. You look like you’d do my taxes and judge me."
+    },
+    "fx": {
+     "item": {
+      "a": 2,
+      "p": 2,
+      "f": 1
+     },
+     "rich": {
+      "a": 2,
+      "p": 3
+     },
+     "line": {
+      "w": 1
+     }
+    }
+   },
+   "recall": [
+    {
+     "if": {
+      "flag": [
+       "whispers_kind"
+      ]
+     },
+     "text": "You know what’s wild? Nice gossip gets more hits. I’ve been doing this wrong for two years."
+    },
+    {
+     "if": {
+      "flag": [
+       "whispers_owed@{g}"
+      ]
+     },
+     "text": "So. You’ve got my drafts and I’ve got your silence. That’s the closest thing to a relationship I’ve had all year. Kidding. Mostly."
+    },
+    {
+     "if": {
+      "flag": [
+       "queen@{g}"
+      ]
+     },
+     "text": "A queen in my booth. I’m raising the cover charge and naming a drink after you."
+    },
+    {
+     "if": {
+      "saw": [
+       "court_tiff_gown"
+      ]
+     },
+     "text": "Tiff talked about your dress for an hour. She called it “fine” eleven times. From her, that’s love."
+    }
+   ]
   },
   "tiff": {
    "hi": [
@@ -698,6 +871,38 @@
       ]
      },
      "text": "“Just my friend,” you said. I write things down, you know."
+    },
+    {
+     "if": {
+      "flag": [
+       "ecru@{g}"
+      ]
+     },
+     "text": "Check my collar. No, inside. …It says VALE. It’s spelled right and everything."
+    },
+    {
+     "if": {
+      "flag": [
+       "queen@{g}"
+      ]
+     },
+     "text": "Enjoy the tiara. It’s plastic. I’d know. I’ve got three."
+    },
+    {
+     "if": {
+      "saw": [
+       "court_tiff_gown"
+      ]
+     },
+     "text": "Fourteen links to the inch. I did it. It hangs. Don’t look at me like you helped. …You helped."
+    },
+    {
+     "if": {
+      "flag": [
+       "whispers_kind"
+      ]
+     },
+     "text": "Whispers said something nice about me yesterday. I’ve read it nine times looking for the knife. There’s no knife. I hate it."
     }
    ],
    "fit": {
@@ -747,6 +952,44 @@
      "fitness",
      "he’s at the gym at FIVE a.m. i saw him once bc i hadn’t gone to bed"
     ]
+   },
+   "wear": {
+    "item": {
+     "E_GOWN_02": "[surprised] That’s the White Rose. Twelve hundred. There’s a lace panel under the bow that takes nine hours by hand. …I’ve heard.",
+     "E_GOWN_01": "[judging] The Midnight Sequin. Every one of those is sewn on, not glued. I checked the one in the window. With a loupe. Don’t ask why I own a loupe.",
+     "E_GOWN_03": "[think] Garden Goddess. The gold vine’s couched, not printed. You don’t know what that means. Your dress does.",
+     "E_GOWN_04": "[annoyed] The Petal Pearl. I had that on hold. In my head. For a YEAR.",
+     "F_GOWN_01": "[surprised] …That’s the Rainbow Blossom. They made one. ONE. I asked who bought it and the girl wouldn’t say. It was you. Of course it was you.",
+     "F_CAPE_01": "[excited] Is that the snowflake cape? Come here. No. Stay there. Turn. I need to see how they set the collar.",
+     "F_SWAG_01": "[smirk] Pearls on the SHOULDERS. Okay. Somebody’s been reading my tips. Don’t tell me if you haven’t.",
+     "F_SHOE_01": "[amused] Jelly wedges. In winter. That’s either a mistake or a statement, and you’re walking like it’s a statement.",
+     "F_SHOE_02": "[amused] Jelly wedges. In winter. That’s either a mistake or a statement, and you’re walking like it’s a statement.",
+     "F_CAPRI_02": "[judging] A skirt OVER capris. I was bringing that back in spring. Now I have to tell people you copied me before I did it.",
+     "E_TOP_04": "[sassy] The crest vest. What school is that crest for? …None? You bought a crest. I respect a lie with good tailoring."
+    },
+    "rich": {
+     "1500": "[think] I can add, you know. Gown, jewels, shoes. You’re wearing about two of my semesters. …And it’s sitting right. Ugh.",
+     "600": "[judging] That whole outfit’s off the good rack. I’m not going to say the number out loud. That’d be tacky. …It has a comma in it."
+    },
+    "line": {
+     "formal": "[annoyed] A gown. To THIS. …No, keep it on. Somebody around here should make an effort.",
+     "trendy": "[smirk] That’s from the new rack. It landed Thursday. So you’re either fast, or you’re watching the same window I am.",
+     "academy": "[bored] Prep school. Cute. You look like you’d tell on me. …The pleats are pressed right, though."
+    },
+    "fx": {
+     "item": {
+      "p": 3,
+      "r": 2,
+      "f": 1
+     },
+     "rich": {
+      "p": 4,
+      "r": 3
+     },
+     "line": {
+      "p": 1
+     }
+    }
    }
   },
   "nori": {
@@ -795,7 +1038,9 @@
    "confess1": "!!!!! ok i’m ok i’m fine i’m going 2 lie on the floor. in a good way ♡♡♡",
    "confess2": "oh. ok. that’s ok!! thank u 4 being nice about it. i still want 2 draw u, if that’s ok. as friends",
    "mem": {
-    "loved_look": "ur outfit yesterday!! i drew it. twice. the second one has better shoes"
+    "loved_look": "ur outfit yesterday!! i drew it. twice. the second one has better shoes",
+    "reader": "did u read page 1?? don’t tell me. ok tell me. no don’t. (reader 15 has a badge now. it’s a star)",
+    "sprite": "i made u!! 32 pixels. 19 of them r hair. ur blinking. it took me 4 hours 2 get the blink right"
    },
    "confront0": "um. hi. did i do something wrong? ur comments made me kind of sad",
    "confront1": "oh!! it’s ok!! thank u 4 saying that ♡ i was scared 2 ask",
@@ -866,6 +1111,25 @@
       ]
      },
      "text": "Do I look different from everybody? Julian says I have “a strong line.” I think it’s a compliment. I think he means my posture."
+    },
+    {
+     "if": {
+      "saw": [
+       "founders_dinner"
+      ],
+      "flag": [
+       "dex_told_him"
+      ]
+     },
+     "text": "I heard the Valentines held one medal between them. I wasn’t there. I’ve drawn it anyway. Four times."
+    },
+    {
+     "if": {
+      "flag": [
+       "queen@{g}"
+      ]
+     },
+     "text": "You were Snow Queen!! I drew you with the tiara. It’s lopsided. The tiara, not you. Okay, a little bit you."
     }
    ],
    "fit": {
@@ -900,6 +1164,24 @@
      "horror",
      "he borrows the really bad monster movies. he told me he roots for the monster"
     ]
+   },
+   "wear": {
+    "item": {
+     "F_CAPRI_02": "[happy] Polka dots AND a skirt AND ruffles. You look like a character design. That’s the nicest thing I know how to say."
+    },
+    "line": {
+     "formal": "[fluster] THAT’S A GOWN. Can I draw it? Don’t move. No, move, I need the folds. No, don’t.",
+     "academy": "[curious] You look like the smart one in the first episode. The one with the secret.",
+     "trendy": "[happy] Is that new?? It’s so good. I’m going to draw it wrong and you have to be nice about it."
+    },
+    "fx": {
+     "item": {
+      "w": 3
+     },
+     "line": {
+      "w": 2
+     }
+    }
    }
   },
   "mika": {
@@ -950,7 +1232,8 @@
    "confess2": "ok. thanks 4 not dragging it out. we’re good. 4 real",
    "mem": {
     "loved_look": "that look u posted. yeah. good. that’s all. good",
-    "secret": "hey. thanks 4 the other nite. 4 not telling dex"
+    "secret": "hey. thanks 4 the other nite. 4 not telling dex",
+    "kit": "kit’s free thursday after 6. bring nothing. hit everything"
    },
    "confront0": "hey. u got a problem with me? say it plain",
    "confront1": "ok. respect. we’re good",
@@ -1006,6 +1289,25 @@
       "with": "dex"
      },
      "text": "So you two are official. …Good. Somebody had to take him. He was starting to talk to the amp."
+    },
+    {
+     "if": {
+      "saw": [
+       "founders_dinner"
+      ],
+      "flag": [
+       "dex_told_him"
+      ]
+     },
+     "text": "Dex came to practice on time. Early. He hummed. I checked him for a fever."
+    },
+    {
+     "if": {
+      "flag": [
+       "queen@{g}"
+      ]
+     },
+     "text": "Queen of snow. Cool. What’s the pay like?"
     }
    ],
    "fit": {
@@ -1045,6 +1347,26 @@
      "radio",
      "he’s on the air at 3am every night. he plays our demo & never makes a thing of it"
     ]
+   },
+   "wear": {
+    "item": {
+     "F_SHOE_03": "[laugh] Fur boots. Did you skin a couch?",
+     "F_JKT_02": "[smirk] Okay, that jacket’s good. If it goes missing, I was at practice."
+    },
+    "line": {
+     "formal": "[skeptic] A gown. Cool. Can you run in it? That’s my only question about clothes.",
+     "academy": "[bored] You look like you’d give me detention. …I’d go.",
+     "trendy": "[smirk] That’s new. It’s good. I’d ruin it in a day."
+    },
+    "fx": {
+     "item": {
+      "w": 2
+     },
+     "line": {
+      "w": 1,
+      "p": 1
+     }
+    }
    }
   },
   "theo": {
@@ -1096,7 +1418,10 @@
    "mem": {
     "loved_look": "i saw your outfit post. i played three songs in a row that matched it. nobody knew why.",
     "stoodup": "i left the line open the other night. it’s okay. i just noticed the quiet more than usual.",
-    "request": "i still think about the song you asked for that first night."
+    "request": "i still think about the song you asked for that first night.",
+    "song": "2:40 last night. that was yours. i didn’t say who for. somebody called after and asked what it was, though.",
+    "tapeforher": "side a is done. side b is taking longer. it always does. don’t ask.",
+    "goodnight": "i said goodnight to ‘whoever’s still up on maple court.’ that was you. i hope you heard."
    },
    "confront0": "hey. you’ve sounded a little sharp with me lately. is everything alright?",
    "confront1": "thank you. it’s forgotten.",
@@ -1191,7 +1516,11 @@
     "froze": "about the courtyard. i froze. i hate that i froze",
     "calledout": "i left practice at 6 again today. on purpose. it feels illegal",
     "friendzone": "hey, best friend. sunday dinner’s at 6",
-    "truck": "i drove past lot c today just to look at our parking spot. i’m a mess. hi"
+    "truck": "i drove past lot c today just to look at our parking spot. i’m a mess. hi",
+    "wall": "went by the treehouse. somebody’s kid drew a dinosaur next 2 our coast map. i left it. it’s a good dinosaur",
+    "ninehits": "julian hid my movie behind the documentaries. i found it. it’s back on staff picks. this is war",
+    "icelevel": "FOUND THE SECOND CONTROLLER. the b button sticks. u get that one, it’s tradition",
+    "mrblake": "a kid at camp called me mr. blake by accident today. i’ve been smiling 4 like 3 hours"
    },
    "confront0": "hey. did i do something? you’ve been kind of sharp with me and i’d rather you just tell me",
    "confront1": "thank you. seriously. i’m sorry too, for my part. i hate when we’re off",
@@ -1366,6 +1695,38 @@
       ]
      },
      "text": "My mom framed the brochure one. I’m looking off to the side in it. She asked what at. I said a bird."
+    },
+    {
+     "if": {
+      "flag": [
+       "ecru@{g}"
+      ]
+     },
+     "text": "Tiff waved at me today. A normal wave. Not the one for cameras. I waved back so hard I hit a guy."
+    },
+    {
+     "if": {
+      "saw": [
+       "founders_dinner"
+      ]
+     },
+     "text": "Marshall got the Founders’ thing! I clapped so loud at the back, a librarian wrote my name down. Worth it."
+    },
+    {
+     "if": {
+      "flag": [
+       "queen@{g}"
+      ]
+     },
+     "text": "Your Majesty. I’m allowed to say that for one more week. I checked."
+    },
+    {
+     "if": {
+      "flag": [
+       "last_call@{g}"
+      ]
+     },
+     "text": "Cruz said sorry to me. I said it was okay, and he looked like I’d hit him. Was that the wrong answer?"
     }
    ],
    "gift": [
@@ -1417,6 +1778,38 @@
      "music",
      "she made me a list of songs that ‘aren’t furniture’. it’s a good list"
     ]
+   },
+   "wear": {
+    "item": {
+     "F_TOP_04": "[awkward] That’s a really… that top is… I’m going to look at the field. Hi. You look nice. I’m looking at the field.",
+     "E_GOWN_04": "[dreamy] You look like the top of a cake. The good kind. The kind you’re not allowed to touch till after the photos.",
+     "F_GOWN_01": "[startled] Whoa. It’s all the colors. Is it all the colors? I counted six, and then I forgot how to count.",
+     "F_CAPRI_01": "[giggle] Those have ruffles at the BOTTOM. They’re like pants with a party at the end. I love them.",
+     "F_SHOE_01": "[giggle] Jelly shoes! With flowers! You can hear them. I like that I can hear you coming.",
+     "F_SHOE_02": "[giggle] Jelly shoes! With flowers! You can hear them. I like that I can hear you coming.",
+     "E_TOP_04": "[impressed] That’s a crest. Is that our crest? …It’s not our crest. It’s better than our crest.",
+     "F_SKIRT_02": "[dreamy] That skirt moves when you’re not even moving. How’s it doing that?"
+    },
+    "rich": {
+     "1500": "[worried] Cruz told me what that costs. I thought he was kidding. Are you allowed to sit down in it? Do you want my jacket to sit on?"
+    },
+    "line": {
+     "formal": "[overwhelmed] That’s a gown. A real one. I feel like I should’ve rented something. I’m wearing a hoodie with a wolf on it.",
+     "academy": "[smile] You look like picture day. The good picture day, where everybody’s mom was happy.",
+     "trendy": "[impressed] Is that new? It’s really cool. Tiff’s going to ask where you got it. She won’t ask nicely."
+    },
+    "fx": {
+     "item": {
+      "w": 3,
+      "a": 1
+     },
+     "line": {
+      "w": 2
+     },
+     "rich": {
+      "w": 1
+     }
+    }
    }
   },
   "marshall": {
@@ -1478,7 +1871,7 @@
     "carrel": "The wobbly chair has asked after you.",
     "chess": "I’ve been replaying our game. You’re more dangerous than you let on.",
     "spiral": "About the café. Thank you for not being alarmed by me.",
-    "poem": "You kept the poem. I saw it in your bag. I’ve decided to be flattered.",
+    "poem": "I wrote one without a rhyme. It’s four lines. It’s about someone asking for the weather. You may not see it yet.",
     "laughed": "About the poem. I’d rather we didn’t discuss it yet.",
     "friendzone": "Hello, friend. Thursday. The chess table.",
     "walk": "I took the long way round the courtyard today. Alone. It’s not the same."
@@ -1630,6 +2023,46 @@
       ]
      },
      "text": "Miss Tanaka’s eyes occupy roughly a third of her face. I’ve decided it isn’t my place to raise it."
+    },
+    {
+     "if": {
+      "saw": [
+       "founders_dinner"
+      ]
+     },
+     "text": "The medal’s in a drawer. I’ve decided achievements are like chess clocks: you’re only meant to glance at them."
+    },
+    {
+     "if": {
+      "flag": [
+       "queen@{g}"
+      ]
+     },
+     "text": "I’m told you were crowned. I’d like it noted that I voted, which I don’t do lightly. Or, usually, at all."
+    },
+    {
+     "if": {
+      "flag": [
+       "whispers_kind"
+      ]
+     },
+     "text": "That page has started posting compliments. I distrust it enormously. I’ve also checked it twice today."
+    },
+    {
+     "if": {
+      "flag": [
+       "whispers_owed@{g}"
+      ]
+     },
+     "text": "I heard you know who runs that page, and kept the leverage. I said it didn’t sound like you. I’d like to have been right."
+    },
+    {
+     "if": {
+      "flag": [
+       "tiff_taught@{g}"
+      ]
+     },
+     "text": "There’s a needle mark on your thumb. Either you’ve taken up sewing or duelling. I’d support both."
     }
    ],
    "gift": [
@@ -1686,6 +2119,49 @@
      "mixtapes",
      "He gave me a tape once, labelled ‘for thinking’. I use it exactly as directed."
     ]
+   },
+   "wear": {
+    "set": {
+     "Argyle Honors": "[surprised] The argyle. With the beret. That’s… a complete thought. Most people dress in fragments.",
+     "Crest & Bow": "[shy] A crest, a bow and loafers. You look like the portrait of someone a reading room is named after. I’d study in you. In it. In the room.",
+     "Gingham Study": "[fond] Gingham, properly belted. My grandmother had a rule: never trust anyone whose collar isn’t doing its job. Yours is employed."
+    },
+    "item": {
+     "E_HAT_01": "[wry] A beret. I’ve read several essays on what that signals, and I still just think it looks nice.",
+     "E_SHOE_05": "[think] Penny loafers. There’s meant to be an actual penny in them, for a phone call home. I’ve always liked a shoe with a contingency.",
+     "E_TOP_02": "[soft] Argyle is a tartan from Argyll, technically. I wasn’t going to mention it. I’ve mentioned it. It suits you.",
+     "E_GOWN_03": "[overwhelmed] You appear to be wearing a garden. I had a sentence about Botticelli. It’s left the building."
+    },
+    "rich": {
+     "1500": "[think] Dexter tells me what you’re wearing cost more than his amplifier. I said it’s the first sensible thing anyone’s spent money on all term."
+    },
+    "line": {
+     "academy": "[soft] You’ve dressed like someone who takes notes. I find that I trust it. That isn’t rational. I’m aware.",
+     "formal": "[shy] That’s a gown. Forgive me, I’m recalibrating. I had you filed under “person I argue with,” and the file’s on fire.",
+     "trendy": "[wry] I’m told that’s fashionable. I can’t verify it. You look pleased with it, which I can."
+    },
+    "fx": {
+     "set": {
+      "t": 3,
+      "w": 4,
+      "a": 2,
+      "p": 2
+     },
+     "line.academy": {
+      "t": 2,
+      "w": 3
+     },
+     "item": {
+      "w": 2,
+      "t": 1
+     },
+     "line": {
+      "w": 1
+     },
+     "rich": {
+      "w": 1
+     }
+    }
    }
   },
   "coco": {

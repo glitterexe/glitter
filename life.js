@@ -69,7 +69,7 @@ const md=World.P[n].moods?.[W.npc[n].mood]?.text;if(md&&World.stage(g,n)>1)mk('s
 }let day=-1;for(const m of c.log){if((m.t/4|0)!==day){day=m.t/4|0;mk('div','day',World.date(m.t).text,log)}if(m.note)mk('div','day news',m.text,log);else mk('div','say'+(m.by===g?' me':'')+(m.auto?' auto':''),(m.auto?'☾ away: ':'')+m.text,log)}if(!c.log.length)mk('div','day','No messages yet.',log);
 const plan=World.plan(g,n),r=mk('div','answers',0,page);if(plan)return void mk('button','on',plan.scene?'It’s time. Go to '+World.spots[plan.place].name+' ✧':'Join: '+plan.title+' ✧',r,()=>{if(plan.scene)return this.ready(plan);World.join(g,plan);render()});
 const next=W.cal.find(e=>e.g===g&&e.who===n&&e.state==='yes'&&e.t>W.t);if(next)mk('p','tell','✧ Plan: '+next.title+' · '+this.when(next.t)+'. It’s in your Calendar. Pass time until then and a button to go shows up right here.',page);
-if(c.conv){for(const o of World.choices(g,n))mk('button',0,o.text,r,()=>{World.choose(g,n,o);render()});return}
+if(c.conv){for(const o of World.choices(g,n))mk('button',o.if?.know?'knew':0,o.text,r,()=>{World.choose(g,n,o);render()});return}
 if(n==='pixie')mk('button','on','Ask Pixie how something works ✧',mk('div','chips',0,page),()=>this.open('room',['help']));if(pal)return void mk('p','hint','She’ll text when something happens. Or find her in the living room: check Today in My place.',page);if(!W.me[g].friends.includes(n))return void mk('p','hint','Add '+World.first(n)+' as a friend to message them.',page);
 const T=World.topics(g,n),open=this.pick&&T.find(t=>t[0]===this.pick);r.className='chips';
 if(open){mk('button',0,'‹',r,()=>{this.pick=null;render()}).setAttribute('aria-label','Back');for(const[a,label]of open[2])mk('button',0,label,r,()=>{this.pick=null;World.speak(g,n,open[0],a);render()})}
@@ -163,14 +163,14 @@ if(!sc.re&&!World.alt&&sc.echo)mk('button','later skip','Skip ▸▸',f,e=>{e.st
 const t=mk('div','talk',0,f);
 const face=l&&l[0]&&this.mug(l[0],l[3]);if(face){face.classList.add('bust');if(this.by!==l[0])face.classList.add('pop');t.append(face)}this.by=l&&l[0];t.classList.toggle('asking',O.length>0);const box=mk('div','box',0,t);const w=mk('div','w',0,box);if(sc.said&&!sc.i)mk('p','old','You: '+sc.said,w);
 if(l){if(l[0]){const h=mk('p','by',0,w);mk('b',0,World.first(l[0]),h);if(l[2])mk('i',0,' '+l[2],h)}mk('p',l[0]?'now':'now tell',l[1],w)}
-if(O.length){const r=mk('div','opts',0,t);for(const o of O)mk('button',0,o.text,r,e=>{e.stopPropagation();this.next(o)})}else{mk('span','go','▸',box);f.onclick=()=>this.next()}},
+if(O.length){const r=mk('div','opts',0,t);for(const o of O)mk('button',o.if?.know?'knew':0,o.text,r,e=>{e.stopPropagation();this.next(o)})}else{mk('span','go','▸',box);f.onclick=()=>this.next()}},
 // Their portrait for this line, cut out of its background (faces in people.json; made by bust_art.py). In a scene that matters it stands on top of the words.
 mug(n,face){const F=World.P[n]?.faces;if(!F)return null;const i=Math.max(0,F.list.indexOf(face)),c=F.across,r=Math.ceil(F.list.length/c),e=document.createElement('span');e.className='mug';e.style.background=`url(people/${n}/faces.webp) ${i%c/(c-1)*100}% ${(i/c|0)/(r-1||1)*100}%/${c*100}% ${r*100}%`;return e},
 // One line at a time, with the two before it still in sight; at the end of a node, her choices.
 scene(g,page){const sc=World.W.scene,mk=this.mk,O=World.options(),box=mk('section','card vn',0,page),next=()=>this.next();if(size==='up')resize('mid');
 if(sc.said&&!sc.i)mk('p','old','You: '+sc.said,box);for(const l of sc.lines.slice(Math.max(0,sc.i-2),sc.i))mk('p','old',(l[0]?World.first(l[0])+': ':'')+l[1],box);
 const l=sc.lines[sc.i];if(l){if(l[0]){const h=mk('p','by',0,box);mk('b',0,World.first(l[0]),h);if(l[2])mk('i',0,' '+l[2],h)}const t=mk('div','said',0,box),m=l[0]&&this.mug(l[0],l[3]);if(m)t.append(m);mk('p',l[0]?'now':'now tell',l[1],t)}
-if(O.length){const r=mk('div','answers',0,page);for(const o of O)mk('button',0,o.text,r,()=>this.next(o))}else{box.onclick=next;mk('button','on','Next ▸',mk('div','chips',0,page),next)}},
+if(O.length){const r=mk('div','answers',0,page);for(const o of O)mk('button',o.if?.know?'knew':0,o.text,r,()=>this.next(o))}else{box.onclick=next;mk('button','on','Next ▸',mk('div','chips',0,page),next)}},
 // ---- calendar: the clock, plans, what repeats, and what is still to come
 cal(g,page){const W=World.W,mk=this.mk,d=World.date(),c=mk('section','card',0,page),s=mk('div','chips',0,(mk('h3',0,d.text+', '+d.y,c),c)),wd=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 World.calendar.slots.forEach((n,i)=>mk('span','slot'+(i===World.slot?' on':''),World.calendar.marks[i]+' '+n,s));
