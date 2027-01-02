@@ -23,7 +23,7 @@ function turn(g){look=-1;Vibe.aim();Life.prep=null;World.alt=null;who=S.who=g;Wo
 // Where an item goes in an outfit: its rack, or its own place there (leg warmers go with socks, a necklace with earrings).
 // One piece in several colours: the others name the first one in `colorOf`, and each has its `swatch`. They share a tile, and buying one brings them all.
 const base=id=>ITEM[id].colorOf||id,colors=id=>Object.keys(ITEM).filter(i=>base(i)===base(id)),shade=(id,on)=>colors(id).find(i=>on.includes(i))||id;
-function dots(id,b,pick){const L=colors(id);if(L.length<2)return;const r=App.make('span','',b);r.className='dots';for(const i of L){const d=App.make('span','',r);d.style.backgroundColor=ITEM[i].swatch;d.className=i===id?'on':'';d.setAttribute('role','button');d.setAttribute('aria-label',ITEM[i].label);d.onclick=e=>{e.stopPropagation();pick(i)}}}
+function dots(id,b,pick){const L=colors(id);if(L.length<2)return;const r=App.make('span','',b);r.className='hues';for(const i of L){const d=App.make('span','',r);d.style.backgroundColor=ITEM[i].swatch;d.className=i===id?'on':'';d.setAttribute('role','button');d.setAttribute('aria-label',ITEM[i].label);d.onclick=e=>{e.stopPropagation();pick(i)}}}
 const place=(c,id)=>{const s=ITEM[id].layering.slot;return RACK[c]?.places?.includes(s)?s:c};
 const wear=(c,id)=>change(put(S.fits[who],c,id));
 // The outfit with one piece put on, or taken off if it was on already.
