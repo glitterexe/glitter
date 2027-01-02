@@ -8,7 +8,7 @@ else{const p=W.feed.find(p=>p.id===this.view[1]);p?this.card(p,page):mk('p',0,'T
 feed(g,page){const W=World.W,me=W.me[g],mk=this.mk,row=mk('div','row',0,page),inp=mk('input',0,0,row);inp.placeholder='What’s up, '+World.first(g)+'?';inp.maxLength=140;inp.setAttribute('aria-label','Your status');
 mk('button',0,'Post',row,()=>{const t=inp.value.trim();if(t){World.share(g,t);render()}});if(World.entry(g))this.contest(g,page);mk('button','on','Post my outfit ✧',row,()=>{if(World.entry(g)&&World.compete(g))return render();World.share(g,inp.value.trim()||'outfit of the day ✧',S.fits[g]);render()});
 const sw=mk('div','chips',0,page);mk('button',this.all?'on':'','Everyone',sw,()=>{this.all=true;render()});mk('button',this.all?'':'on','Friends',sw,()=>{this.all=false;render()});
-const L=W.feed.filter(p=>this.all||p.by===g||me.friends.includes(p.by)).slice(-30).reverse();for(const p of L)this.card(p,page);if(!L.length)mk('p',0,'Nothing here yet. Pass some time and see who posts ✧',page)},
+const L=W.feed.filter(p=>(World.fresh(p.t)||p.battle&&!p.battle.vs[g])&&(this.all||p.by===g||me.friends.includes(p.by))).slice(-30).reverse();for(const p of L)this.card(p,page);if(!L.length)mk('p',0,'Nothing here yet. Pass some time and see who posts ✧',page)},
 // The GLOSS challenge, at the top of the feed until she has entered.
 contest(g,page){const mk=this.mk,G=World.gloss,c=mk('section','card',0,page),t={event:G.dress},goal=this.glossGoal();mk('h3',0,G.name+' ✧',c);mk('p',0,G.text,c);const n=this.stars(S.fits[g],t,c),r=mk('div','chips',0,c),
 b=mk('button','on','Enter this outfit ✧',r,()=>{const p=World.compete(g);if(p)this.open('web',['post',p.id])});b.disabled=!n;mk('button',n?'':'on',n?'Change outfit':'Get dressed ▸',r,()=>this.dress(goal))},
@@ -26,12 +26,13 @@ else if(p.pic&&World.P[p.by]){const im=mk('img',0,0,mk('div','photo',0,body));im
 const tx=mk('div','text',0,body);mk('p',0,p.text,tx);mk('button','like'+(p.likes.includes(g)?' on':''),'♥ '+World.hearts(p),tx,()=>{World.heart(g,p);render()}).setAttribute('aria-label','Like, '+World.hearts(p)+' so far');
 if(p.battle)this.duel(g,p,tx);else if(p.by===g&&p.fit&&p.stars!=null)mk('p','stars',Vibe.stars(p.stars)+' '+World.says(p.fit),tx);
 // Under her own post she can answer each person's comment once.
-p.com.forEach((m,i)=>{const l=mk('p','com'+(m.to?' re':''),0,tx);mk('b',0,World.first(m.by)+': ',l);l.append(m.text);if(!World.answerable(g,p,m))return;
-if(this.re!==p.id+'.'+i)return void mk('button','mini','Reply',l,()=>{this.re=p.id+'.'+i;render()});
-const row=mk('div','reply',0,tx),inp=mk('input',0,0,row);inp.placeholder='Answer '+World.first(m.by)+'… then pick how you mean it';inp.maxLength=120;inp.setAttribute('aria-label','Your reply');
-for(const t of World.tonesFor(g,m.by))mk('button',0,World.tones[t].label,row,()=>{this.re=null;World.back(g,p,m,t,inp.value.trim());render()})});
+// Answers sit under the comment they answer, one step in; an answer to an answer names who it is for.
+const T=World.threads(p),talk=T.length&&mk('div','talks',0,c);for(const[m,d,i]of T){const l=mk('div','com'+(d?' re':'')+(m.by===g?' mine':''),0,talk),f=this.face(m.by,40),t=(l.append(f),mk('div','t',0,l));mk('b',0,World.first(m.by),t);const w=mk('p',0,0,t);if(d>1)mk('i',0,'@'+World.first(m.to)+' ',w);w.append(m.text);if(!World.answerable(g,p,m))continue;
+if(this.re!==p.id+'.'+i){mk('button','mini','Reply',t,()=>{this.re=p.id+'.'+i;render()});continue}
+const row=mk('div','reply',0,t),inp=mk('input',0,0,row);inp.placeholder='Answer '+World.first(m.by)+'… then pick how you mean it';inp.maxLength=120;inp.setAttribute('aria-label','Your reply');
+for(const t of World.tonesFor(g,m.by))mk('button',0,World.tones[t].label,row,()=>{this.re=null;World.back(g,p,m,t,inp.value.trim());render()})}
 // The box to comment opens when she wants it, so the feed stays easy to read.
-if(p.by!==g&&!(p.said||[]).includes(g)){if(this.cm!==p.id)return void mk('button','like','💬 Comment',tx,()=>{this.cm=p.id;render()});const row=mk('div','reply',0,tx),inp=mk('input',0,0,row);inp.placeholder='Say something… then pick how you mean it';inp.maxLength=120;inp.setAttribute('aria-label','Your comment');
+if(p.by!==g&&!(p.said||[]).includes(g)){if(this.cm!==p.id)return void mk('button','like','💬 Comment',tx,()=>{this.cm=p.id;render()});const row=mk('div','reply',0,c),inp=mk('input',0,0,row);inp.placeholder='Say something… then pick how you mean it';inp.maxLength=120;inp.setAttribute('aria-label','Your comment');
 for(const t of World.tonesFor(g,p.by))mk('button',0,World.tones[t].label,row,()=>{World.remark(g,p,t,inp.value.trim());render()})}},
 // A page: hers (with everything she can change) or someone else's (with what she has found out so far).
 who(id,page){const W=World.W,g=who,mk=this.mk,girl=!!DOLLS[id],p=World.P[id],me=W.me[id],mine=id===g,r=!girl&&W.rel[g][id],my=W.me[g],c=mk('section','card',0,page),hd=mk('div','top',0,c);if(r)World.visit(g,id);
@@ -81,6 +82,6 @@ alerts(g,page){const W=World.W,me=W.me[g],mk=this.mk,N=W.notes.filter(n=>n.g===g
 for(const id of me.reqs){const c=mk('section','card',0,page);mk('p',0,World.name(id)+' wants to be your friend.',c);const r=mk('div','chips',0,c);
 mk('button','on','Accept ♡',r,()=>{World.befriend(g,id);render()});mk('button',0,'See page',r,()=>this.open('web',['who',id]));mk('button',0,'Not now',r,()=>{me.reqs=me.reqs.filter(x=>x!==id);render()})}
 const SIGN={post:'💬',who:'♡',room:'✓',out:'✧',cal:'🗓'},day=t=>{const d=World.day-(t>>2);return d<1?'Today':d<2?'Yesterday':'Earlier'};let last;
-if(N.some(n=>n.new))mk('button','mini','Mark all read',mk('div','chips',0,page),()=>{for(const n of N)n.new=0;render()});
-for(const n of N){if(day(n.t)!==last)mk('h3','when',last=day(n.t),page);const b=mk('button','line alert'+(n.new?' on':''),0,page,()=>this.go(n)),t=(mk('i',0,SIGN[n.go?.[0]]||'✧',b),mk('span','t',0,b));mk('b',0,n.text+(n.n>1?' ×'+n.n:''),t);mk('small',0,this.when(n.t),t)}
+if(N.length)mk('button','mini','Clear all',mk('div','chips',0,page),()=>{W.notes=W.notes.filter(n=>!N.includes(n));render()});
+for(const n of N){if(day(n.t)!==last)mk('h3','when',last=day(n.t),page);const b=mk('button','line alert'+(n.new?' on':''),0,page,()=>this.go(n)),t=(mk('i',0,SIGN[n.go?.[0]]||'✧',b),mk('span','t',0,b));mk('b',0,n.text.replace(/^[✓✧✎] /,'')+(n.n>1?' ×'+n.n:''),t);mk('small',0,this.when(n.t),t)}
 if(!N.length&&!me.reqs.length)mk('p',0,'Nothing new yet. Post something, or pass some time ✧',page);for(const n of N)n.new=0}});

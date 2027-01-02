@@ -47,13 +47,7 @@
    ]
   ]
  },
- "keep": {
-  "feed": 120,
-  "chat": 60,
-  "notes": 40,
-  "events": 3,
-  "room": 40
- },
+ "keep": {"feed": 120, "chat": 60, "notes": 40, "events": 3, "room": 40, "days": 2, "own": 3},
  "stages": [
   15,
   40,

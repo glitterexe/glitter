@@ -13,6 +13,18 @@ last(by){return[...this.W.feed].reverse().find(p=>p.by===by)},
 comment(p,by,text){p.com.push({by,text,t:this.W.t});if(this.girls.includes(p.by)&&by!==p.by)this.note(p.by,this.first(by)+' commented on your post',['post',p.id])},
 note(g,text,go){const N=this.W.notes,same=N.find(n=>n.new&&n.g===g&&n.text===text);if(same){same.n=(same.n||1)+1;same.t=this.W.t;same.go=go;return}N.push({g,text,go,t:this.W.t,new:1});if(N.length>this.keep.notes)N.shift()},
 unread(g,chat){return this.W.notes.filter(n=>n.new&&n.g===g&&(n.go?.[0]==='chat')===chat).length},
+// ---- tidying up, whenever time moves. Posts and alerts last today and yesterday (keep.days in world.json). Older ones go, except what a page still shows: each girl's last few posts, everybody else's latest, and the newest style battle.
+// A rumor that has been posted stays known (W.rumors), so it is not posted again.
+fresh(t){return this.day-(t>>2)<this.keep.days},
+tidy(){const W=this.W,left={},R=W.rumors??=[];let duel=0;W.feed=W.feed.reverse().filter(p=>{const n=left[p.by]=(left[p.by]??(this.girls.includes(p.by)?this.keep.own:1))-1,battle=p.battle&&!duel++;if(this.fresh(p.t)||n>=0||battle)return true;if(/^(overheard|heard at the door)/.test(p.text))R.push(p.text);return false}).reverse();R.splice(0,R.length-30);
+W.notes=W.notes.filter(n=>this.alive(n));W.room=W.room.filter(m=>this.fresh(m.t)||m.t<0)},
+// An alert is over when what it points at is gone or has been dealt with. One she has seen goes the next day; a message she has not read stays.
+alive(n){const W=this.W,[k,a]=n.go||[],me=W.me[n.g];if(k==='chat'&&n.new)return true;
+if(k==='post'&&!W.feed.some(p=>p.id===a)||/wants to be friends$/.test(n.text)&&!me.reqs.some(x=>n.text.startsWith(this.first(x)+' '))||k==='cal'&&!W.cal.some(e=>e.g===n.g&&e.state==='asked'&&n.text.endsWith(e.title))||/^It’s time/.test(n.text)&&n.t<W.t)return false;
+return n.new?this.fresh(n.t):this.day===n.t>>2},
+// The comments under a post as threads: each answer under the one it answers ([comment, how deep, its place in p.com]). at = that one's place; for answers without it, the last thing the other person said there, to her first.
+threads(p){const C=p.com,kids=C.map(()=>[]),top=[],out=[];C.forEach((m,i)=>{let j=m.at??-1;if(m.to&&m.at==null){const was=f=>C.findLastIndex((c,k)=>k<i&&c.by===m.to&&f(c));j=was(c=>c.to===m.by||!c.to&&p.by===m.by);if(j<0)j=was(()=>true)}(j>=0&&j<i?kids[j]:top).push(i)});
+const walk=(i,d)=>{out.push([C[i],d,i]);for(const k of kids[i])walk(k,d+1)};for(const i of top)walk(i,0);return out},
 // What she does there.
 share(g,text,fit){const me=this.W.me[g];if(!fit)return this.post(g,text);this.did(g,'look');me.shared=(me.shared|0)+1;const stars=this.level(fit,{vibe:this.top(fit)});
 if(me.posted!==this.day){me.posted=this.day;this.grow(g,this.pop.stars[stars]+(this.top(fit)===this.trend.vibe?this.pop.trend:0))}const p=this.post(g,text,{fit:copy(fit),bg:room(g).bg,stars});if(me.envied!==this.day&&this.W.flags['gloss_in@'+g]!=null&&this.top(fit)===this.trend.vibe){me.envied=this.day;this.envy(p,this.posts.gloss.trend)}return p},
@@ -33,7 +45,7 @@ heart(g,p){if(p.likes.includes(g))return;p.likes.push(g);if(this.P[p.by])this.bu
 // The first comment of the day to someone is the one that lands.
 remark(g,p,tone,text){this.did(g,'nice',2);text=text||'';tone=this.hear(tone,text);this.comment(p,g,text||this.pick(this.say[tone]));(p.said??=[]).push(g);if(this.P[p.by]){this.land(g,p,p.by,tone,text);this.guard(g,p)}},
 // She answers someone under a post: each comment once, a few rounds at most.
-back(g,p,m,tone,text){m.re=1;text=text||'';tone=this.hear(tone,text);p.com.push({by:g,to:m.by,text:text||this.pick(this.say[tone]),t:this.W.t});this.land(g,p,m.by,tone,text)},
+back(g,p,m,tone,text){m.re=1;text=text||'';tone=this.hear(tone,text);p.com.push({by:g,to:m.by,at:p.com.indexOf(m),text:text||this.pick(this.say[tone]),t:this.W.t});this.land(g,p,m.by,tone,text)},
 answerable(g,p,m){return!!this.P[m.by]&&!this.P[m.by].page&&!m.re&&(m.to===g||p.by===g&&!m.to)&&p.com.filter(c=>c.by===g).length<4},
 // How she can answer them: sorry is there once there is something to be sorry for.
 tonesFor(g,n){const r=this.W.rel[g][n];return[...this.commentTones,...(r&&(r.d>=5||r.mem.hurt!=null)?['sorry']:[])]},

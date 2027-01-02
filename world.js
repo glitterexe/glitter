@@ -27,7 +27,7 @@ W.seen??=Object.keys(W.done).reduce((o,k)=>{const[,i,x]=/^scene:(.+)@(.+)$/.exec
 for(const x of girls)if(W.done['welcome@'+x]!=null&&W.flags['old_start@'+x]==null&&W.flags['gloss_on@'+x]==null){for(const k of['old_start','gloss_on','gloss_in'])W.flags[k+'@'+x]=W.t;if(!W.me[x].ch)for(const k of['cruz','gloss','pizza','crowd'])W.me[x].goals[k]=W.t}
 // before 4.0 the first trend was announced twice: this week's post says this week's trend
 const ad=[...W.feed].reverse().find(p=>p.by==='gloss'&&/trend/.test(p.text)&&p.text.includes('post ur look'));if(ad&&this.weekOf(ad.t)===this.week)ad.text=this.trend.text;
-W.at??={};W.queue??=[];W.kept??={};
+W.at??={};W.queue??=[];W.kept??={};this.tidy();
 // a memory whose scene she already lived through in an older version goes in her scrapbook now
 for(const x of girls){W.kept[x]??={};for(const i in this.mems){const t=W.done['scene:'+this.mems[i].saw+'@'+x];if(t!=null)W.kept[x][i]??=t}}if(!W.live){W.live=1;this.now(g)}if(!W.out){W.out=1;this.wake();this.roam()}this.crowd();
 // saves from when each girl had her own story: the one who got furthest leads it
@@ -174,7 +174,7 @@ else if(k==='bond'){const b=this.bond(w(v[0]),w(v[1]));this.bump(b,v[2]);this.bu
 else if(k==='set')Object.assign(W.npc[w(v[0])],v[1]);
 else if(k==='flag')W.flags[T(v)]=W.t;else if(k==='unflag')delete W.flags[T(v)];
 else if(k==='trend')x.post=this.post('gloss',this.trend.text);
-else if(k==='word'){const ok=W.flags.whispers_on!=null&&W.flags.whispers_end==null,L=(g?this.gossip(g,W.flags.whispers_kind!=null):[]).filter(q=>!W.feed.some(p=>p.text.includes(q.text)));if(L.length){x.post=this.post(ok?'whispers':'cruz',(ok?'overheard: ':'heard at the door last nite: ')+this.pick(L).text);this.note(g,(ok?'westbrook_whispers':'Cruz')+' posted about you…',['post',x.post.id])}}
+else if(k==='word'){const ok=W.flags.whispers_on!=null&&W.flags.whispers_end==null,L=(g?this.gossip(g,W.flags.whispers_kind!=null):[]).filter(q=>!W.feed.some(p=>p.text.includes(q.text))&&!W.rumors?.some(t=>t.includes(q.text)));if(L.length){x.post=this.post(ok?'whispers':'cruz',(ok?'overheard: ':'heard at the door last nite: ')+this.pick(L).text);this.note(g,(ok?'westbrook_whispers':'Cruz')+' posted about you…',['post',x.post.id])}}
 else if(k==='fitcheck'){if(W.battles!==false)x.post=this.fitcheck()}
 else if(k==='mood')W.npc[w(v[0])].mood=v[1];
 else if(!g)continue;   // the rest is about the girl who is playing
@@ -192,7 +192,7 @@ else if(k==='request'){if(!W.me[g].friends.includes(w(v))&&!W.me[g].reqs.include
 else if(k==='unfriend'){const me=W.me[g];if(me.friends.includes(w(v))){me.friends=me.friends.filter(q=>q!==w(v));this.note(g,this.first(w(v))+' removed you from their friends',['who',w(v)])}}
 else if(k==='love'){W.me[g].love=w(v);W.me[g].status='Taken ♡ '+this.first(w(v));W.npc[w(v)].status='Taken ♡ '+this.first(g);this.bump(W.rel[g][w(v)],{a:10,t:5})}}}},
 // ---- time. Nothing moves until she passes time or sleeps; then everyone who is online lives a little.
-pass(g){this.W.t++;this.now(g)},
+pass(g){this.W.t++;this.now(g);this.tidy()},
 // ---- her best friends: the two girls she is not playing. Scripts call them $a and $b and give them lines by name (@key = their own words in talk.json), so one script serves all three.
 // They wear what she last dressed them in (dressed), comment on what she posts, and come over (scenes of kind bestie, at home).
 pal(g){const o=this.girls.filter(x=>x!==g);return n=>n==='$a'?o[0]:n==='$b'?o[1]:n},
