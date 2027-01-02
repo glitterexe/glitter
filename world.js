@@ -81,7 +81,8 @@ follow(g,l){const W=this.W;if(W.scene)return;if(l.next)this.sleep(g);while(this.
 earn(n){const W=this.W;if(!n)return;W.gems+=n;W.gained=(W.gained||0)+n},
 spend(n){if(this.W.gems<n)return false;this.W.gems-=n;return true},
 locked(id){return!!ITEM[id].gems&&!this.W.owned.includes(base(id))},
-own(id){if(this.locked(id)&&this.spend(ITEM[id].gems))this.W.owned.push(base(id));return!this.locked(id)},
+cost:L=>[...new Set(L.map(base))].reduce((n,i)=>n+ITEM[i].gems,0),
+own(id){if(this.locked(id)&&this.spend(ITEM[base(id)].gems))this.W.owned.push(base(id));return!this.locked(id)},
 buy(g,k){const B=this.W.me[g].bag;if(!this.spend(this.gifts[k].price))return false;B[k]=(B[k]||0)+1;return true},
 // How a present goes down: what they love, what falls flat, otherwise whether it suits an interest. The same thing twice is worth half. One a day counts.
 give(g,n,k){const me=this.W.me[g],r=this.W.rel[g][n],p=this.P[n],G=this.gifts[k],L=this.lines[n]?.gift,had=(r.gifts??=[]).includes(k),h=p.gifts?.love.includes(k)?2:p.gifts?.no.includes(k)?0:p.interests.some(i=>G.fits.includes(i.id))?2:1,x=(had||r.said.given===this.day)?.4:1;
@@ -220,7 +221,7 @@ for(const n of this.ids)if(!this.P[n].romance||this.P[n].hears)W.rel[b][n].f=Mat
 const M=this.musts(b);for(const e of W.cal)if(e.g===a&&M.some(q=>q.plan===e.scene&&e.scene))e.g=b;for(const q of W.queue)if(q.g===a&&q.do.some(o=>o.flag||o.unflag))q.g=b;
 for(const n in W.chats[a]){const c=W.chats[a][n],id=c.conv?.id;if(id&&!W.chats[b][n].conv&&(id==='lake_gate'||M.some(q=>q.chat===n&&B.goals[q.id]==null))){c.conv=null;this.begin(b,n,id)}}
 for(const e of this.sem.entries)if(!B.diary.some(x=>x[1]===e.id)&&this.test(e.if,{g:b}))B.diary.push([W.t,e.id])},
-sleep(g){do this.pass(g);while(this.slot)},
+sleep(g){const r=this.perks(S.fits[g]).rest;do this.pass(g);while(this.slot);this.earn(r)},
 now(g){const W=this.W,we=[0,6].includes(this.date().wd);W.on=this.ids.filter(n=>this.rnd()<(this.P[n].online[this.slot]??0)*(we?1.15:1));this.crowd();if(!this.slot)this.wake();this.roam();
 for(const n of W.on){if(this.rnd()<(this.P[n].chatty??.4))this.update(n);this.browse(n)}this.mingle();
 if(!this.slot){this.relax();this.rank(g);if(W.t){this.earn(this.gems.day);this.grow(g,W.me[g].friends.length*this.pop.day);this.cool(g)}}this.ripe();this.happen(g);this.cheer(g);this.journal(g);this.answer();this.due();for(const x of this.girls)W.me[x].views+=this.rnd()*(W.me[x].friends.length+1)/2|0},

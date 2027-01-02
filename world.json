@@ -1072,33 +1072,26 @@
   "gems": [
    50,
    90
-  ],
-  "text": "Cuts, colors and styles you can’t do in a bathroom mirror."
- },
- "beautyshop": {
-  "gems": [
-   25,
-   60
-  ],
-  "text": "Lip kits, palettes and lashes for the Beauty Bar."
+  ]
  },
  "ranges": {
   "formal": {
-   "name": "Gowns & formal",
+   "name": "Gowns & jewels",
    "for": [
     "formal",
     "party"
    ],
    "gems": [
-    250,
-    1200
+    150,
+    1400
    ],
    "text": "Gowns, the snow cape and the jewels that go with them. One of a kind, and the Snow Ball will notice.",
    "perk": {
     "star": 1,
     "fans": 20,
     "win": 12,
-    "warm": 2
+    "warm": 2,
+    "tip": 10
    }
   },
   "academy": {
@@ -1116,7 +1109,8 @@
    "perk": {
     "fans": 6,
     "win": 5,
-    "respect": 1
+    "respect": 1,
+    "trust": 2
    }
   },
   "trendy": {
@@ -1135,7 +1129,8 @@
    "perk": {
     "fans": 10,
     "win": 4,
-    "warm": 1
+    "warm": 1,
+    "tip": 4
    }
   },
   "pajamas": {
@@ -1145,24 +1140,15 @@
     "cozy"
    ],
    "gems": [
-    30,
-    60
+    60,
+    180
    ],
-   "text": "For nights in, sleepovers and answering the door at noon."
-  },
-  "couture": {
-   "name": "Couture",
-   "for": [
-    "formal",
-    "party",
-    "club",
-    "date"
-   ],
-   "gems": [
-    1000,
-    1500
-   ],
-   "text": "One of each, ever. Full of cues, and worth saving up for."
+   "text": "For nights in, sleepovers and answering the door at noon.",
+   "perk": {
+    "rest": 5,
+    "trust": 2,
+    "fans": 4
+   }
   }
  },
  "stars": [
@@ -1818,7 +1804,7 @@
   {
    "q": "How does the shop work?",
    "face": "adoring",
-   "a": "tap a piece 2 try it on. look in the mirror. twirl. if u leave w/out buying it goes back on the rack (the door beeps). stuff u buy does things free stuff can’t: gowns get u +1 star at fancy things & more followers, & a whole preppy set is worth more than its parts",
+   "a": "the galleria!! go 2 my place › shops. gowns, jewels, trendy, preppy & pajamas all have their own lil store now. tap anything 2 try it on, tap the ✕ on what ur already wearing 2 take it off. nothing costs u till u hit buy. ur gems r always in the corner of ur pic",
    "go": [
     "room",
     "shop"
@@ -1894,6 +1880,124 @@
     "win": 6,
     "respect": 1
    }
+  },
+  {
+   "name": "Rosy Starlace",
+   "of": [
+    "G_TOP_01",
+    "G_SHORTS_01",
+    "G_JKT_01"
+   ],
+   "perk": {
+    "star": 1,
+    "fans": 10,
+    "rest": 5
+   }
+  },
+  {
+   "name": "Brocade Garden",
+   "of": [
+    "G_TOP_02",
+    "G_SKIRT_01"
+   ],
+   "perk": {
+    "fans": 15,
+    "win": 6,
+    "warm": 1
+   }
   }
- ]
+ ],
+ "mall": {
+  "name": "The Galleria",
+  "fresh": "Set G",
+  "hello": [
+   "Smells like pretzels and new shoes. Try on anything you like, it’s free to look.",
+   "Somebody’s playing the good song by the fountain. Everything you try stays in the mirror until you buy it.",
+   "The escalator’s broken, so it’s stairs. They’ve never looked better."
+  ],
+  "stores": [
+   {
+    "id": "gowns",
+    "name": "The Ballroom",
+    "icon": "👗",
+    "lines": [
+     "formal"
+    ],
+    "cats": [
+     "Dresses",
+     "Jackets",
+     "Tops"
+    ],
+    "text": "One of each, ever. Save up. The Snow Ball will notice, and so will everyone at it."
+   },
+   {
+    "id": "jewels",
+    "name": "The Jewel Box",
+    "icon": "💍",
+    "lines": [
+     "formal"
+    ],
+    "cats": [
+     "Jewelry"
+    ],
+    "text": "Under glass, on velvet. The lady at the counter lets you hold them if you breathe carefully."
+   },
+   {
+    "id": "trendy",
+    "name": "GLOSS Picks",
+    "icon": "✨",
+    "lines": [
+     "trendy"
+    ],
+    "text": "What the magazine will be writing about next week. Corsets, halters, capris and jelly wedges."
+   },
+   {
+    "id": "academy",
+    "name": "The Study",
+    "icon": "🎀",
+    "lines": [
+     "academy"
+    ],
+    "text": "For girls who do the reading. Mix the pieces, or wear a full set for more."
+   },
+   {
+    "id": "pajamas",
+    "name": "Pillow Talk",
+    "icon": "🌙",
+    "lines": [
+     "pajamas"
+    ],
+    "text": "For nights in, sleepovers, and answering the door at noon like you meant to."
+   },
+   {
+    "id": "gifts",
+    "name": "The Gift Stand",
+    "icon": "🎁",
+    "text": "Little things for other people. The right one says you were listening.",
+    "note": "from 10 💎"
+   },
+   {
+    "id": "how",
+    "name": "Earn gems",
+    "icon": "💎",
+    "text": "All three girls share one purse. Here’s what fills it.",
+    "note": "how it works"
+   },
+   {
+    "id": "hair",
+    "name": "Hair salon",
+    "icon": "💇‍♀️",
+    "text": "Styles for all three girls. Wear them over your shoulders or behind, over your ears or tucked.",
+    "cats": [
+     "Hair"
+    ]
+   },
+   {
+    "id": "beauty",
+    "name": "Beauty counter",
+    "icon": "💄",
+    "text": "Lip kits, palettes and lashes for the Beauty Bar."
+   }
+  ]
+ }
 }

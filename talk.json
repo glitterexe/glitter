@@ -375,7 +375,10 @@
      "F_TOP_10": "[skeptic] Is that top from a sword fight? …It’s good. I’d lose.",
      "E_GOWN_01": "[shock] …That’s a whole gown. In a parking lot. There’s oil on the ground, you know. I’ll walk on the outside.",
      "E_TOP_04": "[tease] Nice crest. You and my brother start a club? Do I need a blazer to talk to you now?",
-     "F_CAPE_01": "[tease] You’re wearing a snowstorm with a bow on it. …No, it’s good. You look expensive. I look like I’m parking your car."
+     "F_CAPE_01": "[tease] You’re wearing a snowstorm with a bow on it. …No, it’s good. You look expensive. I look like I’m parking your car.",
+     "G_GOWN_01": "[fluster] That’s. Okay. There’s a leg. I mean there’s two, everybody’s got two. I’m going to go check on my bike.",
+     "G_GOWN_02": "[shock] You look like a disco ball got a degree. …That’s good. I’m saying it’s good.",
+     "G_TOP_03": "[soft] That top looks like gas on water. Like when it goes all rainbow. That’s a compliment where I’m from."
     },
     "rich": {
      "1500": "[skeptic] Mika says what you’ve got on cost more than the van. The van runs, though. Mostly."
@@ -383,7 +386,8 @@
     "line": {
      "formal": "[confused] You’re in a gown. I’m in yesterday’s shirt. One of us read the invitation. There wasn’t an invitation.",
      "academy": "[tease] You look like Marshall’s study group. Blink twice if he’s holding you hostage.",
-     "trendy": "[soft] New? It’s good. I don’t know what it’s called. It’s good."
+     "trendy": "[soft] New? It’s good. I don’t know what it’s called. It’s good.",
+     "pajamas": "[soft] Pajamas. Good. Somebody around here’s comfortable."
     },
     "fx": {
      "item": {
@@ -399,7 +403,15 @@
      },
      "rich": {
       "p": 1
+     },
+     "set": {
+      "w": 2,
+      "a": 1
      }
+    },
+    "set": {
+     "Brocade Garden": "[amused] How many layers is that? You could hide a whole drum kit under there. Don’t tell Mika.",
+     "Rosy Starlace": "[tease] Nice robe. You solve murders in that? …No, keep it. It’s kind of great."
     }
    }
   },
@@ -522,12 +534,14 @@
    },
    "wear": {
     "item": {
-     "E_GOWN_01": "[think] Sequins are terrible on video. They flare. In person, though. …I’m going to need a minute and a better camera."
+     "E_GOWN_01": "[think] Sequins are terrible on video. They flare. In person, though. …I’m going to need a minute and a better camera.",
+     "G_GOWN_03": "[think] That’s a costume from a film that ran out of money on the last day. They spent it on the right thing."
     },
     "line": {
      "formal": "[adjust] That’s a third-act dress. You’re wearing it in the first act. Bold structure.",
      "academy": "[happy] Very “girl who solves the murder.” That’s the best character in any film, for the record.",
-     "trendy": "[sideeye] That’s new. I noticed. I notice continuity."
+     "trendy": "[sideeye] That’s new. I noticed. I notice continuity.",
+     "pajamas": "[sideeye] Nightwear, in daylight. Either a dream sequence or confidence. I’ll allow both."
     },
     "fx": {
      "item": {
@@ -535,7 +549,14 @@
      },
      "line": {
       "w": 2
+     },
+     "set": {
+      "w": 2
      }
+    },
+    "set": {
+     "Brocade Garden": "[happy] Technicolor. Nobody lights for that pink anymore. I would.",
+     "Rosy Starlace": "[adjust] Opening shot: staircase, robe, one candle. I’ve already cast it. You didn’t audition."
     }
    },
    "recall": [
@@ -681,7 +702,11 @@
      "E_GOWN_02": "[flirty] White tulle and black bows. You look like a first dance and a bad idea. That’s two compliments.",
      "F_NECK_01": "[sideeye] Those orchids cost more than my couch. I can tell, because so did my couch.",
      "F_CHOKER_02": "[smug] Amethyst. Old money wears amethyst. New money wears diamonds. I don’t make the rules, I just read the room.",
-     "F_SHOE_03": "[tongue] Fur boots. Somebody isn’t planning to stand in my line tonight. Good. You’re not going to."
+     "F_SHOE_03": "[tongue] Fur boots. Somebody isn’t planning to stand in my line tonight. Good. You’re not going to.",
+     "G_GOWN_01": "[flirty] That slit has its own entrance music. I’m going to need you to come in through the front. Twice.",
+     "G_GOWN_02": "[shocked] Gorgeous. You’re wearing the chandelier. I’ve got a room with no lights in it and I just stopped worrying about it.",
+     "G_GOWN_03": "[calm] Green velvet, gold belt. You look like you own the building and you’re disappointed in it. Keep doing that.",
+     "G_TOP_03": "[smug] That top changes color when you walk. I’d put you by the door just for the lighting."
     },
     "rich": {
      "1500": "[calm] Rule one: the shirt should cost more than the dinner. Gorgeous, you’re wearing the restaurant.",
@@ -690,7 +715,8 @@
     "line": {
      "formal": "[flirty] A gown. Tell me where you’re going, so I can have it moved here.",
      "trendy": "[excited] That’s off the new rack. Half my list wants it and doesn’t know where it’s from. Don’t tell them.",
-     "academy": "[innocent] Very… library. No, it’s cute. You look like you’d do my taxes and judge me."
+     "academy": "[innocent] Very… library. No, it’s cute. You look like you’d do my taxes and judge me.",
+     "pajamas": "[innocent] You came out in pajamas. And you still beat the room. I’m thinking about my whole dress code."
     },
     "fx": {
      "item": {
@@ -704,7 +730,16 @@
      },
      "line": {
       "w": 1
+     },
+     "set": {
+      "a": 2,
+      "p": 2,
+      "f": 1
      }
+    },
+    "set": {
+     "Brocade Garden": "[excited] Pink, gold, all those layers. You look like the party before anybody spills something on it.",
+     "Rosy Starlace": "[whisper] A robe with a train. I know guys who own yachts and don’t have the nerve to wear a robe with a train."
     }
    },
    "recall": [
@@ -965,7 +1000,13 @@
      "F_SHOE_01": "[amused] Jelly wedges. In winter. That’s either a mistake or a statement, and you’re walking like it’s a statement.",
      "F_SHOE_02": "[amused] Jelly wedges. In winter. That’s either a mistake or a statement, and you’re walking like it’s a statement.",
      "F_CAPRI_02": "[judging] A skirt OVER capris. I was bringing that back in spring. Now I have to tell people you copied me before I did it.",
-     "E_TOP_04": "[sassy] The crest vest. What school is that crest for? …None? You bought a crest. I respect a lie with good tailoring."
+     "E_TOP_04": "[sassy] The crest vest. What school is that crest for? …None? You bought a crest. I respect a lie with good tailoring.",
+     "G_GOWN_01": "[surprised] That’s the Orchid Cascade. The ring’s holding the WHOLE skirt. One ring. If it goes, it all goes. …I’d wear it anyway. I’d wear it running.",
+     "G_GOWN_02": "[annoyed] You bought the Silver Starburst. Fourteen hundred. I know because I walk past it every day and say good morning to it. I DID say good morning to it.",
+     "G_GOWN_03": "[think] Velvet, cut so the nap runs up. That’s why it looks wet. Cheap velvet runs down. Nobody checks. I checked.",
+     "G_TOP_03": "[judging] That twist’s one piece of fabric. One. If you cut it wrong you throw the whole top away. Somebody didn’t cut it wrong.",
+     "G_TOP_04": "[amused] Glitter AND ties AND green. That’s three decisions. You made all of them. Respect.",
+     "G_TOP_05": "[sassy] Satin with a ruffle hem. I have one in cream. Mine’s better. Yours is also good. Don’t quote me."
     },
     "rich": {
      "1500": "[think] I can add, you know. Gown, jewels, shoes. You’re wearing about two of my semesters. …And it’s sitting right. Ugh.",
@@ -974,7 +1015,8 @@
     "line": {
      "formal": "[annoyed] A gown. To THIS. …No, keep it on. Somebody around here should make an effort.",
      "trendy": "[smirk] That’s from the new rack. It landed Thursday. So you’re either fast, or you’re watching the same window I am.",
-     "academy": "[bored] Prep school. Cute. You look like you’d tell on me. …The pleats are pressed right, though."
+     "academy": "[bored] Prep school. Cute. You look like you’d tell on me. …The pleats are pressed right, though.",
+     "pajamas": "[judging] Are those pajamas? On purpose? Okay. It’s only a mistake if you look sorry."
     },
     "fx": {
      "item": {
@@ -988,7 +1030,16 @@
      },
      "line": {
       "p": 1
+     },
+     "set": {
+      "p": 3,
+      "r": 2,
+      "f": 1
      }
+    },
+    "set": {
+     "Brocade Garden": "[surprised] Hold on. The corset and the skirt come APART? That’s two things. They sold you two things as one thing. That’s the smartest buy anybody’s made in there all year and I’m furious.",
+     "Rosy Starlace": "[excited] You wore the robe OUTSIDE? With the bows? …No. Don’t go home and change. I need four minutes to decide if I’m doing this too."
     }
    }
   },
@@ -1167,12 +1218,15 @@
    },
    "wear": {
     "item": {
-     "F_CAPRI_02": "[happy] Polka dots AND a skirt AND ruffles. You look like a character design. That’s the nicest thing I know how to say."
+     "F_CAPRI_02": "[happy] Polka dots AND a skirt AND ruffles. You look like a character design. That’s the nicest thing I know how to say.",
+     "G_GOWN_02": "[fluster] You have STAR LINES. From the middle!! That’s a transformation sequence. That’s the last frame of it. Stay there.",
+     "G_TOP_03": "[happy] It’s iridescent!! Do you know how hard that is to draw? I’m going to use nine colors."
     },
     "line": {
      "formal": "[fluster] THAT’S A GOWN. Can I draw it? Don’t move. No, move, I need the folds. No, don’t.",
      "academy": "[curious] You look like the smart one in the first episode. The one with the secret.",
-     "trendy": "[happy] Is that new?? It’s so good. I’m going to draw it wrong and you have to be nice about it."
+     "trendy": "[happy] Is that new?? It’s so good. I’m going to draw it wrong and you have to be nice about it.",
+     "pajamas": "[happy] Pajamas outside!! That’s how you know it’s a good episode."
     },
     "fx": {
      "item": {
@@ -1180,7 +1234,14 @@
      },
      "line": {
       "w": 2
+     },
+     "set": {
+      "w": 3
      }
+    },
+    "set": {
+     "Brocade Garden": "[fluster] That’s the final boss dress. But a nice final boss. One who was right the whole time.",
+     "Rosy Starlace": "[happy] The ROBE. With the lace. You look like the big sister who knows about the curse."
     }
    }
   },
@@ -1351,12 +1412,14 @@
    "wear": {
     "item": {
      "F_SHOE_03": "[laugh] Fur boots. Did you skin a couch?",
-     "F_JKT_02": "[smirk] Okay, that jacket’s good. If it goes missing, I was at practice."
+     "F_JKT_02": "[smirk] Okay, that jacket’s good. If it goes missing, I was at practice.",
+     "G_GOWN_01": "[smirk] Okay, you CAN run in that one. There’s a whole leg out. I approve of the leg."
     },
     "line": {
      "formal": "[skeptic] A gown. Cool. Can you run in it? That’s my only question about clothes.",
      "academy": "[bored] You look like you’d give me detention. …I’d go.",
-     "trendy": "[smirk] That’s new. It’s good. I’d ruin it in a day."
+     "trendy": "[smirk] That’s new. It’s good. I’d ruin it in a day.",
+     "pajamas": "[bored] Pajamas. Finally. Somebody with sense."
     },
     "fx": {
      "item": {
@@ -1365,7 +1428,14 @@
      "line": {
       "w": 1,
       "p": 1
+     },
+     "set": {
+      "w": 2
      }
+    },
+    "set": {
+     "Brocade Garden": "[laugh] You look like a cake that’d win a fight.",
+     "Rosy Starlace": "[smirk] That robe’s got more stage presence than our singer. Don’t tell Dex I said that. Actually, tell him."
     }
    }
   },
@@ -1788,7 +1858,12 @@
      "F_SHOE_01": "[giggle] Jelly shoes! With flowers! You can hear them. I like that I can hear you coming.",
      "F_SHOE_02": "[giggle] Jelly shoes! With flowers! You can hear them. I like that I can hear you coming.",
      "E_TOP_04": "[impressed] That’s a crest. Is that our crest? …It’s not our crest. It’s better than our crest.",
-     "F_SKIRT_02": "[dreamy] That skirt moves when you’re not even moving. How’s it doing that?"
+     "F_SKIRT_02": "[dreamy] That skirt moves when you’re not even moving. How’s it doing that?",
+     "G_GOWN_01": "[dreamy] It looks like a flower that’s mid-sentence. I don’t know what that means. It sounded right.",
+     "G_GOWN_02": "[startled] WHOA. Okay. Sorry. You’re really shiny. In a good way. In the best way. I need sunglasses and a minute.",
+     "G_GOWN_03": "[impressed] You look like you’re about to knight me. I’d kneel. I’m just saying I’d kneel.",
+     "G_TOP_04": "[smile] That’s the same green as the treehouse door. I’m not being weird. It just is.",
+     "G_TOP_05": "[awkward] That’s really pretty. The bow. The bow’s pretty. All of it’s pretty. I’m done now."
     },
     "rich": {
      "1500": "[worried] Cruz told me what that costs. I thought he was kidding. Are you allowed to sit down in it? Do you want my jacket to sit on?"
@@ -1796,7 +1871,8 @@
     "line": {
      "formal": "[overwhelmed] That’s a gown. A real one. I feel like I should’ve rented something. I’m wearing a hoodie with a wolf on it.",
      "academy": "[smile] You look like picture day. The good picture day, where everybody’s mom was happy.",
-     "trendy": "[impressed] Is that new? It’s really cool. Tiff’s going to ask where you got it. She won’t ask nicely."
+     "trendy": "[impressed] Is that new? It’s really cool. Tiff’s going to ask where you got it. She won’t ask nicely.",
+     "pajamas": "[giggle] Pajamas! Is it pajama day? Did I miss an email? I’d have been SO ready."
     },
     "fx": {
      "item": {
@@ -1808,7 +1884,15 @@
      },
      "rich": {
       "w": 1
+     },
+     "set": {
+      "w": 3,
+      "a": 1
      }
+    },
+    "set": {
+     "Brocade Garden": "[dreamy] You look like the painting in my grandma’s hall. The one I wasn’t allowed to run near.",
+     "Rosy Starlace": "[giggle] Are we having a sleepover?? I’d have brought my good pajamas! They’ve got wolves on them!"
     }
    }
   },
@@ -2124,13 +2208,17 @@
     "set": {
      "Argyle Honors": "[surprised] The argyle. With the beret. That’s… a complete thought. Most people dress in fragments.",
      "Crest & Bow": "[shy] A crest, a bow and loafers. You look like the portrait of someone a reading room is named after. I’d study in you. In it. In the room.",
-     "Gingham Study": "[fond] Gingham, properly belted. My grandmother had a rule: never trust anyone whose collar isn’t doing its job. Yours is employed."
+     "Gingham Study": "[fond] Gingham, properly belted. My grandmother had a rule: never trust anyone whose collar isn’t doing its job. Yours is employed.",
+     "Brocade Garden": "[fond] Brocade was woven on two sets of thread, one for strength and one for show. I always thought that was a good way to be a person. It’s a good dress, too.",
+     "Rosy Starlace": "[shy] That’s a dressing gown. An extraordinarily formal one. I feel I should have knocked."
     },
     "item": {
      "E_HAT_01": "[wry] A beret. I’ve read several essays on what that signals, and I still just think it looks nice.",
      "E_SHOE_05": "[think] Penny loafers. There’s meant to be an actual penny in them, for a phone call home. I’ve always liked a shoe with a contingency.",
      "E_TOP_02": "[soft] Argyle is a tartan from Argyll, technically. I wasn’t going to mention it. I’ve mentioned it. It suits you.",
-     "E_GOWN_03": "[overwhelmed] You appear to be wearing a garden. I had a sentence about Botticelli. It’s left the building."
+     "E_GOWN_03": "[overwhelmed] You appear to be wearing a garden. I had a sentence about Botticelli. It’s left the building.",
+     "G_GOWN_03": "[overwhelmed] You look like the second act of something with a balcony in it. I had notes for today. They’re about economics. I’ll just hold them.",
+     "G_GOWN_02": "[shy] I believe that’s several thousand sequins. I started counting to stay calm. It hasn’t worked."
     },
     "rich": {
      "1500": "[think] Dexter tells me what you’re wearing cost more than his amplifier. I said it’s the first sensible thing anyone’s spent money on all term."
@@ -2138,7 +2226,8 @@
     "line": {
      "academy": "[soft] You’ve dressed like someone who takes notes. I find that I trust it. That isn’t rational. I’m aware.",
      "formal": "[shy] That’s a gown. Forgive me, I’m recalibrating. I had you filed under “person I argue with,” and the file’s on fire.",
-     "trendy": "[wry] I’m told that’s fashionable. I can’t verify it. You look pleased with it, which I can."
+     "trendy": "[wry] I’m told that’s fashionable. I can’t verify it. You look pleased with it, which I can.",
+     "pajamas": "[soft] You’re in your pajamas. I’m oddly honored. People don’t generally let me see the version with the slippers."
     },
     "fx": {
      "set": {
