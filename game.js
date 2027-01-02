@@ -13,15 +13,19 @@ function el(p,t,f,on){const b=document.createElement('button');b.textContent=t;b
 // fit.Makeup is the one entry that is not an item: see beauty.js. A look saved before makeup existed leaves her face as it is.
 // A saved look may carry a name and the occasion it is for; neither is something she wears.
 const dress=({name,for:o,...f})=>change('Makeup'in f?copy(f):{...copy(f),...S.fits[who].Makeup&&{Makeup:copy(S.fits[who].Makeup)}});
-function change(fit){undo.push([who,copy(S.fits[who])]);redo=[];S.fits[who]=fit;render()}
+// Only what is hers: a piece from the shop she has not bought never stays in an outfit.
+const paid=fit=>Object.fromEntries(Object.entries(fit).filter(([k,i])=>!ITEM[i]||!World.locked(i)));
+function change(fit){undo.push([who,copy(S.fits[who])]);redo=[];S.fits[who]=paid(fit);render()}
 // Undo and redo only ever touch the girl you are playing.
 function step(a,b){const i=a.map(x=>x[0]).lastIndexOf(who);if(i<0)return;const[x]=a.splice(i,1);b.push([who,copy(S.fits[who])]);S.fits[who]=x[1];render()}
 // The girl you pick is remembered, and a scene she is in the middle of waits for her.
 function turn(g){look=-1;Vibe.aim();Life.prep=null;World.alt=null;who=S.who=g;World.turn(g);if(World.W.scene?.id==='pixie_hi')Object.assign(Life,{on:true,tab:'out',view:null})}
 // Where an item goes in an outfit: its rack, or its own place there (leg warmers go with socks, a necklace with earrings).
 const place=(c,id)=>{const s=ITEM[id].layering.slot;return RACK[c]?.places?.includes(s)?s:c};
-function wear(c,id){const f=copy(S.fits[who]),k=place(c,id);if(ITEM[id].original){delete f.Hair;return change(f)}
-if(f[k]===id)delete f[k];else{f[k]=id;for(const r of ITEM[id].layering.replaces)delete f[r];for(const o in f)if(ITEM[f[o]]?.layering.replaces.includes(c))delete f[o]}change(f)}
+const wear=(c,id)=>change(put(S.fits[who],c,id));
+// The outfit with one piece put on, or taken off if it was on already.
+function put(fit,c,id){const f=copy(fit),k=place(c,id);if(ITEM[id].original){delete f.Hair;return f}
+if(f[k]===id)delete f[k];else{f[k]=id;if(ITEM[id].wide)delete f.Jackets;for(const r of ITEM[id].layering.replaces)delete f[r];for(const o in f)if(ITEM[f[o]]?.layering.replaces.includes(c))delete f[o]}return f}
 function random(){if(Beauty.on)return Beauty.random();const f={},r=Math.random,pick=c=>{const l=CATS[c].filter(i=>mine(i)&&!ITEM[i].original&&!World.locked(i)),id=l[r()*l.length|0];if(id)f[place(c,id)]=id};
 if(r()<.35)pick('Dresses');else{pick('Tops');pick(['Skirts','Skirts','Shorts','Jeans'][r()*4|0])}
 if(r()<.7)pick('Hair');if(r()<.9)pick('Shoes');if(r()<.35)pick('Tights');else if(r()<.6)pick('Legwear');if(r()<.3)pick('Jackets');if(r()<.5)pick('Bags');if(r()<.2)pick('Hats');
@@ -120,7 +124,7 @@ const spots=()=>new Map([...$('items').children].map(b=>[b.dataset.id,[b.offsetL
 // ---- what the closet shows for the open tab
 function kinds(K,G){for(const k of G)el('kinds',k?K[k]:'All',()=>{kind=k;render()},k===kind)}
 // A tile with her in the outfit, and its name.
-function lookTile(f,name,on,go){const b=el('items','',go,on),c=App.make('canvas','',b);b.className+=' looktile';c.width=220;c.style.aspectRatio='620/1600';Life.snap(c,who,f,[202,0,620,1600]);App.make('span',name,b);b.setAttribute('aria-label',name)}
+function lookTile(f,name,on,go){const b=el('items','',go,on),c=App.make('canvas','',b);b.className+=' looktile';const v=Life.frame(f,[202,0,620,1600]);c.width=220;c.style.aspectRatio=v[2]+'/'+v[3];Life.snap(c,who,f,v);App.make('span',name,b);b.setAttribute('aria-label',name)}
 // Her ready-made outfits (looks in world.json), one or more for each occasion. The girls change into theirs in the story when what they have on doesn't suit the place (World.dressed).
 function presets(fit){const same=f=>Object.entries(f).every(([k,v])=>k==='name'||k==='for'||fit[k]===v);note('Ready-made for '+DOLLS[who].name+'. When you haven’t dressed a girl for something, she picks one of these herself. Tap to wear it, change what you like, then ♡ to make it yours.');
 for(const f of World.looks[who]||[])lookTile(f,f.name+'\n'+World.occasionNames[f.for],same(f),()=>dress(f))}
@@ -142,7 +146,7 @@ if(kind&&!ids.some(i=>of(i)===kind))note(soon[kind]);
 if(cat==='Jewelry'&&fit.Bracelet==='bangles'&&worn.some(id=>ITEM[id]?.sleeves==='long'))note('Bangles are under her long sleeves');
 const w=who,t=cat;drawn.then(()=>{if(w===who&&t===cat)for(const a of new Set(CATS[t].map(i=>SPR[w+'-'+i]?.atlas)))if(a)sheet(a)})}
 function render(){const life=Life.on&&!Beauty.on;stageWas=where?backdrop():null;if(!life)for(const id of news(cat))if(!S.peek.includes(tag(id)))S.peek.push(tag(id));Save.write(S);const from=slide&&spots();slide=false;
-const fit=S.fits[who],worn=Object.values(fit),side=$('kinds').scrollLeft,at=$('items').scrollTop,pg=$('page').scrollTop;
+if(Fitting.fit&&!Fitting.on)Fitting.leave();const fit=Fitting.worn,worn=Object.values(fit),side=$('kinds').scrollLeft,at=$('items').scrollTop,pg=$('page').scrollTop;
 for(const i of['dolls','modes','acts','wears','cats','kinds','items','page'])$(i).replaceChildren();$('film')?.remove();if(!life){$('cast')?.remove();$('stage').classList.remove('pair','crowd');document.body.classList.remove('cine','read')}$('page').hidden=true;$('items').hidden=false;document.body.classList.toggle('life',life);
 for(const n in DOLLS)el('dolls',DOLLS[n].name,()=>{const first=n!==who&&!S.shared;turn(n);if(first){S.shared=1;App.banner('Same story, now as '+DOLLS[n].name+' ✧ It carries on right where you are.')}render()},n===who);
 // The three parts of the game, always in the same spot. Tapping Home while at home goes back to her place.
@@ -196,7 +200,7 @@ pull.addEventListener('click',e=>{if(moved){moved=false;e.stopPropagation();e.pr
 $('grip').onclick=()=>resize({down:'mid',mid:'up',up:'mid'}[size])}
 // Opens a saved game: the one she played last, or slot n.
 function begin(n){World.alt=null;S=Save.load(Object.keys(DOLLS),n);Save.moments();S.peek??=[];S.met??=Object.keys(ITEM).map(id=>Save.first?tag(id):id);undo=[];redo=[];look=-1;cat='Tops';kind='';Beauty.on=false;Vibe.aim();Vibe.only('vibe','');Life.reset();
-World.start(Object.keys(DOLLS),who=DOLLS[S.who]?S.who:S.world?.scene?.g||who);turn(who);Life.on=S.at!=='closet';if(World.W.scene){Life.on=true;Life.tab='out'}resize('mid');render()}
+for(const n in S.fits)S.fits[n]=World.W?paid(S.fits[n]):S.fits[n];World.start(Object.keys(DOLLS),who=DOLLS[S.who]?S.who:S.world?.scene?.g||who);turn(who);Life.on=S.at!=='closet';if(World.W.scene){Life.on=true;Life.tab='out'}resize('mid');render()}
 const json=u=>fetch(u).then(r=>{if(!r.ok)throw u;return r.json()});
 Promise.all(['game.json','wardrobe.json','atlas.json','themes.json','beauty.json','beauty/faces.json','beauty/shapes.json','world.json','people.json','social.json','talk.json','story.json','places.json','scenes.json','semester.json'].map(json)).then(([g,w,a,t,b,f,own,...life])=>{World.load(...life);THEMES=t.themes;SOON=t.soon;
 for(const d of g.dolls)DOLLS[d.id]=d;for(const r of g.racks){RACK[r.id]=r;CATS[r.id]=[]}for(const t in g.tabs){RACK[t]=g.tabs[t];CATS[t]=null}BG=g.backdrops;

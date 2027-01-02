@@ -53,21 +53,6 @@ const c=mk('section','card',0,box);mk('h3',0,'Last one you played',c);row(R[0],c
 // Pixie knows how everything works (faq in world.json).
 help(g,box){const mk=Life.mk,c=mk('section','card pix',0,box),say=(f,t,p)=>{const r=mk('div','said',0,p);r.append(Life.mug('pixie',f));mk('p','now',t,r)};say('wink','hi bestie!! i’m Pixie, i know where everything is. what do u need? ✧',c);
 for(const q of World.faq){const d=mk('details','card',0,box);d.name='faq';mk('summary',0,q.q,d);say(q.face,q.a,d);if(q.go)mk('button','on','Show me ▸',mk('div','chips',0,d),()=>q.go[0]==='closet'?Life.leave():q.go[0]==='beauty'?(Life.on=false,S.at='closet',Beauty.open()):Life.open(q.go[0],q.go.length>1?q.go.slice(1):null))}},
-// The shops: clothes by section (ranges in world.json), hair, makeup and presents. Anything in wardrobe.json with `gems` is on sale here, and moves to her closet once it is hers.
-shop(g,page,tab){const W=World.W,mk=Life.mk,me=W.me[g];tab=this.tabs('shop',{clothes:'Clothes',hair:'Hair salon',beauty:'Beauty shop',gifts:'Gifts',how:'Earn gems'},tab);
-const c=mk('section','card purse',0,page);mk('b',0,W.gems+' 💎',c);mk('small',0,'All three girls share these.',c);Vibe.bar(page,S.fits[g],['Closet ▸',()=>Life.dress(Vibe.goal)]);const hit=i=>Vibe.goal&&World.wants(Vibe.goal.target).some(k=>i.vibes?.[k]);
-const sale=Object.values(ITEM).filter(i=>i.gems&&(!i.only||i.only===g)),rack=(name,o,L)=>{const c=mk('section','card rack',0,page);mk('h3',0,name,c);mk('p',0,o.text,c);if(!L.length)return void mk('p','hint','Coming soon ✨ about '+o.gems.join(' to ')+' 💎 a piece',c);
-const row=mk('div','shelf',0,c);for(const i of L){const mine=!World.locked(i.id),b=mk('button','gift'+(!mine&&W.gems<i.gems?' dear':'')+(hit(i)?' hit':''),0,row,()=>this.offer(i.id));b.append(thumb(i.id));Vibe.cues(i.id,b);mk('b',0,i.label,b);mk('span','cost',mine?'Yours ✓':i.gems+' 💎',b)}};
-if(tab==='clothes')for(const k in World.ranges)rack(World.ranges[k].name,World.ranges[k],sale.filter(i=>i.line===k));
-else if(tab==='hair')rack('Hair salon',World.salon,sale.filter(i=>i.cat==='Hair'));
-else if(tab==='beauty')rack('Beauty shop',World.beautyshop,[]);
-else if(tab==='gifts'){const row=mk('div','shelf',0,page);for(const k in World.gifts){const q=World.gifts[k],b=mk('button','gift'+(W.gems<q.price?' dear':''),0,row,()=>{if(World.buy(g,k))App.banner('In your bag: '+q.label+'. Give it in Chat, or when you’re at the same place.');else App.banner('You need '+(q.price-W.gems)+' more 💎 for that.');render()});mk('i',0,q.icon,b);mk('b',0,q.label,b);mk('small',0,q.text,b);mk('span','cost',q.price+' 💎'+(me.bag[k]?' · you have '+me.bag[k]:''),b)}
-mk('p','hint','Everyone has something they love. What you’ve learned about them is the best clue.',page)}
-else{const c=mk('section','card',0,page),q=World.gems;for(const[k,t]of[['daily','Do a little thing from Today (three a day)'],['alldaily','Do all three in a day'],['goal','Finish something on your story list'],['chapter','Finish a chapter'],['memory','Keep a memory'],['win','Win a style battle'],['egg','Find a Lobby secret'],['day','Start a new day']])mk('p','todo','+'+q[k]+' 💎  '+t,c)}},
-// She is asked before she buys, and a piece is new in her closet afterwards.
-offer(id){const i=ITEM[id],n=World.W.gems;if(!World.locked(id))return App.banner(i.label+' is in your closet.',['Wear it',()=>{Life.leave();cat=i.cat;tap(cat,id)}]);
-if(n<i.gems)return App.banner(i.label+' is '+i.gems+' 💎. You need '+(i.gems-n)+' more.',['Earn gems',()=>Life.open('room',['shop','how'])]);
-App.banner('Buy '+i.label+' for '+i.gems+' 💎? You have '+n+'.',['Buy it',()=>{World.own(id);render();this.offer(id)}])},
 // Every chapter: the one she is in with its list, the ones behind her, and a way back to where this one began.
 story(g,page){const W=World.W,mk=Life.mk,C=World.sem.chapters,me=W.me[g],ch=me.ch,next=World.step(g),c=mk('section','card',0,page),line=(q,box,now)=>{const d=me.goals[q.id]!=null,p=mk('p','todo'+(d?' done':now?' now':''),(d?'✓ ':'○ ')+q.text,box);if(!d&&!now)mk('small',0,q.hint,p)};
 mk('small',0,'Chapter '+(ch+1)+' of '+C.length,c);mk('h3',0,C[ch].title,c);mk('p',0,C[ch].text,c);const M=World.musts(g),X=World.sem.goals.filter(q=>q.ch===ch&&!q.must);let first=next;

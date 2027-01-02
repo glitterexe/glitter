@@ -27,7 +27,7 @@ threads(p){const C=p.com,kids=C.map(()=>[]),top=[],out=[];C.forEach((m,i)=>{let 
 const walk=(i,d)=>{out.push([C[i],d,i]);for(const k of kids[i])walk(k,d+1)};for(const i of top)walk(i,0);return out},
 // What she does there.
 share(g,text,fit){const me=this.W.me[g];if(!fit)return this.post(g,text);this.did(g,'look');me.shared=(me.shared|0)+1;const stars=this.level(fit,{vibe:this.top(fit)});
-if(me.posted!==this.day){me.posted=this.day;this.grow(g,this.pop.stars[stars]+(this.top(fit)===this.trend.vibe?this.pop.trend:0))}const p=this.post(g,text,{fit:copy(fit),bg:room(g).bg,stars});if(me.envied!==this.day&&this.W.flags['gloss_in@'+g]!=null&&this.top(fit)===this.trend.vibe){me.envied=this.day;this.envy(p,this.posts.gloss.trend)}return p},
+if(me.posted!==this.day){me.posted=this.day;this.grow(g,this.pop.stars[stars]+(this.top(fit)===this.trend.vibe?this.pop.trend:0)+this.perks(fit).fans)}const p=this.post(g,text,{fit:copy(fit),bg:room(g).bg,stars});if(me.envied!==this.day&&this.W.flags['gloss_in@'+g]!=null&&this.top(fit)===this.trend.vibe){me.envied=this.day;this.envy(p,this.posts.gloss.trend)}return p},
 // ---- the GLOSS challenge (gloss in world.json), her first: once Cruz has told her about it (gloss_on) she enters an outfit that earns at least a star. The other two enter with her, in what they have on if it will do, a rival has something to say about every one of them,
 // and GLOSS gives its verdict the next morning. After that, a rival also notices whatever she posts that is on the week's trend.
 entry(g){const F=this.W.flags;return F['gloss_on@'+g]!=null&&F['gloss_in@'+g]==null},

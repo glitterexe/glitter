@@ -16,6 +16,8 @@ feel(r){return(r.w>=40?' · warm':'')+(r.a>=40?' · sparks ♡':'')+(r.t>=40?' �
 bar(g,n,box){const r=World.W.rel[g][n],l=World.like(g,n),mk=this.mk,m=mk('div','meter',0,box),i=mk('i',l<0?'no':'',0,m),dots=(t,v)=>{const k=Math.round(Math.min(100,v||0)/20);return t+' '+'●'.repeat(k)+'○'.repeat(5-k)};
 i.style.left=(l<0?50+l/2:50)+'%';i.style.width=Math.abs(l)/2+'%';m.setAttribute('role','img');m.setAttribute('aria-label','Like bar: '+l);
 mk('p','hint',World.first(n)+' '+World.likeNames.find(q=>l<=q[0])[1]+' ('+(l>0?'+':'')+l+')',box);mk('p','hint',[dots('Trust',r.t),...World.P[n].romance?[dots('Sparks',r.a)]:[],dots('Respect',r.p),dots('Tension',Math.max(r.u||0,r.r||0))].join('   '),box)},
+// The whole of her, head to toe; a gown gets a wider picture (wide in wardrobe.json).
+frame(fit,v=this.FULL){return Object.values(fit||{}).some(i=>ITEM[i]?.wide)?[82,0,860,1600]:v},
 // ---- pictures. A girl's photo is drawn from her outfit by the game's own renderer, one at a time, and kept small.
 // People without a character model yet get a placeholder; give them "doll" in people.json and they are drawn the same way.
 snap(c,n,fit,view){const k=n+JSON.stringify(fit)+view[0]+c.width,put=s=>{c.height=s.height;c.getContext('2d').drawImage(s,0,0)},hit=this.shots.get(k);if(hit)return put(hit);
@@ -138,7 +140,7 @@ size=e=>{const r=e.getBoundingClientRect();return{x:r.left+r.width/2,y:r.bottom,
 c.id='cast';st.classList.toggle('pair',tall.length>0);st.classList.toggle('crowd',tall.length>1);
 for(const n of sc.cast){const fit=!B(n)&&DOLLS[n]&&World.outfit(n,sc.place),pic=B(n)||JSON.stringify(fit||'');let f=had.get(n);if(f?.dataset.pic!==pic)f=null;else had.delete(n);
 if(!f){let ready;f=this.mk('figure','soon',0,c);f.dataset.n=n;f.dataset.pic=pic;if(B(n)){const im=this.mk('img',0,0,f);im.src='people/'+n+'/'+pic+'.webp';im.alt=World.first(n);ready=im.decode()}
-else if(fit){const cv=this.mk('canvas',0,0,f);cv.width=420;f.style.aspectRatio=this.FULL[2]+'/'+this.FULL[3];ready=this.snap(cv,n,fit,this.FULL)}else f.append(this.face(n,84));
+else if(fit){const cv=this.mk('canvas',0,0,f);cv.width=420;const v=this.frame(fit);f.style.aspectRatio=v[2]+'/'+v[3];ready=this.snap(cv,n,fit,v)}else f.append(this.face(n,84));
 this.mk('figcaption',0,World.first(n),f);const show=()=>f.classList.replace('soon','in');Promise.resolve(ready).then(show,show)}
 f.classList.toggle('on',n===by);f.classList.toggle('off',!!by&&n!==by);if(tall.includes(n)){f.classList.add('tall');f.style.setProperty('--k',World.P[n]?.tall||(DOLLS[n]?.92:1));f.style.setProperty('--i',tall.indexOf(n));f.style.setProperty('--of',tall.length)}}
 for(const f of had.values()){delete f.dataset.n;if(calm())f.remove();else f.animate({opacity:0},{duration:240,easing:'ease-out',fill:'forwards'}).onfinish=()=>f.remove()}

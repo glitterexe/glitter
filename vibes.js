@@ -13,7 +13,7 @@ open:false,
 card(fit,box){const mix=World.mix(fit),c=App.make('section','',box),b=App.make('button','',c,()=>{this.open=!this.open;render()});c.className='lookcard';b.setAttribute('aria-expanded',this.open);
 App.make('b',mix.length?'This look: '+World.says(fit):'What the little signs mean',b);App.make('i',this.open?'Close ▴':'Key ▾',b);
 if(mix.length){const bar=App.make('div','',c),row=App.make('div','',c);bar.className='mixbar';row.className='vibes';for(const[k,share]of mix){const s=App.make('span','',bar);s.style.flexGrow=share;s.style.background=World.vibes[k].color;this.chip(k,row,' '+Math.round(share*100)+'%')}
-const good=World.suited(fit);App.make('p',good.length?'Good for: '+good.map(o=>World.occasionNames[o]).join(', '):'Not a clear match for any occasion yet. Let one style lead.',c)}
+for(const[n,t]of World.boasts(fit))App.make('p','✦ '+n+': '+t,c).className='perk';const good=World.suited(fit);App.make('p',good.length?'Good for: '+good.map(o=>World.occasionNames[o]).join(', '):'Not a clear match for any occasion yet. Let one style lead.',c)}
 if(!this.open)return;
 if(mix.length){App.make('small','Piece by piece',c);for(const id of Object.values(fit))if(ITEM[id]?.vibes){const r=App.make('div','',c);r.className='piece';App.make('span',ITEM[id].label,r);this.cues(id,r)}}
 App.make('small','What the signs mean',c);this.key(c)},

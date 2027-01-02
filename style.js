@@ -19,7 +19,7 @@ body(n,s){const B=this.P[n]?.body;if(!B)return'';const L=[].concat(B[s]||B[this.
 wearing(g){return this.vibes[this.top(S.fits[g])]?.name||'nothing special'},
 suits(g,s){const o=this.spots[s]?.wear;return!o||this.test({dressed:o},{g})},
 fit(g,n,s){const r=this.W.rel[g][n],me=this.W.me[g];if(!r||r.said.fit===this.day)return'';r.said.fit=this.day;const o=this.spots[s]?.wear,st=o?this.level(S.fits[g],{event:o}):-1,like=this.taste(n,S.fits[g]),v=(st>1?1:st?0:-1)+(like>=1?1:like<.45?-1:0);
-if(v)this.bump(r,v>0?{w:1+Math.max(1,st),p:1,a:st>2&&this.P[n].romance&&this.stage(g,n)?1:0}:{w:-1});if(st>0&&me.styled!==this.day){me.styled=this.day;this.earn(this.gems.stars[st]);this.grow(g,this.pop.stars[st]/2)}
+const X=this.perks(S.fits[g]);if(v)this.bump(r,v>0?{w:1+Math.max(1,st)+X.warm,p:1+X.respect,a:st>2&&this.P[n].romance&&this.stage(g,n)?1:0}:{w:-1});if(st>0&&me.styled!==this.day){me.styled=this.day;this.earn(this.gems.stars[st]);this.grow(g,this.pop.stars[st]/2)}
 return v>0?'yes':v<0?'no':this.known(g)&&this.rnd()<.6?'star':''},
 known(g){return this.W.flags['entourage@'+g]!=null||this.fans(g)>=this.pop.big/2},
 // ---- dressing for something. A target is {event} (an occasion) or {vibe} (one style). An outfit answers it with 0 to 3 stars
@@ -27,17 +27,24 @@ known(g){return this.W.flags['entourage@'+g]!=null||this.fans(g)>=this.pop.big/2
 wants(t){return t.vibe?[t.vibe]:this.occasions[t.event]||[]},
 aim(fit,t){const v=this.vibe(fit),ok=this.wants(t);let n=0,all=0;for(const k in v){all+=v[k];if(ok.includes(k))n+=v[k]}
 for(const i of Object.values(fit))if(t.event&&this.ranges[ITEM[i]?.line]?.for.includes(t.event)){n+=2;all+=2}return{n,share:all?n/all:0}},
-level(fit,t){const a=this.aim(fit,t);return this.stars.filter(([n,s])=>a.n>=n&&a.share>=s).length},
+level(fit,t){const a=this.aim(fit,t),n=this.stars.filter(([n,s])=>a.n>=n&&a.share>=s).length;return n&&t.event?Math.min(3,n+this.perks(fit,t.event).star):n},
+// ---- what bought pieces do that free ones don't (perk on a section in ranges, and on a whole set in sets, world.json). One piece is enough for its section; they don't pile up.
+// star = one more star where the section belongs, fans = followers on the day's outfit post, win = points in a style battle, warm and respect = a better first impression of the day.
+blessings(fit,all){const ids=Object.values(fit).filter(i=>ITEM[i]?.gems&&(all||!this.locked(i))),L=[...new Set(ids.map(i=>ITEM[i].line))].filter(l=>this.ranges[l]?.perk).map(l=>[this.ranges[l].name,this.ranges[l].perk,this.ranges[l].for]);
+return[...L,...this.sets.filter(s=>s.of.every(i=>ids.includes(i))).map(s=>[s.name+' set',s.perk,this.ranges[ITEM[s.of[0]].line].for])]},
+perks(fit,o){const p={star:0,fans:0,win:0,warm:0,respect:0};for(const[,k,where]of this.blessings(fit))for(const q in k)if(q!=='star'||where.includes(o))p[q]+=k[q];return p},
+boast(p,where){return[p.star&&'+'+p.star+' ★ for '+where.map(o=>this.occasionNames[o].toLowerCase()).join(', '),p.fans&&'+'+p.fans+' followers when you post it',p.win&&'+'+p.win+' in style battles',p.warm&&'people warm to you faster',p.respect&&'people respect you more'].filter(Boolean).join(' · ')},
+boasts(fit,all){return this.blessings(fit,all).map(([n,p,where])=>[n,this.boast(p,where)])},
 // ---- style battles: every few days someone posts an outfit for a challenge (challenges in world.json: an occasion, a style, or this week's trend). She answers with what she is wearing.
-// Her score: a whole outfit 30, shoes 10, styled hair 5, extras up to 15, makeup 8, how much of it answers the challenge up to 25, 5 a star, on this week's trend 7.
+// Her score: a whole outfit 30, shoes 10, styled hair 5, extras up to 15, makeup 8, how much of it answers the challenge up to 25, 5 a star, on this week's trend 7, and what its pieces add (perks).
 rate(fit,t){const it=Object.values(fit).map(id=>ITEM[id]).filter(Boolean),has=c=>it.some(i=>i.cat===c);
 let s=has('Dresses')||has('Tops')&&(has('Skirts')||has('Shorts')||has('Jeans'))?30:it.length?10:0;if(has('Shoes'))s+=10;if(has('Hair'))s+=5;
 s+=Math.min(15,5*it.filter(i=>['Jackets','Bags','Jewelry','Legwear','Tights'].includes(i.cat)).length);if(Object.values(fit.Makeup||{}).some(x=>x))s+=8;
-s+=25*this.aim(fit,t).share+5*this.level(fit,t);if(this.top(fit)===this.trend.vibe)s+=7;return Math.round(s)},
+s+=25*this.aim(fit,t).share+5*this.level(fit,t);if(this.top(fit)===this.trend.vibe)s+=7;return Math.round(s+this.perks(fit).win)},
 // Their outfit is picked from the same closet to answer the challenge. Their score is their style (people.json), give or take. A rival (Tiff) enters often and is hard to beat.
 fitcheck(){const who=this.ids.filter(n=>this.P[n].fits&&this.P[n].style),R=who.filter(n=>this.P[n].rival);if(!who.length)return;const c=this.pick(this.challenges),target=c.trend?{vibe:this.trend.vibe}:c.target,ok=this.wants(target),
 n=R.length&&this.rnd()<this.pop.rival?this.pick(R):this.pick(who.filter(n=>!R.includes(n))),fit={},
-get=k=>{const l=(CATS[k]||[]).filter(i=>!ITEM[i].only&&!ITEM[i].original),m=l.filter(i=>ok.some(v=>ITEM[i].vibes?.[v])),id=this.pick(m.length?m:l);if(id)fit[k]=id};
+get=k=>{const l=(CATS[k]||[]).filter(i=>!ITEM[i].only&&!ITEM[i].original&&!ITEM[i].gems),m=l.filter(i=>ok.some(v=>ITEM[i].vibes?.[v])),id=this.pick(m.length?m:l);if(id)fit[k]=id};
 if(this.rnd()<.3)get('Dresses');else{get('Tops');get(this.pick(['Skirts','Skirts','Shorts','Jeans']))}get('Shoes');get(this.pick(['Jackets','Bags','Jewelry']));
 return this.post(n,this.pick(this.posts.fit?.[n]||this.say.fit),{fit,battle:{name:c.name,text:c.text,target,score:Math.round(this.P[n].style+(this.rnd()-.5)*8),vs:{}}})},
 aimOf(p){return p.battle.target||{vibe:p.battle.vibe}},

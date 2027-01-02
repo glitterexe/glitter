@@ -47,7 +47,15 @@
    ]
   ]
  },
- "keep": {"feed": 120, "chat": 60, "notes": 40, "events": 3, "room": 40, "days": 2, "own": 3},
+ "keep": {
+  "feed": 120,
+  "chat": 60,
+  "notes": 40,
+  "events": 3,
+  "room": 40,
+  "days": 2,
+  "own": 3
+ },
  "stages": [
   15,
   40,
@@ -1075,6 +1083,42 @@
   "text": "Lip kits, palettes and lashes for the Beauty Bar."
  },
  "ranges": {
+  "formal": {
+   "name": "Gowns & formal",
+   "for": [
+    "formal",
+    "party"
+   ],
+   "gems": [
+    60,
+    260
+   ],
+   "text": "Our first four gowns are here!! Floor-length, one of a kind, and the Snow Ball will notice.",
+   "perk": {
+    "star": 1,
+    "fans": 20,
+    "win": 12,
+    "warm": 2
+   }
+  },
+  "academy": {
+   "name": "Elevated preppy",
+   "for": [
+    "class",
+    "game",
+    "cozy"
+   ],
+   "gems": [
+    30,
+    75
+   ],
+   "text": "Three looks for girls who do the reading. Mix them, or wear a full set for more.",
+   "perk": {
+    "fans": 6,
+    "win": 5,
+    "respect": 1
+   }
+  },
   "trendy": {
    "name": "Trendy",
    "for": [
@@ -1099,18 +1143,6 @@
     60
    ],
    "text": "For nights in, sleepovers and answering the door at noon."
-  },
-  "formal": {
-   "name": "Gowns & formal",
-   "for": [
-    "formal",
-    "party"
-   ],
-   "gems": [
-    90,
-    150
-   ],
-   "text": "Gowns and everything that goes with them. The Snow Ball will notice."
   },
   "couture": {
    "name": "Couture",
@@ -1370,6 +1402,15 @@
     "Earrings": "D_EAR_01",
     "Bags": "D_BAG_01",
     "Choker": "D_CHOKER_01"
+   },
+   {
+    "name": "Polka princess",
+    "for": "date",
+    "Hair": "BH_09",
+    "Dresses": "E_DRESS_01",
+    "Shoes": "E_SHOE_01",
+    "Earrings": "E_EAR_01",
+    "Necklace": "E_CHAIN_01"
    }
   ],
   "luna": [
@@ -1470,6 +1511,15 @@
     "Shoes": "D_SHOE_03",
     "Earrings": "EAR_03",
     "Choker": "D_CHOKER_01"
+   },
+   {
+    "name": "Cocoa & cream",
+    "for": "class",
+    "Hair": "LH_06",
+    "Tops": "E_TOP_05",
+    "Skirts": "E_SKIRT_04",
+    "Tights": "E_TIGHTS_01",
+    "Shoes": "E_SHOE_06"
    }
   ],
   "angel": [
@@ -1568,6 +1618,18 @@
     "Shoes": "D_SHOE_02",
     "Earrings": "D_EAR_03",
     "Choker": "CHOKER_02"
+   },
+   {
+    "name": "Bubblegum pop",
+    "for": "date",
+    "Hair": "AH_07",
+    "Tops": "E_TOP_01",
+    "Shorts": "E_SHORTS_01",
+    "Legwear": "E_LEG_01",
+    "Shoes": "E_SHOE_02",
+    "Gloves": "E_GLOVE_01",
+    "Earrings": "E_EAR_02",
+    "Choker": "E_CHOKER_02"
    }
   ]
  },
@@ -1747,6 +1809,15 @@
    ]
   },
   {
+   "q": "How does the shop work?",
+   "face": "adoring",
+   "a": "tap a piece 2 try it on. look in the mirror. twirl. if u leave w/out buying it goes back on the rack (the door beeps). stuff u buy does things free stuff can’t: gowns get u +1 star at fancy things & more followers, & a whole preppy set is worth more than its parts",
+   "go": [
+    "room",
+    "shop"
+   ]
+  },
+  {
    "q": "Will I lose my game?",
    "face": "adoring",
    "a": "it saves by itself, all the time. u can have 3 games at once, & every chapter has a checkpoint in ur diary",
@@ -1754,6 +1825,51 @@
     "room",
     "saves"
    ]
+  }
+ ],
+ "sets": [
+  {
+   "name": "Argyle Honors",
+   "of": [
+    "E_TOP_02",
+    "E_SKIRT_01",
+    "E_HAT_01",
+    "E_SHOE_03"
+   ],
+   "perk": {
+    "star": 1,
+    "fans": 10,
+    "win": 6,
+    "respect": 1
+   }
+  },
+  {
+   "name": "Gingham Study",
+   "of": [
+    "E_TOP_03",
+    "E_SKIRT_02",
+    "E_SHOE_04"
+   ],
+   "perk": {
+    "star": 1,
+    "fans": 8,
+    "win": 5
+   }
+  },
+  {
+   "name": "Crest & Bow",
+   "of": [
+    "E_TOP_04",
+    "E_SKIRT_03",
+    "E_LEG_02",
+    "E_SHOE_05"
+   ],
+   "perk": {
+    "star": 1,
+    "fans": 10,
+    "win": 6,
+    "respect": 1
+   }
   }
  ]
 }
