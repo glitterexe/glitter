@@ -317,7 +317,8 @@
   "classical": "classical music",
   "failure": "failing",
   "poetry": "poetry (secret)",
-  "anime": "anime (he’ll deny it)"
+  "anime": "anime (he’ll deny it)",
+  "vales": "the Vales"
  },
  "pickable": [
   "fashion",
@@ -430,6 +431,12 @@
   ]
  },
  "things": {
+  "pixie": {
+   "label": "Ask Pixie",
+   "go": "help",
+   "hint": "How everything works",
+   "icon": "M12 2a9 9 0 0 1 9 8.500c0 4.700-4 8.500-9 8.500-.9 0-1.800-.1-2.600-.3L5 21.500v-4.700A8.300 8.300 0 0 1 3 10.500 9 9 0 0 1 12 2zm0 3.500c-2 0-3.500 1.300-3.500 3.200h2c0-.9.6-1.400 1.500-1.400s1.500.5 1.500 1.200c0 1.400-2.500 1.500-2.500 4h2c0-1.600 2.600-2 2.600-4.200 0-1.700-1.600-2.800-3.600-2.800zM11 14v2h2v-2z"
+  },
   "closet": {
    "label": "Closet",
    "go": "closet",
@@ -526,9 +533,10 @@
  },
  "homes": {
   "bella": {
-   "name": "Bella’s Sugar Loft",
-   "about": "A sunny top-floor studio over the bakery. It smells like vanilla body spray and fresh bread.",
+   "name": "Bella’s room, Maple Court 3B",
+   "about": "The sunny one. It smells like vanilla body spray and whatever’s in the oven.",
    "things": [
+    "pixie",
     "themes",
     "shop",
     "bed",
@@ -543,9 +551,10 @@
    ]
   },
   "luna": {
-   "name": "Luna’s Moonlight Attic",
-   "about": "Slanted ceilings, fairy lights and a window that faces the radio tower. Quiet until midnight.",
+   "name": "Luna’s room, Maple Court 3B",
+   "about": "The one with the slanted ceiling, the fairy lights and the blackout curtain. Quiet until midnight.",
    "things": [
+    "pixie",
     "themes",
     "shop",
     "bed",
@@ -560,9 +569,10 @@
    ]
   },
   "angel": {
-   "name": "Angel’s Cloud Nine Flat",
-   "about": "Ninth floor, big windows, plants everywhere. You can see the whole boardwalk from the couch.",
+   "name": "Angel’s room, Maple Court 3B",
+   "about": "The big window, plants everywhere. You can almost see the treehouse from the bed.",
    "things": [
+    "pixie",
     "themes",
     "shop",
     "bed",
@@ -807,6 +817,10 @@
   ],
   "sleep": [
    "sweet"
+  ],
+  "girly": [
+   "glam",
+   "sweet"
   ]
  },
  "online": {
@@ -1049,7 +1063,8 @@
   "party": "Party",
   "club": "Night out",
   "formal": "Formal",
-  "sleep": "Night in"
+  "sleep": "Night in",
+  "girly": "Girly glam"
  },
  "salon": {
   "gems": [
@@ -1244,6 +1259,189 @@
    "name": "On trend",
    "trend": true,
    "text": "This week’s GLOSS trend, done better than GLOSS did it."
+  }
+ ],
+ "looks": {
+  "girly": {
+   "bella": {
+    "Tops": "D_TOP_02",
+    "Skirts": "D_SKIRT_01",
+    "Shoes": "D_SHOE_02",
+    "Earrings": "D_EAR_01",
+    "Bags": "D_BAG_01",
+    "Choker": "D_CHOKER_01"
+   },
+   "luna": {
+    "Dresses": "N2_D02",
+    "Shoes": "D_SHOE_03",
+    "Earrings": "EAR_03",
+    "Choker": "D_CHOKER_01"
+   },
+   "angel": {
+    "Dresses": "DRS_102",
+    "Shoes": "D_SHOE_02",
+    "Earrings": "D_EAR_03",
+    "Choker": "CHOKER_02"
+   }
+  }
+ },
+ "gloss": {
+  "about": "The first challenge (World.compete). dress: the occasion it is for; looks above = what the other two enter in. says: what each girl writes. result: what GLOSS posts the next morning, by her stars, and what it earns.",
+  "dress": "girly",
+  "name": "The GLOSS challenge",
+  "text": "This year: girly glam. Pinks, satin, bows, pearls and heels. Get dressed, then enter.",
+  "says": {
+   "bella": "GLOSS challenge ✧ girly glam!! i used every bow i own. no regrets ♡",
+   "luna": "GLOSS challenge ✧ girly glam. i’m pink. it’s daytime. enjoy it while it lasts ☾",
+   "angel": "GLOSS challenge ✧ girly glam. carried a couch in these. next ★"
+  },
+  "result": [
+   [
+    "{me} entered the GLOSS challenge. we admire the courage ✧",
+    5,
+    5
+   ],
+   [
+    "{me} entered the GLOSS challenge. a sweet start!! we’ll be watching ✧",
+    10,
+    10
+   ],
+   [
+    "✧ GLOSS challenge ✧ {me} takes 2nd. it was close. it was SO close. tiff would like u 2 know it wasn’t",
+    15,
+    20
+   ],
+   [
+    "✧ GLOSS challenge ✧ girly glam goes 2… {me}!! first day. FIRST DAY. we r clutching our pearls (they match)",
+    30,
+    40
+   ]
+  ]
+ },
+ "faq": [
+  {
+   "q": "What do I do next?",
+   "face": "happy",
+   "a": "the big button on Home is always the next bit of the story. everything under it is extra. if u just wanna play dress up 4 three days, i support u",
+   "go": [
+    "room"
+   ]
+  },
+  {
+   "q": "What are the little signs on clothes?",
+   "face": "reading",
+   "a": "that’s what a piece SAYS. ♡ is sweet, the sparkle is glam, the moon is dark, the bolt is street, the flower is retro, the tie is preppy. more of the same sign = it says it louder. pile up one or two kinds & u’ve got a look",
+   "go": [
+    "closet"
+   ]
+  },
+  {
+   "q": "How do stars work?",
+   "face": "glasses",
+   "a": "every place, scene & challenge wants certain signs. 1 star = ok they see it. 3 stars = ppl gasp. if it says “too mixed” take something OFF. coco chanel said that. or my aunt",
+   "go": [
+    "closet"
+   ]
+  },
+  {
+   "q": "How do I post an outfit?",
+   "face": "wink",
+   "a": "PixiePage › Feed › Post my outfit. it posts whatever u have on right now. 1 good outfit a day gets u followers, & if it matches the GLOSS trend of the week u get extra (& tiff gets upset)",
+   "go": [
+    "web",
+    "feed"
+   ]
+  },
+  {
+   "q": "How do messages work?",
+   "face": "peace",
+   "a": "Chat! tap someone & pick what u wanna say. online ppl answer right away. if they’re away, they answer when they’re back, so let some time pass",
+   "go": [
+    "chat"
+   ]
+  },
+  {
+   "q": "How does time move?",
+   "face": "think",
+   "a": "only when u say so!! a day has 4 parts: morning, afternoon, evening, late night. tap Pass time, hang around somewhere, or go 2 bed. nobody rushes u",
+   "go": [
+    "cal"
+   ]
+  },
+  {
+   "q": "How do I make someone like me?",
+   "face": "adoring",
+   "a": "show up! talk 2 them on different days, ask what they’re into, then REMEMBER it. everyone likes being talked 2 a different way: some want sweet, some want bold. flirting b4 they trust u = yikes",
+   "go": [
+    "room",
+    "diary",
+    "people"
+   ]
+  },
+  {
+   "q": "How do I get gems?",
+   "face": "laugh",
+   "a": "the little things on Home (3 a day), story goals, memories, style battles & secrets in the Lobby. they’re all free, u can’t buy them with real money. i checked. i made them",
+   "go": [
+    "room",
+    "shop",
+    "how"
+   ]
+  },
+  {
+   "q": "What’s a style battle?",
+   "face": "shocked",
+   "a": "someone posts an outfit with a theme & dares u 2 beat it. dress 4 the theme, then battle. beating tiff counts TRIPLE. she’ll b so normal about it",
+   "go": [
+    "web",
+    "feed"
+   ]
+  },
+  {
+   "q": "Can I replay a scene?",
+   "face": "curious",
+   "a": "yes!! Scrapbook › Replay scenes. pick a person, pick a scene, try the other answers. if it says Go back u can keep the new version & ur story goes on from there. ur old story is kept 2, just in case",
+   "go": [
+    "room",
+    "scrapbook",
+    "replay"
+   ]
+  },
+  {
+   "q": "How do I change my theme?",
+   "face": "happy",
+   "a": "Home › Themes. it changes 4 all 3 girls, but each one has a switch if she wants her own",
+   "go": [
+    "room",
+    "themes"
+   ]
+  },
+  {
+   "q": "Can I save a look or my makeup?",
+   "face": "peace",
+   "a": "tap the ♡. looks go in her looks, makeup goes in Beauty › Looks & any of the girls can wear it",
+   "go": [
+    "beauty"
+   ]
+  },
+  {
+   "q": "Is Tiff always like that?",
+   "face": "glasses",
+   "a": "a site owner never tells. …yes. but read her page again in a few chapters",
+   "go": [
+    "web",
+    "who",
+    "tiff"
+   ]
+  },
+  {
+   "q": "Will I lose my game?",
+   "face": "adoring",
+   "a": "it saves by itself, all the time. u can have 3 games at once, & every chapter has a checkpoint in ur diary",
+   "go": [
+    "room",
+    "saves"
+   ]
   }
  ]
 }

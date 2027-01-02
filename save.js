@@ -18,12 +18,20 @@ write(s){try{localStorage.setItem(this.key,JSON.stringify(s));return true}catch(
 // The checkpoint: her world as it was when the chapter she is in began. One per game.
 mark(s,g){try{localStorage.setItem(this.key+'-mark',JSON.stringify({g,ch:s.world.me[g].ch,world:s.world}))}catch(e){}},
 marked(g,ch){try{const m=JSON.parse(localStorage.getItem(this.key+'-mark'));return m&&m.g===g&&m.ch===ch?m:null}catch(e){return null}},
+// ---- moments: the world as it was just before each scene, so she can go back and play one again for real (World.replay). Too big for localStorage, so they have a small database of their own; without one, replays still play.
+// have = the ones this game has; 'undo' is the story she left the last time she went back.
+have:new Set,get db(){return this._db??=new Promise((ok,no)=>{const r=indexedDB.open(this.KEY,1);r.onupgradeneeded=()=>r.result.createObjectStore('moments');r.onsuccess=()=>ok(r.result);r.onerror=no})},
+async store(mode,f){try{const s=(await this.db).transaction('moments',mode).objectStore('moments'),r=f(s);return await new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=no})}catch(e){}},
+async keep(k,v){const at=this.key+'/'+k,t=JSON.stringify(v);if(await this.store('readwrite',s=>s.put(t,at))&&at.startsWith(this.key+'/'))this.have.add(k)},
+async moment(k){const t=await this.store('readonly',s=>s.get(this.key+'/'+k));return t?JSON.parse(t):null},
+of:k=>IDBKeyRange.bound(k+'/',k+'0'),
+async moments(){const k=this.key,L=await this.store('readonly',s=>s.getAllKeys(this.of(k)));if(k===this.key)this.have=new Set((L||[]).map(x=>x.slice(k.length+1)))},
 // A copy from before each new version, in case an update ever goes wrong.
 backup(){try{const t=localStorage.getItem(this.key);if(t){this.read(t);localStorage.setItem(this.key+'-backup',t)}}catch(e){}},
 // Every slot: the saved game in it, or null. A new game goes in an empty one; what she has already seen in the closet stays seen, and her saved looks can come along.
 list(){return Array.from({length:this.SLOTS},(_,i)=>{try{const t=localStorage.getItem(this.at(i+1));return t?this.read(t):null}catch(e){return null}})},
-add(s,looks){const n=this.list().indexOf(null)+1;if(!n)return 0;try{for(const end of['-backup','-damaged','-mark'])localStorage.removeItem(this.at(n)+end);localStorage.setItem(this.at(n),JSON.stringify({fits:{},books:looks?s.books:{},makeup:looks?s.makeup:[],home:s.home,met:s.met,peek:s.peek,who:s.who}));return n}catch(e){return 0}},
-drop(n){try{for(const end of['','-backup','-damaged','-mark'])localStorage.removeItem(this.at(n)+end)}catch(e){}},
+add(s,looks){const n=this.list().indexOf(null)+1;if(!n)return 0;this.store('readwrite',s=>s.delete(this.of(this.at(n))));try{for(const end of['-backup','-damaged','-mark'])localStorage.removeItem(this.at(n)+end);localStorage.setItem(this.at(n),JSON.stringify({fits:{},books:looks?s.books:{},makeup:looks?s.makeup:[],home:s.home,met:s.met,peek:s.peek,who:s.who}));return n}catch(e){return 0}},
+drop(n){this.store('readwrite',s=>s.delete(this.of(this.at(n))));try{for(const end of['','-backup','-damaged','-mark'])localStorage.removeItem(this.at(n)+end)}catch(e){}},
 // Save codes move looks between the test game, the app and other phones. Restoring adds looks and never deletes any.
 code:s=>'GLITTER1.'+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify({...s,met:undefined,peek:undefined})))),
 merge(s,code){const m=/GLITTER1\.([A-Za-z0-9+/=]+)/.exec(code.replace(/\s/g,''));if(!m)throw Error('no code');

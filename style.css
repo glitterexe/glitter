@@ -210,3 +210,8 @@ body{max-width:none;display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,
 #banner{animation:drop .28s cubic-bezier(.2,.8,.3,1)}@keyframes drop{from{opacity:0;transform:translateY(-10px)}}dialog[open]{animation:rise .24s cubic-bezier(.2,.8,.3,1)}@keyframes rise{from{opacity:0;transform:translateY(16px)}}#kinds,#page,#items{scroll-behavior:auto}
 @media(prefers-reduced-motion:reduce){#banner,dialog[open],#turned{animation:none}button,.switch::after{transition:none}}
 #items .wide{grid-column:1/-1;aspect-ratio:auto;min-height:46px;font-size:14px}.tray{color:var(--ink)}.vanity #items>p{margin:4px 4px 0;text-align:left;font-weight:700}
+/* Pixie: what she says on Today, and her help page */
+#items .today .pixtip{background:var(--note);color:var(--note-ink);font-size:13px;font-weight:400;line-height:1.35;padding:4px 12px 0 2px;gap:2px}.pixtip .mug{width:92px}.pixtip span:last-child{flex:1;min-width:0;padding:4px 0 8px}
+.pix .mug,details .mug{width:104px}.said .now{flex:1;min-width:0}
+/* replays: one tile a person */
+.folks{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}#page .folks button{display:grid;justify-items:center;gap:3px;padding:10px 4px;border-radius:16px;height:auto}.folks span{display:flex;height:58px;align-items:center}.folks span .ava+.ava{margin-left:-14px}.folks small{opacity:.7;font-weight:400}

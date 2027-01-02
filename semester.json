@@ -1,10 +1,10 @@
 {
- "about": "Her semester: the story's spine. chapters: in order; the next one starts when every goal of this one marked `must` is done. opens = what stays shut until that chapter begins: scenes, stories (story.json) and places, by id. goals: ch = chapter, text = what the to-do list says, hint = how, if = when it counts as done (conditions as in story.json, plus count [what, at least]: pals, been, irl, shared, mems, wall, top, did, close, knows, ranked, signed, eggs, gave). Goals without `must` are extras. What a goal's button does: go = a tab, then its view ($me = her); scenes = walks her to the first of these she has not seen yet; plan = the calendar plan for that scene; chat = who will message her about it. entries: what she writes in her diary, once each, the first time `if` is true. traits: what she gets known as when she talks one way `known` times (title), and her yearbook superlative (best). sign: what people write in her yearbook, by where the two of them ended up (love, crush, close, friend, cold); any = everyone without their own. daily: little things to do; three are picked each day and world.js marks them done as she does them (did).",
+ "about": "Her semester: the story's spine. chapters: in order; the next one starts when every goal of this one marked `must` is done. opens = what stays shut until that chapter begins: scenes, stories (story.json) and places, by id. goals: ch = chapter, text = what the to-do list says, hint = how, if = when it counts as done (conditions as in story.json, plus count [what, at least]: pals, been, irl, shared, mems, wall, top, did, close, knows, ranked, signed, eggs, gave). Goals without `must` are extras. What a goal's button does: go = a tab, then its view ($me = her); scenes = walks her to the first of these she has not seen yet; plan = the calendar plan for that scene; chat = who will message her about it. entries: what she writes in her diary, once each, the first time `if` is true. traits: what she gets known as when she talks one way `known` times (title), and her yearbook superlative (best). sign: what people write in her yearbook, by where the two of them ended up (love, crush, close, friend, cold); any = everyone without their own. daily: little things to do; three are picked each day and world.js marks them done as she does them (did). dress = a goal she gets dressed for (gloss in world.json). tip = [face, words]: what Pixie says about it on Today. quiet = nothing else is offered on Today until it is done.",
  "known": 10,
  "chapters": [
   {
    "title": "New girl",
-   "text": "New semester, new page. Nobody at Westbrook knows who you are yet. Fix that."
+   "text": "New school, new apartment, same best friends. Nobody at Westbrook knows who you are yet. Fix that."
   },
   {
    "title": "Somebody’s somebody",
@@ -38,7 +38,6 @@
     "cover_me",
     "cover_tiff",
     "pass_tiff",
-    "cruz_request",
     "cruz_hello",
     "lake_hang",
     "lake_alone"
@@ -75,14 +74,103 @@
  ],
  "goals": [
   {
+   "id": "cruz",
+   "ch": 0,
+   "text": "Answer your first message",
+   "hint": "Cruz Bennett is typing. Messages live in Chat.",
+   "tip": [
+    "peace",
+    "that buzzing is ur phone!! messages live in Chat. pick what u want 2 say. there r no wrong answers, just different drama"
+   ],
+   "if": {
+    "flag": [
+     "gloss_on@{g}"
+    ]
+   },
+   "go": [
+    "chat"
+   ],
+   "chat": "cruz",
+   "must": 1,
+   "quiet": 1
+  },
+  {
+   "id": "gloss",
+   "ch": 0,
+   "text": "Enter the GLOSS challenge",
+   "hint": "Dress girly glam, then post it.",
+   "tip": [
+    "reading",
+    "every piece has little signs on it. ♡ is sweet, ✦ is glam. collect lots of those & watch ur stars fill up. 3 stars = ppl gasp"
+   ],
+   "if": {
+    "flag": [
+     "gloss_in@{g}"
+    ]
+   },
+   "go": [
+    "web",
+    "feed"
+   ],
+   "dress": 1,
+   "must": 1,
+   "quiet": 1
+  },
+  {
+   "id": "pizza",
+   "ch": 0,
+   "text": "Pizza with the girls",
+   "hint": "Tonight, in your living room.",
+   "tip": [
+    "adoring",
+    "keep the outfit on!! the girls dressed up 2. big scenes ask u 2 get ready first, so u always know what the place wants"
+   ],
+   "if": {
+    "saw": [
+     "pals_first"
+    ]
+   },
+   "go": [
+    "room"
+   ],
+   "scenes": [
+    "pals_first"
+   ],
+   "must": 1,
+   "quiet": 1
+  },
+  {
+   "id": "crowd",
+   "ch": 0,
+   "text": "Meet the it crowd",
+   "hint": "Cruz said to find him by the courtyard fountain.",
+   "tip": [
+    "glasses",
+    "psst. Cruz & Tiff r nicer the better u look. there’s a Change outfit button b4 u walk in. i’m not saying use it. i’m saying it’s there"
+   ],
+   "if": {
+    "flag": [
+     "it_warned@{g}"
+    ]
+   },
+   "go": [
+    "out"
+   ],
+   "scenes": [
+    "court_it"
+   ],
+   "must": 1,
+   "quiet": 1
+  },
+  {
    "id": "pals",
    "ch": 0,
-   "text": "Make three friends on PixiePage",
+   "text": "Make two more friends on PixiePage",
    "hint": "PixiePage › People. Add someone, then pass time until they’re online.",
    "if": {
     "count": [
      "pals",
-     3,
+     5,
      null
     ]
    },
@@ -90,7 +178,11 @@
     "web",
     "people"
    ],
-   "must": 1
+   "must": 1,
+   "tip": [
+    "happy",
+    "add ppl from PixiePage › People. they answer when they’re online, so let some time pass"
+   ]
   },
   {
    "id": "been",
@@ -107,7 +199,11 @@
    "go": [
     "out"
    ],
-   "must": 1
+   "must": 1,
+   "tip": [
+    "curious",
+    "tap Go out & wander. different ppl turn up at different times of day. it’s like birdwatching but w/ cheekbones"
+   ]
   },
   {
    "id": "irl",
@@ -123,8 +219,7 @@
    },
    "go": [
     "out"
-   ],
-   "must": 1
+   ]
   },
   {
    "id": "shared",
@@ -140,8 +235,7 @@
    },
    "go": [
     "web"
-   ],
-   "must": 1
+   ]
   },
   {
    "id": "knows",
@@ -333,8 +427,8 @@
   },
   {
    "id": "meet",
-   "text": "Meet Tiffany Vale",
-   "hint": "She’s by the courtyard fountain, in the good light.",
+   "text": "Hold your spot at the fountain",
+   "hint": "It gets the good light. Tiff thinks it’s hers.",
    "scenes": [
     "tiff_line"
    ],
@@ -667,7 +761,25 @@
      null
     ]
    },
-   "text": "Dear diary. New semester, new page. PixiePage says I have a few friends and two of them are the website. This is going to change."
+   "text": "Dear diary. New semester, new apartment, new page. A girl in platform boots installed the internet and then hugged me. I think this is going to go okay."
+  },
+  {
+   "id": "gloss",
+   "if": {
+    "flag": [
+     "gloss_in@{g}"
+    ]
+   },
+   "text": "I wore every pink thing I own and put it on the internet. A girl called Tiffany Vale has commented on it. And on Bella’s, and Luna’s, and Angel’s. She must be very busy."
+  },
+  {
+   "id": "crowd",
+   "if": {
+    "flag": [
+     "it_warned@{g}"
+    ]
+   },
+   "text": "Met the it crowd. There are two of them. She has one rule and its name is Ethan, who dropped a football on his own foot when he saw me."
   },
   {
    "id": "campus",
@@ -1289,6 +1401,15 @@
     ]
    },
    "text": "Ethan gave me the code to the lake house gate. Just like that. “You don’t have to call first.” I wrote it on my hand and then in here, and then I washed my hand."
+  },
+  {
+   "id": "napkins",
+   "if": {
+    "saw": [
+     "cafe_vales"
+    ]
+   },
+   "text": "There are napkins. For a wedding. That nobody asked him about. He folded them into a tiny square and said something about “a type of person” and went red to the ears."
   }
  ],
  "sign": {

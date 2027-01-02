@@ -499,7 +499,7 @@
     "julian": "two and a half stars. 4 MY page. he’s lucky he’s funny",
     "mika": "the drummer thinks i’m fake. she’s not totally wrong. don’t tell her i said that",
     "nori": "nori made my first layout 4 free when i had 3 friends on here. i don’t forget stuff like that",
-    "ethan": "ethan’s a golden retriever in a letterman jacket. i critiqued his tie 4 forty minutes and he said thank u"
+    "ethan": "ethan’s the quarterback & i’m me. do the math. our moms did. …he’d be perfect if he’d look up when i’m talking"
    },
    "nogossip": "i don’t gossip with randoms. (i do. just not with u yet)",
    "invite": [
@@ -585,6 +585,20 @@
       "top": "tiff"
      },
      "text": "I saw your Top 8. I’d have gone higher, but I respect the font."
+    },
+    {
+     "if": {
+      "flag": [
+       "it_side@{g}"
+      ],
+      "rel": [
+       "ethan",
+       "f",
+       55,
+       null
+      ]
+     },
+     "text": "“Just my friend,” you said. I write things down, you know."
     }
    ],
    "fit": {
@@ -927,7 +941,8 @@
     "games": "i will lose a board game and think about it for a week. you know this. you’ve seen it",
     "traditions": "sunday dinner, every week, no excuses. mom still sets a place for you sometimes. i never told you that",
     "oldtimes": "remember when we used to stay up until four playing video games? i still have the save file. i can’t delete it",
-    "pressure": "everyone’s got a plan for me. scouts, dad, coach. nobody’s asked if it’s my plan. you’d have asked. you always asked"
+    "pressure": "everyone’s got a plan for me. scouts, dad, coach. nobody’s asked if it’s my plan. you’d have asked. you always asked",
+    "vales": "the vales. ok. that’s a long one. how much time do u have"
    },
    "compliment": [
     "aw, thanks. you too",
@@ -942,7 +957,7 @@
     "dex": "dex and i got into it sophomore year. he called me ‘a brochure’. it stuck with me because it was kind of true",
     "marshall": "marshall tutored me through stats and never told a soul. he’s a good guy under all the vocabulary",
     "cruz": "cruz throws my after-parties. he knows everyone. i’m not sure anyone knows him",
-    "tiff": "tiff and i went to one formal together. she critiqued my tie for forty minutes. we’re friends now",
+    "tiff": "tiff’s funny when she forgets 2 be tiff. our parents have… plans. it’s a lot. ask me abt it sometime when i’m sitting down",
     "mika": "mika beat me at arm wrestling at a party. left-handed. i demanded a rematch. lost that too"
    },
    "nogossip": "ah, i shouldn’t. you know me, i don’t like drama",
@@ -1125,6 +1140,28 @@
       ]
      },
      "text": "Nori sneezed at the café and there was, like, a little cloud? With a sound effect? Kowalski saw it too. We don’t talk about it."
+    },
+    {
+     "if": {
+      "flag": [
+       "it_warned@{g}"
+      ]
+     },
+     "text": "Hey, did Tiff say something to you about me? People keep going quiet when I walk up. I’m not anybody’s rule."
+    },
+    {
+     "if": {
+      "saw": [
+       "court_tie"
+      ],
+      "rel": [
+       "ethan",
+       "f",
+       50,
+       null
+      ]
+     },
+     "text": "My mom framed the brochure one. I’m looking off to the side in it. She asked what at. I said a bird."
     }
    ],
    "gift": [

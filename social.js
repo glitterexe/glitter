@@ -15,10 +15,23 @@ note(g,text,go){const N=this.W.notes,same=N.find(n=>n.new&&n.g===g&&n.text===tex
 unread(g,chat){return this.W.notes.filter(n=>n.new&&n.g===g&&(n.go?.[0]==='chat')===chat).length},
 // What she does there.
 share(g,text,fit){const me=this.W.me[g];if(!fit)return this.post(g,text);this.did(g,'look');me.shared=(me.shared|0)+1;const stars=this.level(fit,{vibe:this.top(fit)});
-if(me.posted!==this.day){me.posted=this.day;this.grow(g,this.pop.stars[stars]+(this.top(fit)===this.trend.vibe?this.pop.trend:0))}return this.post(g,text,{fit:copy(fit),bg:room(g).bg,stars})},
+if(me.posted!==this.day){me.posted=this.day;this.grow(g,this.pop.stars[stars]+(this.top(fit)===this.trend.vibe?this.pop.trend:0))}const p=this.post(g,text,{fit:copy(fit),bg:room(g).bg,stars});if(me.envied!==this.day&&this.W.flags['gloss_in@'+g]!=null&&this.top(fit)===this.trend.vibe){me.envied=this.day;this.envy(p,this.posts.gloss.trend)}return p},
+// ---- the GLOSS challenge (gloss in world.json), her first: once Cruz has told her about it (gloss_on) she enters an outfit that earns at least a star. The other two post theirs, a rival has something to say about every one of them,
+// and GLOSS gives its verdict the next morning. After that, a rival also notices whatever she posts that is on the week's trend.
+entry(g){const F=this.W.flags;return F['gloss_on@'+g]!=null&&F['gloss_in@'+g]==null},
+compete(g){const W=this.W,G=this.gloss,n=this.level(S.fits[g],{event:G.dress}),X=this.posts.gloss,F=W.flags;if(!n||!this.entry(g))return;
+for(const x of this.girls)if(x!==g&&F['gloss_in@'+x]==null&&F['gloss_by@'+x]==null){F['gloss_by@'+x]=W.t;this.envy(this.post(x,G.says[x],{fit:copy(this.looks[G.dress][x]),bg:room(x).bg,stars:3}),X.pals[x])}
+const p=this.share(g,G.says[g],S.fits[g]);p.stars=n;F['gloss_in@'+g]=W.t;this.envy(p,X.tiff[n]);if(n>1)p.com.push({by:'ethan',text:this.pick(X.ethan),t:W.t},{by:'tiff',to:'ethan',text:this.pick(X.hey),t:W.t});
+const[text,fans,gems]=G.result[n];W.queue.push({t:(this.day+1)*4,g,do:[{post:['gloss',text]},{comment:['tiff',this.pick(X.tiff[n])]},{fans},{gems},{note:['GLOSS has judged your outfit ✧',['web']]}]});return p},
+envy(p,L){const n=this.ids.find(x=>this.P[x].rival),r=this.W.rel[p.by][n];this.comment(p,n,this.pick(r.w>=45&&r.w>r.r?this.posts.comment[n].love:L));this.bump(r,{r:1,f:1})},
+// ---- somebody who has decided a person is theirs (claims in people.json, claim in social.json): she flirts under his posts, and lets a girl who keeps commenting there know she has been seen.
+claim(p){const n=this.ids.find(x=>this.P[x].claims===p.by),C=this.posts.claim[n];if(!C||this.rnd()>.65)return;this.comment(p,n,this.pick(C.flirt));if(this.rnd()<.6)p.com.push({by:p.by,to:n,text:this.pick(C.he),t:this.W.t})},
+guard(g,p){const n=this.ids.find(x=>this.P[x].claims===p.by),C=this.posts.claim[n];if(!C)return;const r=this.W.rel[g][n],his=this.W.rel[g][p.by],k=his.seen=(his.seen||0)+1;if(k<2)return;
+const ok=r.w>=45&&r.w>r.r;p.com.push({by:n,to:g,text:this.fill(this.pick(ok?C.soft:C.shade[k<3?0:k<6?1:2]),{g}),t:this.W.t});this.note(g,this.first(n)+' replied to you on '+this.first(p.by)+'’s post',['post',p.id]);if(ok)return;this.bump(r,{r:2,f:1});
+if(his.f>=50&&k>2&&this.rnd()<.6)p.com.push({by:p.by,to:n,text:this.pick(C.stop),t:this.W.t})},
 heart(g,p){if(p.likes.includes(g))return;p.likes.push(g);if(this.P[p.by])this.bump(this.W.rel[g][p.by],{f:1})},
 // The first comment of the day to someone is the one that lands.
-remark(g,p,tone,text){this.did(g,'nice',2);text=text||'';tone=this.hear(tone,text);this.comment(p,g,text||this.pick(this.say[tone]));(p.said??=[]).push(g);if(this.P[p.by])this.land(g,p,p.by,tone,text)},
+remark(g,p,tone,text){this.did(g,'nice',2);text=text||'';tone=this.hear(tone,text);this.comment(p,g,text||this.pick(this.say[tone]));(p.said??=[]).push(g);if(this.P[p.by]){this.land(g,p,p.by,tone,text);this.guard(g,p)}},
 // She answers someone under a post: each comment once, a few rounds at most.
 back(g,p,m,tone,text){m.re=1;text=text||'';tone=this.hear(tone,text);p.com.push({by:g,to:m.by,text:text||this.pick(this.say[tone]),t:this.W.t});this.land(g,p,m.by,tone,text)},
 answerable(g,p,m){return!!this.P[m.by]&&!this.P[m.by].page&&!m.re&&(m.to===g||p.by===g&&!m.to)&&p.com.filter(c=>c.by===g).length<4},
@@ -61,7 +74,7 @@ add(g,n){const me=this.W.me[g];if(me.reqs.includes(n))return this.befriend(g,n);
 befriend(g,n){const me=this.W.me[g];if(!me.friends.includes(n))me.friends.push(n);me.reqs=me.reqs.filter(x=>x!==n);delete me.asked[n];this.bump(this.W.rel[g][n],{f:5,w:3})},
 // Someone posts one of their own updates, each once before any repeats.
 update(n){const L=this.posts.status[n]||[],u=this.W.npc[n].used,can=()=>L.map((s,i)=>i).filter(i=>!u.includes(i)&&this.test(L[i].if,{who:n}));let ok=can();
-if(!ok.length){u.length=0;ok=can()}if(!ok.length)return;const i=this.pick(ok);u.push(i);return this.post(n,L[i].text||L[i],L[i].pic&&{pic:L[i].pic})},
+if(!ok.length){u.length=0;ok=can()}if(!ok.length)return;const i=this.pick(ok);u.push(i);const p=this.post(n,L[i].text||L[i],L[i].pic&&{pic:L[i].pic});this.claim(p);return p},
 // Someone reads what is new since they last looked, and likes or answers what they care about. Friends and crushes get noticed; so do rivals.
 browse(n){const W=this.W,p=this.P[n],L=this.posts.comment[n]||{},me=W.npc[n];
 for(const q of W.feed.slice(-14)){if(q.id<=me.seen||q.by===n)continue;const girl=this.girls.includes(q.by);let care,kind;

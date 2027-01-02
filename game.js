@@ -17,7 +17,7 @@ function change(fit){undo.push([who,copy(S.fits[who])]);redo=[];S.fits[who]=fit;
 // Undo and redo only ever touch the girl you are playing.
 function step(a,b){const i=a.map(x=>x[0]).lastIndexOf(who);if(i<0)return;const[x]=a.splice(i,1);b.push([who,copy(S.fits[who])]);S.fits[who]=x[1];render()}
 // The girl you pick is remembered, and a scene she is in the middle of waits for her.
-function turn(g){look=-1;Vibe.aim();Life.prep=null;who=S.who=g;World.turn(g)}
+function turn(g){look=-1;Vibe.aim();Life.prep=null;World.alt=null;who=S.who=g;World.turn(g);if(World.W.scene?.id==='pixie_hi')Object.assign(Life,{on:true,tab:'out',view:null})}
 // Where an item goes in an outfit: its rack, or its own place there (leg warmers go with socks, a necklace with earrings).
 const place=(c,id)=>{const s=ITEM[id].layering.slot;return RACK[c]?.places?.includes(s)?s:c};
 function wear(c,id){const f=copy(S.fits[who]),k=place(c,id);if(ITEM[id].original){delete f.Hair;return change(f)}
@@ -190,7 +190,7 @@ addEventListener('pointerup',end);addEventListener('pointercancel',end);
 pull.addEventListener('click',e=>{if(moved){moved=false;e.stopPropagation();e.preventDefault()}},true);
 $('grip').onclick=()=>resize({down:'mid',mid:'up',up:'mid'}[size])}
 // Opens a saved game: the one she played last, or slot n.
-function begin(n){S=Save.load(Object.keys(DOLLS),n);S.peek??=[];S.met??=Object.keys(ITEM).map(id=>Save.first?tag(id):id);undo=[];redo=[];look=-1;cat='Tops';kind='';Beauty.on=false;Vibe.aim();Vibe.only('vibe','');Life.reset();
+function begin(n){World.alt=null;S=Save.load(Object.keys(DOLLS),n);Save.moments();S.peek??=[];S.met??=Object.keys(ITEM).map(id=>Save.first?tag(id):id);undo=[];redo=[];look=-1;cat='Tops';kind='';Beauty.on=false;Vibe.aim();Vibe.only('vibe','');Life.reset();
 World.start(Object.keys(DOLLS),who=DOLLS[S.who]?S.who:S.world?.scene?.g||who);turn(who);Life.on=S.at!=='closet';if(World.W.scene){Life.on=true;Life.tab='out'}resize('mid');render()}
 const json=u=>fetch(u).then(r=>{if(!r.ok)throw u;return r.json()});
 Promise.all(['game.json','wardrobe.json','atlas.json','themes.json','beauty.json','beauty/faces.json','beauty/shapes.json','world.json','people.json','social.json','talk.json','story.json','places.json','scenes.json','semester.json'].map(json)).then(([g,w,a,t,b,f,own,...life])=>{World.load(...life);THEMES=t.themes;SOON=t.soon;

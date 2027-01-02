@@ -1,5 +1,5 @@
 {
- "about": "What people post on PixiePage. status: their own updates, used one by one in a random order (a line may have its own if, like the ones in story.json). away: their away messages. comment: what they write under a post. nice = they like the person, tease = friendly, shade = tension, flirt = sparks, love = an outfit in their taste. {name} = whose post it is. A status may have pic = one of their photos. fit: what they write with an outfit post; battle: what they say when they lost or won a style battle. reply: what they answer when she comments: great = it landed, ok, bad = it hurt, cold = she flirted too soon. spotted: what a gossip posts after she is seen on a date ({me}, {who}, {place}). comment pools also: snark (a rival picking at her outfit posts), pet (the same rival once she is in her entourage), famous (used now and then once she has a following). sore = what a rival posts after losing a style battle. battle.X.bow = when she lets them win. reply: sweet, funny, flirty, bold, shady, mean, sorry and ask answer the way she said it; about = subjects (on = words) they have their own answer for, nice or mean; great/ok/bad/cold are the fallbacks and what they say in person. hear: words that decide how a typed comment lands. defend, stir and cheer: who steps in when she is mean. word: what people say about her (shown on pages with hears).",
+ "about": "What people post on PixiePage. status: their own updates, used one by one in a random order (a line may have its own if, like the ones in story.json). away: their away messages. comment: what they write under a post. nice = they like the person, tease = friendly, shade = tension, flirt = sparks, love = an outfit in their taste. {name} = whose post it is. A status may have pic = one of their photos. fit: what they write with an outfit post; battle: what they say when they lost or won a style battle. reply: what they answer when she comments: great = it landed, ok, bad = it hurt, cold = she flirted too soon. spotted: what a gossip posts after she is seen on a date ({me}, {who}, {place}). comment pools also: snark (a rival picking at her outfit posts), pet (the same rival once she is in her entourage), famous (used now and then once she has a following). sore = what a rival posts after losing a style battle. battle.X.bow = when she lets them win. reply: sweet, funny, flirty, bold, shady, mean, sorry and ask answer the way she said it; about = subjects (on = words) they have their own answer for, nice or mean; great/ok/bad/cold are the fallbacks and what they say in person. hear: words that decide how a typed comment lands. defend, stir and cheer: who steps in when she is mean. word: what people say about her (shown on pages with hears). gloss: what a rival writes under every outfit entered in the GLOSS challenge, by its stars (tiff), under the other girls’ (pals), and on trend weeks (trend); ethan and hey = him, and her answer to him. claim: for someone with claims in people.json: flirt under his posts, he = what he answers, shade = what she says to a girl who comments there a lot (from the second time, sharper each time), soft = the same once they get along, stop = him stepping in.",
  "status": {
   "pixie": [
    "✧ welcome to all the new faces on PixiePage! be nice or be gone ✧",
@@ -2184,5 +2184,103 @@
   "good": "They like you. They’d like to be you, a little.",
   "mixed": "Split down the middle, and nobody will shut up about it.",
   "quiet": "Curious. They’re still deciding."
+ },
+ "gloss": {
+  "tiff": [
+   [
+    "oh sweetie. no. who let u post this",
+    "this is the GLOSS challenge not the lost & found"
+   ],
+   [
+    "it’s SO brave 2 enter when u r still learning ✧",
+    "cute!! i wore that 2 a dentist appointment once",
+    "i can see the idea. it’s behind u. waving"
+   ],
+   [
+    "ok it’s fine. it’s FINE. the shoes r doing all the work",
+    "not bad 4 a first try. i’ve had 2 yrs of first places but not bad",
+    "who told u abt that color. that’s my color. i’m calling someone"
+   ],
+   [
+    "no. no no no. it’s the FIRST DAY",
+    "ok who’s ur stylist & r they scared of me",
+    "i’m not jealous i’m just going 2 need the receipts 4 every single piece",
+    "the lighting. it’s the lighting. it has 2 b the lighting",
+    "i had this idea first. i just didn’t tell anyone. or do it"
+   ]
+  ],
+  "pals": {
+   "bella": [
+    "a BOW on a BOW. who raised u. (where is it from)",
+    "this is a lot of pink 4 someone who isn’t me"
+   ],
+   "luna": [
+    "the moon called. it wants its dress back. (it’s pretty. shut up)",
+    "i didn’t know sad girls were allowed 2 look like that"
+   ],
+   "angel": [
+    "ok legs. we GET it",
+    "she’s not even smiling. that’s MY move"
+   ]
+  },
+  "ethan": [
+   "wow. hi. wow",
+   "WHOA. ok. i’m telling everyone i know u",
+   "u look like. um. u look really good"
+  ],
+  "hey": [
+   "ethan. it’s a COMPETITION. u can’t just say that",
+   "ethan u said “nice” on mine. “nice.”",
+   "he means it’s ok. he says wow 2 sandwiches"
+  ],
+  "trend": [
+   "entering the trend again. cute. so am i. in a better skirt",
+   "GLOSS likes this?? GLOSS needs glasses",
+   "ok i’d wear it. i’d wear it BETTER. but i’d wear it",
+   "everyone calm down it’s just a perfect outfit",
+   "saving this. 2 b mad at later"
+  ]
+ },
+ "claim": {
+  "tiff": {
+   "flirt": [
+    "my favorite quarterback ♡",
+    "u looked good 2day. u should stand next 2 me more",
+    "save me a seat sunday ;) mom says hi 2 ur mom",
+    "this is so cute. we should match next time ♡",
+    "ur arm must b tired. i have 2 hands & no plans"
+   ],
+   "he": [
+    "haha thx tiff!!",
+    "ok!! hi mrs. vale!!",
+    "haha. um. thanks!",
+    "i’m good but thank u!!"
+   ],
+   "shade": [
+    [
+     "oh ur on here a lot ✧",
+     "hi!! didn’t see u there. again"
+    ],
+    [
+     "{me} has anyone told u he has other friends",
+     "3 comments. do u need a hobby. i can recommend 1",
+     "it’s giving fan club president ✧"
+    ],
+    [
+     "babe this is a page not a treehouse",
+     "at this point just move in",
+     "ok does he pay u or is this volunteer work"
+    ]
+   ],
+   "soft": [
+    "oh look it’s her again. (hi.) (i’m fine with it.) (i’m mostly fine with it.)",
+    "get a room. a tasteful 1. i’ll help u pick the curtains"
+   ],
+   "stop": [
+    "tiff. b nice. she’s known me since i had no front teeth",
+    "she can comment as much as she wants!! i like it",
+    "hey!! that’s my oldest friend ur talking 2"
+   ]
+  }
  }
 }

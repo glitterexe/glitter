@@ -6,9 +6,13 @@ const top=mk('div','site',0,page);mk('b',0,World.site.name,top);mk('small',0,Wor
 if(v==='feed')this.feed(g,page);else if(v==='me')this.who(g,page);else if(v==='who')this.who(this.view[1],page);else if(v==='people')this.people(g,page);else if(v==='alerts')this.alerts(g,page);else if(v==='lobby')this.hall(g,page);
 else{const p=W.feed.find(p=>p.id===this.view[1]);p?this.card(p,page):mk('p',0,'That post is gone.',page)}},
 feed(g,page){const W=World.W,me=W.me[g],mk=this.mk,row=mk('div','row',0,page),inp=mk('input',0,0,row);inp.placeholder='What’s up, '+World.first(g)+'?';inp.maxLength=140;inp.setAttribute('aria-label','Your status');
-mk('button',0,'Post',row,()=>{const t=inp.value.trim();if(t){World.share(g,t);render()}});mk('button','on','Post my outfit ✧',row,()=>{World.share(g,inp.value.trim()||'outfit of the day ✧',S.fits[g]);render()});
+mk('button',0,'Post',row,()=>{const t=inp.value.trim();if(t){World.share(g,t);render()}});if(World.entry(g))this.contest(g,page);mk('button','on','Post my outfit ✧',row,()=>{if(World.entry(g)&&World.compete(g))return render();World.share(g,inp.value.trim()||'outfit of the day ✧',S.fits[g]);render()});
 const sw=mk('div','chips',0,page);mk('button',this.all?'on':'','Everyone',sw,()=>{this.all=true;render()});mk('button',this.all?'':'on','Friends',sw,()=>{this.all=false;render()});
 const L=W.feed.filter(p=>this.all||p.by===g||me.friends.includes(p.by)).slice(-30).reverse();for(const p of L)this.card(p,page);if(!L.length)mk('p',0,'Nothing here yet. Pass some time and see who posts ✧',page)},
+// The GLOSS challenge, at the top of the feed until she has entered.
+contest(g,page){const mk=this.mk,G=World.gloss,c=mk('section','card',0,page),t={event:G.dress},goal=this.glossGoal();mk('h3',0,G.name+' ✧',c);mk('p',0,G.text,c);const n=this.stars(S.fits[g],t,c),r=mk('div','chips',0,c),
+b=mk('button','on','Enter this outfit ✧',r,()=>{const p=World.compete(g);if(p)this.open('web',['post',p.id])});b.disabled=!n;mk('button',n?'':'on',n?'Change outfit':'Get dressed ▸',r,()=>this.dress(goal))},
+glossGoal(){const G=World.gloss;return{title:G.name.replace('The ','the '),target:{event:G.dress},back:()=>this.open('web',['feed'])}},
 // A style battle under someone's outfit: what the challenge wants, how hers does, and a way to go and dress for it. A rival can also be let win.
 duel(g,p,tx){const mk=this.mk,b=p.battle,t=World.aimOf(p),v=b.vs[g],n=World.first(p.by),h=mk('p','field',0,tx);mk('b',0,'Style battle ✧ '+(b.name||World.vibes[t.vibe].name),h);for(const k of World.wants(t))Vibe.chip(k,h);if(b.text)mk('p','hint',b.text,tx);
 if(v)return void mk('p','win',v[2]?'You let '+n+' have this one.':(v[1]?'You win! ✧ ':'So close. ')+'You '+v[0]+' · '+n+' '+b.score,tx);this.stars(S.fits[g],t,tx);const r=mk('div','chips',0,tx);

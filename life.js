@@ -29,7 +29,7 @@ else{s.style.background='linear-gradient(135deg,'+p.color+')';s.style.fontSize=p
 // A copy of an item's closet picture, for outfits laid out flat.
 lay(id){const c=document.createElement('canvas'),s=SPR['thumb-'+id],f=s?.frame;if(!s)return c;c.width=f.width;c.height=f.height;sheet(s.atlas).then(i=>c.getContext('2d').drawImage(i,f.x,f.y,f.width,f.height,0,0,f.width,f.height),()=>0);return c},
 // ---- the screen
-render(pg){const W=World.W,g=who;if(!W.scene&&World.closed(g,W.me[g].at))W.me[g].at=null;if(!W.scene){World.journal(g);if(W.me[g].turned)this.turnPage(g)}   // the party is over: she is home
+render(pg){if(World.alt&&!(World.alt.scene&&this.tab==='out'))World.alt=null;const W=World.W,g=who;if(!W.scene&&World.closed(g,W.me[g].at))W.me[g].at=null;if(!W.scene){World.journal(g);if(W.me[g].turned)this.turnPage(g)}   // the party is over: she is home
 const d=World.date(),st=$('stage'),page=$('page'),sc=W.scene,at=sc&&this.tab==='out'?sc.place:World.room(g),sp=World.spots[at];document.body.classList.remove('vanity');st.classList.remove('mirror','pair','crowd');$('doll').style.transform='';
 st.dataset.when=(sp?sp.name+' · ':'')+d.mark+' '+d.text+' · '+d.slot;if(sp)st.style.background=this.scenery(at);
 // A scene that matters takes the whole screen (film). Reading tabs on a phone get the room instead of her picture (read in style.css).
@@ -50,9 +50,9 @@ turnPage(g){if($('turned'))return;const W=World.W,ch=W.me[g].turned,C=World.sem.
 for(const q of World.musts(g,ch-1))mk('p','todo done','✓ '+q.text,c);mk('hr',0,0,c);mk('small',0,ch<C.length-1?'Next':'The rest is yours',c);mk('h3',0,'Chapter '+(ch+1)+' · '+C[ch].title,c);mk('p',0,C[ch].text,c);
 mk('button','on','Start chapter '+(ch+1)+' ▸',c,()=>{delete W.me[g].turned;o.remove();Save.mark(S,g);this.open()}).focus()},
 // One step from her agenda, as a button: who or what it is about, what to do, and where. Tapping it takes her straight there.
-step(a,box,cls=''){const mk=this.mk,b=mk('button','step '+cls+(a.hot?' hot':''),0,box,()=>this.take(a));if(a.who)b.append(this.face(a.who,38));else mk('i',0,a.hot||a.lead?'✧':a.gem?'○':a.sleep?'☾':a.wait?'☁':'✉',b);const t=mk('span','t',0,b);mk('b',0,a.t,t);mk('small',0,a.s,t);mk('span','cost',a.skip?'Skip to it ▸':a.wait?'Pass time ▸':a.lead&&(a.lead.next||a.lead.slot>World.slot)?'Wait ▸':'Go ▸',b);return b},
-take(a){const g=who;this.told=null;if(a.skip){World.skip(g,a.skip);return this.open()}if(a.plan){if(a.plan.scene)return this.ready(a.plan);World.join(g,a.plan);return this.open('chat',['chat',a.plan.who])}
-if(a.play)return this.ready({play:a.play,title:a.t,place:'home',slot:World.slot});if(a.lead)return this.ready(a.lead);if(a.sleep)return this.sleep(g);if(a.wait){World.pass(g);return render()}const[k,...v]=a.go;this.open(k,v.length?v:null)},
+step(a,box,cls=''){const mk=this.mk,b=mk('button','step '+cls+(a.hot?' hot':''),0,box,()=>this.take(a));if(a.who)b.append(this.face(a.who,38));else mk('i',0,a.hot||a.lead?'✧':a.gem?'○':a.sleep?'☾':a.wait?'☁':'✉',b);const t=mk('span','t',0,b);mk('b',0,a.t,t);mk('small',0,a.s,t);mk('span','cost',a.skip?'Skip to it ▸':a.dress?'Get dressed ▸':a.wait?'Pass time ▸':a.at>World.slot?'Wait ▸':a.lead&&(a.lead.next||a.lead.slot>World.slot)?'Wait ▸':'Go ▸',b);return b},
+take(a){const g=who;this.told=null;if(a.dress)return World.level(S.fits[g],{event:World.gloss.dress})?this.open('web',['feed']):this.dress(this.glossGoal());if(a.skip){World.skip(g,a.skip);return this.open()}if(a.plan){if(a.plan.scene)return this.ready(a.plan);World.join(g,a.plan);return this.open('chat',['chat',a.plan.who])}
+if(a.play){for(const t=World.day*4+(a.at||0);World.W.t<t;)World.pass(g);return this.ready({play:a.play,title:a.t,place:'home',slot:World.slot})}if(a.lead)return this.ready(a.lead);if(a.sleep)return this.sleep(g);if(a.wait){World.pass(g);return render()}const[k,...v]=a.go;this.open(k,v.length?v:null)},
 sleep(g){Vibe.aim();World.W.me[g].at=null;World.sleep(g);App.banner('Good morning ☀ '+World.date().text);this.open()},
 // ---- PixieChat: the buddy list, then one conversation
 chat(g,page){const W=World.W,me=W.me[g],mk=this.mk,id=this.view?.[1];if(id)return this.thread(g,id,page);
@@ -68,16 +68,20 @@ const md=World.P[n].moods?.[W.npc[n].mood]?.text;if(md&&World.stage(g,n)>1)mk('s
 const plan=World.plan(g,n),r=mk('div','answers',0,page);if(plan)return void mk('button','on',plan.scene?'It’s time. Go to '+World.spots[plan.place].name+' ✧':'Join: '+plan.title+' ✧',r,()=>{if(plan.scene)return this.ready(plan);World.join(g,plan);render()});
 const next=W.cal.find(e=>e.g===g&&e.who===n&&e.state==='yes'&&e.t>W.t);if(next)mk('p','tell','✧ Plan: '+next.title+' · '+this.when(next.t)+'. It’s in your Calendar. Pass time until then and a button to go shows up right here.',page);
 if(c.conv){for(const o of World.choices(g,n))mk('button',0,o.text,r,()=>{World.choose(g,n,o);render()});return}
-if(pal)return void mk('p','hint','She’ll text when something happens. Or have her over: check Today in My place.',page);if(!W.me[g].friends.includes(n))return void mk('p','hint','Add '+World.first(n)+' as a friend to message them.',page);
+if(n==='pixie')mk('button','on','Ask Pixie how something works ✧',mk('div','chips',0,page),()=>this.open('room',['help']));if(pal)return void mk('p','hint','She’ll text when something happens. Or find her in the living room: check Today in My place.',page);if(!W.me[g].friends.includes(n))return void mk('p','hint','Add '+World.first(n)+' as a friend to message them.',page);
 const T=World.topics(g,n),open=this.pick&&T.find(t=>t[0]===this.pick);r.className='chips';
 if(open){mk('button',0,'‹',r,()=>{this.pick=null;render()}).setAttribute('aria-label','Back');for(const[a,label]of open[2])mk('button',0,label,r,()=>{this.pick=null;World.speak(g,n,open[0],a);render()})}
 else for(const[k,label,args,done]of T)mk('button',0,label,r,()=>{if(args)this.pick=k;else World.speak(g,n,k);render()}).disabled=done;
 mk('p','hint',T.every(t=>t[3])?'You’ve talked about everything today. Tomorrow’s another day ♡':on?(T.some(t=>t[0]==='meet')?'Hang out online starts right now. Meet up makes a plan for later, somewhere on campus.':''):World.first(n)+' is away and will answer when they’re back online.',page)},
 // ---- replays (World.replay): she comes back to the page she picked it from.
-replay(id,from){World.replay(who,id);this.from=from;this.open('out')},
+async replay(id,from){const k=World.moment(who,id),then=Save.have.has(k)?await Save.moment(k):null;this.from=from;World.replay(who,id,then);this.open('out')},
+// The end of a scene she went back to: on from here, or back to her own story. Nothing is changed until she says so.
+ended(w){World.alt=null;const g=who,mk=this.mk,o=mk('div',0,0,document.body),c=mk('section','card',0,o),day=World.date(w.t),shut=f=>()=>{o.remove();f()};o.id='turned';mk('small',0,'End of scene ✧',c);mk('h3',0,'Keep this version?',c);
+mk('p',0,'Your story can go on from right here: '+day.text+', '+day.slot.toLowerCase()+'. Whatever came after it happens again, your way, for all three girls. Your outfits, looks and shop clothes stay.',c);
+mk('button','on','Continue from here ▸',c,shut(()=>{const old=S.world;Save.keep('undo',{world:old});S.undo=this.when(old.t);World.rejoin(w,g);this.open()})).focus();mk('button',0,'Back to where I was',c,shut(()=>this.open('room',this.from||['scrapbook','replay'])))},
 // On with the scene: her answer, or the next line. Leaving one waits for her, except a replay, which just ends.
-next(o){const sc=World.W.scene;o?World.choice(o):World.tap();sc.re&&World.W.scene!==sc?this.open('room',this.from||['scrapbook','replay']):render()},
-quit(){if(World.W.scene.re){World.finish();return this.open('room',this.from||['scrapbook','replay'])}this.open()},
+next(o){const sc=World.W.scene,w=World.alt;o?World.choice(o):World.tap();if(w&&!w.scene)return this.ended(w);sc.re&&World.W.scene!==sc?this.open('room',this.from||['scrapbook','replay']):!World.W.scene&&sc.place==='home'?this.open():render()},
+quit(){if(World.alt){World.alt=null;return this.open('room',this.from||['scrapbook','replay'])}if(World.W.scene.re){World.finish();return this.open('room',this.from||['scrapbook','replay'])}this.open()},
 // A place's picture (or its painted stand-in until there is art), dimmed in the evening if it was painted in daylight.
 scenery(s){const p=World.spots[s],d=p.dark?.[World.slot]||0,c=`rgb(38 22 78/${d})`;return(d?`linear-gradient(${c},${c}),`:'')+(p.art?`url(places/${p.art===true?s:p.art}.webp) ${p.pos||'50%'}/cover,`:'')+p.bg},
 // ---- going out: the map, then a place (who is there, what to do), then a scene
@@ -86,15 +90,15 @@ scenery(s){const p=World.spots[s],d=p.dark?.[World.slot]||0,c=`rgb(38 22 78/${d}
 ready(e){this.prep=e;this.since=World.W.t;this.open('out')},
 dress(goal){const t=goal.target;Vibe.aim(goal);this.leave(t.vibe||t.event,t.vibe?'vibe':'event')},
 stars(fit,t,box){const n=World.level(fit,t),p=this.mk('p','stars',0,box);this.mk('b',0,Vibe.stars(n),p);p.append(' '+Vibe.tip(fit,t));return n},
-wear(g,s,box,n){const mk=this.mk,T=n&&World.P[n].taste||{},line=(t,K)=>{if(!K.length)return;const f=mk('p','field',0,box);mk('b',0,t,f);for(const k of K)Vibe.chip(k,f)};
-line('The look here',World.code(s));if(n)line(World.first(n)+' likes',Object.keys(T).filter(k=>T[k]>=1.2));
-const o=World.spots[s].wear,goal=o&&{title:World.spots[s].name,target:{event:o},back:()=>this.open('out')};if(o)this.stars(S.fits[g],goal.target,box);
+wear(g,s,box,n,dress){const mk=this.mk,T=n&&World.P[n].taste||{},line=(t,K)=>{if(!K.length)return;const f=mk('p','field',0,box);mk('b',0,t,f);for(const k of K)Vibe.chip(k,f)};
+line('The look here',dress?World.occasions[dress]:World.code(s));if(n)line(World.first(n)+' likes',Object.keys(T).filter(k=>T[k]>=1.2));
+const o=dress||World.spots[s].wear,goal=o&&{title:dress?World.occasionNames[dress].toLowerCase():World.spots[s].name,target:{event:o},back:()=>this.open('out')};if(o)this.stars(S.fits[g],goal.target,box);
 const r=mk('div','chips',0,box),f=S.books[g].find(f=>f.for===o);if(f)mk('button','on','Wear '+(f.name||'my '+World.occasionNames[f.for]+' look'),r,()=>{dress(f)});
 mk('button',0,'Change outfit',r,()=>goal?this.dress(goal):this.leave());if(goal)mk('button',0,'Shop for it 💎',r,()=>{Vibe.aim(goal);this.open('room',['shop'])})},
 out(g,page){const W=World.W,me=W.me[g],mk=this.mk,s=me.at,sp=World.spots[s];if(W.scene)return this.scene(g,page);
-const e=this.prep,lead=e&&!e.scene;if(e&&this.since===W.t&&(lead||W.cal.includes(e))){const c=mk('section','card',0,page),q=World.scenes[e.id],hid=lead&&!e.play&&(q?.any||World.P[e.who]?.secret?.includes(e.place)),done=()=>{this.prep=null;Vibe.aim()};
-mk('h3',0,'Getting ready ✧',c);mk('p',0,(lead&&!e.play?hid?'Something’s happening':q?World.first(e.who)+' has something to say':'Time with '+World.first(e.who):e.title)+' · '+World.spots[e.place].name+(lead&&(e.next||e.slot>World.slot)?' · '+(e.next?'tomorrow, ':'')+World.calendar.slots[e.slot].toLowerCase():''),c);this.wear(g,e.place,c,hid?0:e.who);
-const r=mk('div','answers',0,page);mk('button','on','I’m ready ▸',r,()=>{done();e.play?World.play(g,e.play):lead?World.follow(g,e):World.arrive(g,e);render()});return void mk('button',0,'Not yet',r,()=>{done();render()})}this.prep=null;
+const e=this.prep,lead=e&&!e.scene;if(e&&this.since===W.t&&(lead||W.cal.includes(e))){const c=mk('section','card',0,page),q=World.scenes[e.id||e.play],need=q?.strict&&!World.level(S.fits[g],{event:q.dress}),hid=lead&&!e.play&&(q?.any||World.P[e.who]?.secret?.includes(e.place))&&!q?.dress,done=()=>{this.prep=null;Vibe.aim()};
+mk('h3',0,'Getting ready ✧',c);mk('p',0,(lead&&!e.play?hid?'Something’s happening':q?(q.dress?q.title:World.first(e.who)+' has something to say'):'Time with '+World.first(e.who):e.title)+' · '+World.spots[e.place].name+(lead&&(e.next||e.slot>World.slot)?' · '+(e.next?'tomorrow, ':'')+World.calendar.slots[e.slot].toLowerCase():''),c);this.wear(g,e.place,c,hid?0:e.who,q?.dress);if(need)mk('p','tell','This one’s a dress-up night. Put on something '+World.occasionNames[q.dress].toLowerCase()+' first ♡',c);
+const r=mk('div','answers',0,page);mk('button','on','I’m ready ▸',r,()=>{done();e.play?World.play(g,e.play):lead?World.follow(g,e):World.arrive(g,e);render()}).disabled=!!need;return void mk('button',0,'Not yet',r,()=>{done();render()})}this.prep=null;
 if(sp&&sp.open&&!sp.open[World.slot]){me.at=null;App.banner(sp.name+' is closed for the night. You head home.');return render()}
 if(!sp){const now=World.leads(g).filter(l=>l.slot===World.slot),r=mk('div','chips',0,page);mk('span','slot','You’re in '+World.wearing(g),r);mk('button',0,'Change outfit',r,()=>this.leave());mk('span','hint','★ = how your outfit suits each place',r);for(const a of World.areas){const c=mk('section','card',0,page),soon=a.spots.filter(id=>World.spots[id].soon);mk('h3',0,a.name,c);mk('p',0,a.about,c);
 for(const id of a.spots){const p=World.spots[id],later=World.early(g,id);if(p.soon||World.closed(g,id)&&!later&&!World.today(g,id).length)continue;if(later){const b=mk('button','line',0,c),t=(mk('span','spot',0,b).style.background=this.scenery(id),mk('span','t',0,b));b.disabled=true;mk('b',0,p.name,t);mk('small',0,'🔒 Opens in chapter '+(World.gate[id]+1),t);continue}const shut=p.open&&!p.open[World.slot],due=World.today(g,id).length,new_=!shut&&now.find(l=>l.place===id),b=mk('button','line'+(due?' on':''),0,c,()=>{World.closed(g,id)?this.ready(World.today(g,id)[0]):new_?this.ready(new_):(World.go(g,id),render())}),t=(p.art&&(mk('span','spot',0,b).style.background=this.scenery(id)),mk('span','t',0,b));b.disabled=!!p.soon||shut;const see=World.there(id).filter(n=>!World.P[n].secret?.includes(id)&&World.P[n].at);mk('b',0,(due||new_?'✧ ':'')+p.name,t);mk('small',0,shut?'closed right now':new_?(World.P[new_.who].secret?.includes(id)||World.scenes[new_.id].any?'Something’s happening here':World.first(new_.who)+' has something to say'):p.about,t);if(!shut&&p.wear){const s=mk('small','look',Vibe.stars(World.level(S.fits[g],{event:p.wear}))+' ',t);for(const k of World.code(id))Vibe.chip(k,s)}if(!shut&&see.length){const r=mk('span','whos',0,t);for(const n of see)r.append(this.face(n,30))}if(new_)b.classList.add('fresh')}
@@ -126,8 +130,8 @@ for(const n of sc.cast){const f=this.mk('figure',(n===by?'on':by?'off':'')+(B(n)
 // ---- a scene that matters, full screen: the place, the people, one line at a time in a box, then her choices. ✕ leaves it for later; it waits under Go out.
 film(sc){const mk=this.mk,q=World.scenes[sc.id],O=World.options(),f=mk('div',0,0,$('stage')),l=sc.lines[sc.i],key=sc.id+sc.place;f.id='film';
 if(this.shot!==key){this.shot=key;mk('div','veil',0,f)}
-if(sc.at===q.start&&!sc.i&&q.title){const p=mk('div','plate',0,f);mk('b',0,(sc.re?'↺ ':'')+q.title,p);mk('small',0,World.spots[sc.place]?.name||'',p)}
-mk('button','later','✕',f,e=>{e.stopPropagation();this.quit()}).setAttribute('aria-label',sc.re?'Stop the replay':'Leave for now. The scene waits for you.');
+if(sc.at===q.start&&!sc.i&&q.title){const p=mk('div','plate',0,f);mk('b',0,(sc.re||World.alt?'↺ ':'')+q.title,p);mk('small',0,World.spots[sc.place]?.name||'',p)}
+mk('button','later','✕',f,e=>{e.stopPropagation();this.quit()}).setAttribute('aria-label',sc.re||World.alt?'Stop the replay':'Leave for now. The scene waits for you.');
 const t=mk('div','talk',0,f);
 const face=l&&l[0]&&this.mug(l[0],l[3]);if(face){face.classList.add('bust');if(this.by!==l[0])face.classList.add('pop');t.append(face)}this.by=l&&l[0];t.classList.toggle('asking',O.length>0);const box=mk('div','box',0,t);const w=mk('div','w',0,box);if(sc.said&&!sc.i)mk('p','old','You: '+sc.said,w);
 if(l){if(l[0]){const h=mk('p','by',0,w);mk('b',0,World.first(l[0]),h);if(l[2])mk('i',0,' '+l[2],h)}mk('p',l[0]?'now':'now tell',l[1],w)}

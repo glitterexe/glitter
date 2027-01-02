@@ -31,13 +31,18 @@ replays(){const D=this.W.done,at=i=>Math.max(...this.girls.map(g=>D['scene:'+i+'
 replayable(who){return Object.keys(this.scenes).filter(i=>this.owner(i)===who).length},
 // The scene a memory comes from, if it can be played again.
 sceneOf(m){return this.mems[m].saw&&this.owner(this.mems[m].saw)?this.mems[m].saw:Object.keys(this.scenes).find(i=>this.owner(i)&&JSON.stringify(this.scenes[i]).includes('"keep":"'+m+'"'))},
-replay(g,i){const W=this.W;if(W.scene?.re)this.finish();this.play(g,i,null,{at:W.me[g].at,held:W.scene})},
+// then = the world just before it happened (Save.moment), if it was kept. Then she plays it there for real (alt), and can go on from it (rejoin) or leave it and lose nothing.
+replay(g,i,then){const W=this.W;if(W.scene?.re)this.finish();if(!then)return this.play(g,i,null,{at:W.me[g].at,held:W.scene});for(const k of['gained','grew','newmem'])delete then.world[k];this.alt=then.world;this.start(this.girls,g);this.play(g,i,then.who)},
+// Her story goes on from that scene. What she bought stays hers.
+rejoin(w,g){w.owned=[...new Set([...w.owned||[],...S.world.owned])];S.world=w;this.journal(g)},
+// Scenes all three are in are kept once; the rest once for each girl.
+moment(g,i){return this.scenes[i].shared?i:i+'@'+g},
 // ---- scenes (scenes.json). kind: talk = she walks up to the first of its cast, chance = it finds her when she arrives, date = a plan kept, generic = small talk with anyone.
 // A scene can happen when its place, its cast (they must be there, unless any) and its if all fit; once, or again after every.
 open(g,s,kind,n){return Object.keys(this.scenes).filter(i=>{const q=this.scenes[i],last=this.W.done['scene:'+i+'@'+g];return q.place===s&&q.kind===kind&&!this.early(g,i)&&(!n||q.cast[0]===n)&&(last==null||q.every&&this.W.t-last>=q.every)&&(q.any||q.cast.every(c=>this.W.at[c]===s))&&this.test(q.if,{g,who:q.cast[0]})})},
 talk(g,n){this.play(g,this.open(g,this.W.me[g].at,'talk',n)[0]||'smalltalk',n)},
-play(g,i,n,re){const q=this.scenes[i],W=this.W,p=this.pal(g);if(!re){this.did(g,'face');for(const x of q.shared?this.girls:[g])W.done['scene:'+i+'@'+x]=W.t}
-W.scene={g,id:i,re,who:n||p(q.cast[0]),cast:q.cast.length?q.cast.map(p):[n],place:q.place||W.me[g].at||'home'};W.me[g].at=W.scene.place;if(!re)W.scene.fit=this.fit(g,W.scene.who,W.scene.place);this.show(q.start)},
+play(g,i,n,re){const q=this.scenes[i],W=this.W,p=this.pal(g);if(!re&&!this.alt&&this.owner(i))Save.keep(this.moment(g,i),{who:n,world:{...W,scene:null}});if(!re){this.did(g,'face');for(const x of q.shared?this.girls:[g])W.done['scene:'+i+'@'+x]=W.t}
+W.scene={g,id:i,re,who:n||p(q.cast[0]),cast:q.cast.length?q.cast.map(p):[n],place:q.place||W.me[g].at||'home'};W.me[g].at=W.scene.place;if(!re&&!q.dress)W.scene.fit=this.fit(g,W.scene.who,W.scene.place);this.show(q.start)},
 // Small talk only moves feelings the first time each day, so nobody is won over by standing next to them.
 // One node: its lines are worked out once, so a saved game shows the same words, then read one at a time. A line starting with @ is the speaker's own (talk.json).
 // A node with a limit is a place to come back to: each choice there can be made once, and after so many the scene moves on (an evening only has so much time).

@@ -441,11 +441,13 @@
    "in": "gym"
   },
   "home": {
-   "name": "Your place",
-   "about": "Home.",
+   "name": "Maple Court",
+   "about": "Apartment 3B: one couch, three girls and a disco ball.",
    "invite": true,
    "wear": "cozy",
-   "bg": "radial-gradient(circle,#fff3b8 0 3px,#ffe9a000 6px) 0 7%/54px 38px repeat-x,radial-gradient(ellipse at 50% 100%,#ffffff55 0 30%,#fff0 60%),linear-gradient(#f7cfe6 0 66%,#fff7fb 66% 67.500%,#e2b08c 67.500% 100%)"
+   "bg": "radial-gradient(circle,#fff3b8 0 3px,#ffe9a000 6px) 0 7%/54px 38px repeat-x,radial-gradient(ellipse at 50% 100%,#ffffff55 0 30%,#fff0 60%),linear-gradient(#f7cfe6 0 66%,#fff7fb 66% 67.500%,#e2b08c 67.500% 100%)",
+   "art": "maple",
+   "pos": "50% 60%"
   },
   "velvet_bar": {
    "in": "velvet",
