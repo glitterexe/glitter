@@ -220,3 +220,8 @@ body{max-width:none;display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,
 #film .skip{width:auto;right:56px;padding:0 14px}
 /* in a scene the pill stays in the corner, off everyone's face */
 .cine .gain{left:12px;top:calc(12px + env(safe-area-inset-top,0px));translate:none;font-size:15px;padding:6px 14px}
+/* what she learns about people, and outfits with a picture */
+.gain{white-space:nowrap}.gain.news{pointer-events:auto;white-space:normal;top:calc(122px + env(safe-area-inset-top,0px));max-width:84vw;background:var(--note);color:var(--note-ink);border-color:var(--dot);font-size:15px;animation-duration:4.2s}.cine .gain.news{left:50%;top:calc(62px + env(safe-area-inset-top,0px));translate:-50% 0}
+.log .news{align-self:center;padding:5px 12px;border:2px dashed var(--dot);border-radius:99px;opacity:1;font-weight:700}
+.facts{margin:6px 0;padding:8px 12px;border:2px solid var(--soft);border-radius:14px;text-align:left}.facts summary{cursor:pointer;font-weight:700}.facts summary b{letter-spacing:1px;color:var(--dot)}.facts p{margin:8px 0 0}.facts p>*{display:block}.facts small{font-size:13px;line-height:1.35}
+#items .looktile{aspect-ratio:auto;flex-direction:column;gap:3px;padding:6px 4px 8px}#items .looktile canvas{position:static;width:100%;height:auto;max-width:none;max-height:none;display:block;flex:none}#items .looktile span{position:static;font-size:12px;line-height:1.25;white-space:pre-line}

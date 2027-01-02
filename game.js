@@ -119,14 +119,19 @@ else BG.forEach((g,i)=>{const b=el('items',i===room().bg?'✓':'',()=>{room().bg
 const spots=()=>new Map([...$('items').children].map(b=>[b.dataset.id,[b.offsetLeft,b.offsetTop]]));
 // ---- what the closet shows for the open tab
 function kinds(K,G){for(const k of G)el('kinds',k?K[k]:'All',()=>{kind=k;render()},k===kind)}
+// A tile with her in the outfit, and its name.
+function lookTile(f,name,on,go){const b=el('items','',go,on),c=App.make('canvas','',b);b.className+=' looktile';c.width=220;c.style.aspectRatio='620/1600';Life.snap(c,who,f,[202,0,620,1600]);App.make('span',name,b);b.setAttribute('aria-label',name)}
+// Her ready-made outfits (looks in world.json), one or more for each occasion. The girls change into theirs in the story when what they have on doesn't suit the place (World.dressed).
+function presets(fit){const same=f=>Object.entries(f).every(([k,v])=>k==='name'||k==='for'||fit[k]===v);note('Ready-made for '+DOLLS[who].name+'. When you haven’t dressed a girl for something, she picks one of these herself. Tap to wear it, change what you like, then ♡ to make it yours.');
+for(const f of World.looks[who]||[])lookTile(f,f.name+'\n'+World.occasionNames[f.for],same(f),()=>dress(f))}
 // Saved looks. The one she just tapped can be named, or kept for an occasion: then it goes on in one tap before a plan, and she wears it when she turns up in her friends' stories.
-function lookbook(fit){const B=S.books[who],O=World.occasionNames,f=B[look],todo=Object.keys(O).filter(o=>!B.some(f=>f.for===o)).map(o=>O[o]);
+function lookbook(fit){for(const[k,t]of[['','My looks'],['presets','Presets ✧']])el('kinds',t,()=>{kind=k;render()},k===kind);if(kind==='presets')return presets(fit);const B=S.books[who],O=World.occasionNames,f=B[look],todo=Object.keys(O).filter(o=>!B.some(f=>f.for===o)).map(o=>O[o]);
 if(f){const r=App.make('div','',$('items')),top=App.make('div','',r),inp=App.make('input',0,top);r.className='tray';inp.value=f.name||'';inp.placeholder='Name this look';inp.maxLength=24;inp.setAttribute('aria-label','Name this look');inp.onchange=()=>{f.name=inp.value.trim();Save.write(S);setTimeout(render,300)};   // a moment later, so the button she taps next still gets the tap
 App.make('button','🗑 Delete',top,()=>{const i=look;B.splice(i,1);look=-1;render();App.banner('Look deleted.',['Undo',()=>{B.splice(i,0,f);render()}])}).setAttribute('aria-label','Delete this look');
 App.make('small','What’s it for?',r);const t=App.make('div','',r);for(const o in O)App.make('button',O[o],t,()=>{f.for=f.for===o?undefined:o;render()}).className=f.for===o?'on':'';}
-B.forEach((f,i)=>el('items',f.name||(O[f.for]?O[f.for]+' look':'Look '+(i+1)),()=>{look=i;dress(f);$('items').firstChild.scrollIntoView({block:'nearest'})},i===look));
+B.forEach((f,i)=>lookTile(f,f.name||(O[f.for]?O[f.for]+' look':'Look '+(i+1)),i===look,()=>{look=i;dress(f);$('items').firstChild.scrollIntoView({block:'nearest'})}));
 Vibe.card(fit,$('items'));
-note(!B.length?'Tap ♡ beside her to keep a look.':'Tap a look to wear it, then name it or pick what it’s for. '+(todo.length?'Still without a look: '+todo.join(', ')+'.':'Every occasion has a look ✓')+' Your girls wear theirs when they show up in each other’s stories.')}
+note(!B.length?'Tap ♡ beside her to keep a look, or start from one of her Presets.':'Tap a look to wear it, then name it or pick what it’s for. '+(todo.length?'Still without a look: '+todo.join(', ')+'.':'Every occasion has a look ✓')+' Your girls wear theirs when they show up in each other’s stories.')}
 function rack(fit,worn,drawn){const{kinds:K={},soon={}}=RACK[cat],hair=cat==='Hair',ids=shelf(cat),of=id=>ITEM[id].catalogGroup,G=Object.keys(K).filter(g=>soon[g]||ids.some(i=>of(i)===g));if(!G.includes(kind))kind='';
 if(!hair)Vibe.buttons();if(G.length>1&&ids.length>4)kinds(K,['',...G]);   // a rack that fits on one line needs no kinds
 Vibe.bar($('items'),fit,['Shop 💎',()=>Life.open('room',['shop'])]);if(!hair){if(Vibe.sifting)Vibe.tray($('items'));Vibe.card(fit,$('items'))}

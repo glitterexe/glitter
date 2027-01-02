@@ -241,7 +241,7 @@
    "id": "knows",
    "ch": 1,
    "text": "Learn three things about one person",
-   "hint": "Chat › Ask about… What you learn helps later.",
+   "hint": "One question each part of the day. Or learn it in person, or from their friends.",
    "if": {
     "count": [
      "knows",
@@ -252,7 +252,11 @@
    "go": [
     "chat"
    ],
-   "must": 1
+   "must": 1,
+   "tip": [
+    "reading",
+    "ppl only open up a little at a time, so ask 1 thing, let time pass, then ask again. or ask their friends. friends r SO bad at secrets"
+   ]
   },
   {
    "id": "did",

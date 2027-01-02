@@ -380,32 +380,32 @@
   {
    "name": "Sugar Rush",
    "vibe": "sweet",
-   "text": "this week’s trend is SUGAR RUSH: pinks, bows, lace & ruffles. post ur look to be featured ✧"
+   "text": "pinks, bows, lace & ruffles are BACK. if it ties in a bow it counts ✧"
   },
   {
    "name": "After Hours",
    "vibe": "dark",
-   "text": "this week’s trend is AFTER HOURS: black, mesh, fishnets & buckles. post ur look to be featured ✧"
+   "text": "ok we r officially out of pink. so this week’s trend is the opposite. AFTER HOURS: black, mesh, fishnets & buckles ✧"
   },
   {
    "name": "VIP Only",
    "vibe": "glam",
-   "text": "this week’s trend is VIP ONLY: fur, corsets, satin & animal print. post ur look to be featured ✧"
+   "text": "new week, new trend: VIP ONLY. fur, corsets, satin & animal print. dress like there’s a rope & u r behind it ✧"
   },
   {
    "name": "Flashback",
    "vibe": "retro",
-   "text": "this week’s trend is FLASHBACK: plaid, polka dots, suede & mod minis. post ur look to be featured ✧"
+   "text": "found a box in the attic. the trend is FLASHBACK: plaid, polka dots, suede & mod minis ✧"
   },
   {
    "name": "Mall Rat",
    "vibe": "street",
-   "text": "this week’s trend is MALL RAT: denim, baby tees, sneakers & slouch socks. post ur look to be featured ✧"
+   "text": "comfy week!! the trend is MALL RAT: denim, baby tees, sneakers & slouch socks. pretzel optional ✧"
   },
   {
    "name": "Class President",
    "vibe": "preppy",
-   "text": "this week’s trend is CLASS PRESIDENT: pleats, vests, ties & headbands. post ur look to be featured ✧"
+   "text": "sit up straight. the trend is CLASS PRESIDENT: pleats, vests, ties & headbands. vote 4 urself ✧"
   }
  ],
  "tabs": {
@@ -1262,28 +1262,320 @@
   }
  ],
  "looks": {
-  "girly": {
-   "bella": {
+  "bella": [
+   {
+    "name": "Ribbon practice",
+    "for": "cozy",
+    "Hair": "BH_02",
+    "Tops": "N2_T06",
+    "Jackets": "JACKET_04",
+    "Shorts": "N2_P03",
+    "Tights": "LEG_103",
+    "Legwear": "socks",
+    "LegWarmers": "LEGWEAR_02",
+    "Shoes": "flats",
+    "Earrings": "EAR_03",
+    "Choker": "D_CHOKER_02"
+   },
+   {
+    "name": "Sugar run",
+    "for": "cozy",
+    "Hair": "BH_18",
+    "Tops": "N2_T03",
+    "Jackets": "JACKET_03",
+    "Skirts": "BTM_104",
+    "Legwear": "slouch",
+    "Shoes": "SHOE_05",
+    "Earrings": "D_EAR_01"
+   },
+   {
+    "name": "Front row",
+    "for": "class",
+    "Hair": "BH_08",
+    "Tops": "TOP_103",
+    "Jackets": "JKT_102",
+    "Skirts": "BTM_112",
+    "Legwear": "LEG_106",
+    "Shoes": "maryjane",
+    "Earrings": "EAR_04"
+   },
+   {
+    "name": "White ribbon",
+    "for": "date",
+    "Hair": "BH_09",
+    "Dresses": "DRS_103",
+    "Legwear": "D_LEG_01",
+    "Shoes": "D_SHOE_03",
+    "Earrings": "EAR_03",
+    "Bags": "D_BAG_01"
+   },
+   {
+    "name": "Bleacher babe",
+    "for": "game",
+    "Hair": "BH_07",
+    "Tops": "TOP_110",
+    "Skirts": "BOTTOM_08",
+    "Legwear": "white_knee_socks",
+    "Shoes": "SHOE_05",
+    "Earrings": "hoops"
+   },
+   {
+    "name": "With the band",
+    "for": "garage",
+    "Hair": "BH_16",
+    "Tops": "N2_T05",
+    "Shorts": "N2_P04",
+    "Tights": "N2_L06",
+    "Shoes": "N2_S05",
+    "Choker": "D_CHOKER_02",
+    "Bags": "D_BAG_02"
+   },
+   {
+    "name": "Ringleader",
+    "for": "party",
+    "Hair": "BH_16",
+    "Tops": "D_TOP_01",
+    "Shorts": "D_SHORTS_01",
+    "Shoes": "D_SHOE_01",
+    "Earrings": "hoops"
+   },
+   {
+    "name": "Pink champagne",
+    "for": "club",
+    "Hair": "BH_14",
+    "Tops": "D_TOP_02",
+    "Skirts": "BOTTOM_06",
+    "Shoes": "SHOE_04",
+    "Earrings": "EAR_04"
+   },
+   {
+    "name": "Snow angel",
+    "for": "formal",
+    "Hair": "BH_13",
+    "Tops": "TOP_101",
+    "Skirts": "BTM_106",
+    "Shoes": "D_SHOE_02",
+    "Earrings": "EAR_04",
+    "Necklace": "CHAIN_01"
+   },
+   {
+    "name": "Ballet dreams",
+    "for": "sleep",
+    "Hair": "BH_05",
+    "Tops": "N2_T01",
+    "Shorts": "N2_P01",
+    "Legwear": "slouch"
+   },
+   {
+    "name": "Girly glam",
+    "for": "girly",
+    "Hair": "BH_10",
     "Tops": "D_TOP_02",
     "Skirts": "D_SKIRT_01",
     "Shoes": "D_SHOE_02",
     "Earrings": "D_EAR_01",
     "Bags": "D_BAG_01",
     "Choker": "D_CHOKER_01"
+   }
+  ],
+  "luna": [
+   {
+    "name": "Quiet hours",
+    "for": "cozy",
+    "Hair": "LH_14",
+    "Tops": "TOP_09",
+    "Jackets": "JACKET_04",
+    "Skirts": "BTM_108",
+    "Legwear": "D_LEG_02",
+    "LegWarmers": "N2_L05",
+    "Shoes": "N2_S05",
+    "Earrings": "EAR_02",
+    "Choker": "CHOKER_01"
    },
-   "luna": {
+   {
+    "name": "Poetry club",
+    "for": "class",
+    "Hair": "LH_06",
+    "Tops": "TOP_04",
+    "Skirts": "BTM_109",
+    "Legwear": "LEG_106",
+    "Shoes": "maryjane"
+   },
+   {
+    "name": "Little letter",
+    "for": "date",
+    "Hair": "LH_11",
+    "Dresses": "DRESS_01",
+    "Tights": "LEG_105",
+    "Shoes": "flats",
+    "Earrings": "EAR_02",
+    "Choker": "D_CHOKER_01"
+   },
+   {
+    "name": "Away game",
+    "for": "game",
+    "Hair": "LH_04",
+    "Tops": "TOP_12",
+    "Skirts": "BOTTOM_08",
+    "LegWarmers": "LEGWEAR_02",
+    "Shoes": "SHOE_05"
+   },
+   {
+    "name": "Midnight",
+    "for": "garage",
+    "Hair": "LH_09",
+    "Tops": "TOP_05",
+    "Jeans": "BOTTOM_02",
+    "Shoes": "N2_S05",
+    "Earrings": "D_EAR_02",
+    "Choker": "CHOKER_01",
+    "Necklace": "CHAIN_02"
+   },
+   {
+    "name": "Cherry bomb",
+    "for": "party",
+    "Hair": "LH_08",
+    "Tops": "TOP_107",
+    "Skirts": "BOTTOM_07",
+    "Tights": "LEG_102",
+    "Shoes": "SHOE_01",
+    "Earrings": "D_EAR_02"
+   },
+   {
+    "name": "After dark",
+    "for": "club",
+    "Hair": "LH_07",
+    "Tops": "TOP_06",
+    "Skirts": "BOTTOM_06",
+    "Legwear": "D_LEG_02",
+    "Shoes": "SHOE_02",
+    "Bags": "D_BAG_03"
+   },
+   {
+    "name": "Velvet hour",
+    "for": "formal",
+    "Hair": "LH_03",
+    "Dresses": "N2_D01",
+    "Shoes": "redheels",
+    "Earrings": "EAR_04",
+    "Armband": "BRACELETTE_01"
+   },
+   {
+    "name": "Lullaby",
+    "for": "sleep",
+    "Hair": "LH_10",
+    "Tops": "N2_T04",
+    "Shorts": "BTM_101",
+    "LegWarmers": "N2_L05"
+   },
+   {
+    "name": "Girly glam",
+    "for": "girly",
+    "Hair": "LH_13",
     "Dresses": "N2_D02",
     "Shoes": "D_SHOE_03",
     "Earrings": "EAR_03",
     "Choker": "D_CHOKER_01"
+   }
+  ],
+  "angel": [
+   {
+    "name": "Off duty",
+    "for": "cozy",
+    "Hair": "AH_00",
+    "Tops": "TOP_108",
+    "Jeans": "BTM_111",
+    "Jackets": "JACKET_03",
+    "Shoes": "SHOE_05",
+    "Earrings": "hoops"
    },
-   "angel": {
+   {
+    "name": "Dean’s list",
+    "for": "class",
+    "Hair": "AH_05",
+    "Tops": "TOP_111",
+    "Jackets": "JACKET_06",
+    "Skirts": "BTM_109",
+    "Legwear": "white_knee_socks",
+    "Shoes": "SHO_101"
+   },
+   {
+    "name": "Flower child",
+    "for": "date",
+    "Hair": "AH_02",
+    "Tops": "TOP_01",
+    "Jackets": "JACKET_01",
+    "Skirts": "retro_flower_mini",
+    "Legwear": "LEG_108",
+    "Shoes": "SHOE_06",
+    "Earrings": "EAR_01"
+   },
+   {
+    "name": "Halftime",
+    "for": "game",
+    "Hair": "AH_09",
+    "Tops": "TOP_13",
+    "Skirts": "BOTTOM_08",
+    "Legwear": "LEG_106",
+    "Shoes": "SHOE_05",
+    "Earrings": "hoops"
+   },
+   {
+    "name": "Roadie",
+    "for": "garage",
+    "Hair": "AH_01",
+    "Tops": "TOP_14",
+    "Shorts": "N2_P04",
+    "Tights": "N2_L06",
+    "Shoes": "SHOE_03",
+    "Bags": "D_BAG_02"
+   },
+   {
+    "name": "Wild thing",
+    "for": "party",
+    "Hair": "AH_00",
+    "Tops": "TOP_109",
+    "Shorts": "D_SHORTS_01",
+    "Shoes": "zebra_stiletto_boots",
+    "Earrings": "hoops"
+   },
+   {
+    "name": "Red light",
+    "for": "club",
+    "Hair": "AH_08",
+    "Tops": "redtop",
+    "Skirts": "BOTTOM_06",
+    "Shoes": "SHOE_01",
+    "Earrings": "EAR_04"
+   },
+   {
+    "name": "Blue satin",
+    "for": "formal",
+    "Hair": "AH_04",
+    "Tops": "TOP_01",
+    "Skirts": "BOTTOM_01",
+    "Shoes": "nudeheels",
+    "Earrings": "EAR_04",
+    "Necklace": "CHAIN_01"
+   },
+   {
+    "name": "Sleepover",
+    "for": "sleep",
+    "Hair": "AH_07",
+    "Tops": "N2_T03",
+    "Shorts": "BTM_101",
+    "Legwear": "LEG_108"
+   },
+   {
+    "name": "Girly glam",
+    "for": "girly",
+    "Hair": "AH_09",
     "Dresses": "DRS_102",
     "Shoes": "D_SHOE_02",
     "Earrings": "D_EAR_03",
     "Choker": "CHOKER_02"
    }
-  }
+  ]
  },
  "gloss": {
   "about": "The first challenge (World.compete). dress: the occasion it is for; looks above = what the other two enter in. says: what each girl writes. result: what GLOSS posts the next morning, by her stars, and what it earns.",
@@ -1352,12 +1644,30 @@
    ]
   },
   {
+   "q": "What do the other girls wear?",
+   "face": "wink",
+   "a": "whatever u last put on them! if it’s wrong 4 the place they change into something that works. ur saved looks go first, then their own presets. see them all in Closet › Looks › Presets",
+   "go": [
+    "closet"
+   ]
+  },
+  {
    "q": "How do I post an outfit?",
    "face": "wink",
    "a": "PixiePage › Feed › Post my outfit. it posts whatever u have on right now. 1 good outfit a day gets u followers, & if it matches the GLOSS trend of the week u get extra (& tiff gets upset)",
    "go": [
     "web",
     "feed"
+   ]
+  },
+  {
+   "q": "How do I get to know someone?",
+   "face": "reading",
+   "a": "ask about 1 thing each part of the day, then let time pass & ask another. or skip the wait: talk 2 them in person, do stuff together, or ask their friends 4 gossip!! it all goes in ur notes (the ✎ in Chat & ur diary). 3 things = u officially know them",
+   "go": [
+    "room",
+    "diary",
+    "people"
    ]
   },
   {

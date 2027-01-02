@@ -32,7 +32,7 @@ for(const id of h.things){const t=World.things[id];if(t.soon||t.if&&!World.test(
 },
 // ---- the pages
 themes(g,box,tab){looks(this.tabs('themes',RACK.Backdrop.kinds,tab))},
-mag(g,page){const mk=Life.mk;const t=World.trend,c=mk('section','card',0,page),fit=S.fits[g],top=World.top(fit);mk('h3',0,'GLOSS zine ✧ this week: '+t.name,c);mk('p',0,t.text,c);
+mag(g,page){const mk=Life.mk;const t=World.trend,c=mk('section','card',0,page),fit=S.fits[g],top=World.top(fit);mk('h3',0,World.week?'GLOSS zine ✧ this week: '+t.name:World.gloss.name+' ✧',c);mk('p',0,World.week?t.text:World.gloss.text,c);
 mk('p',0,top?'What you’re wearing right now is '+World.says(fit)+'.'+(top===t.vibe?' That’s the trend. Post it ✧':''):'You’re in your everyday clothes. Dress up and see how it reads.',c);
 mk('p','hint','Everyone on PixiePage has their own taste. Read their page and watch what they like.',c)},
 // Scrapbook: the memories she kept, and every scene the girls have lived through, by person, to play again.
@@ -88,6 +88,6 @@ else if(tab==='story')this.story(g,page);
 else if(tab==='secrets'){const C=W.clues||{},H=World.hidden;mk('p','hint',Object.keys(W.eggs).length+' of '+H.length+' Lobby secrets found. Say the word in the Lobby (PixiePage › Lobby) and see what happens.',page);
 for(const e of H){const f=W.eggs[e.id]!=null;if(!f&&C[e.id]==null)continue;const c=mk('section','card'+(f?'':' leaf'),0,page);mk('h3',0,f?'✧ “'+e.hear[0]+'”':'A clue',c);mk('p',0,f?e.text:e.clue,c)}
 mk('p','hint','Clues turn up when you stay a while somewhere, and when you do things with friends.',page)}
-else{for(const n of World.ids){const r=W.rel[g][n],p=World.P[n];if(p.page||r.f<1)continue;const c=mk('section','card',0,page),k=r.know.filter(x=>World.interests[x]).map(x=>World.interests[x]),t=r.know.filter(x=>x[0]==='~').map(x=>World.first(x.slice(1)));
-mk('h3',0,p.name,c);mk('p',0,World.stageNames[World.stage(g,n)]+Life.feel(r),c);Life.bar(g,n,c);if(k.length)mk('p',0,'I asked about: '+k.join(', ')+'.',c);if(t.length)mk('p',0,'Told me about: '+t.join(', ')+'.',c)}
+else{for(const n of World.ids){const r=W.rel[g][n],p=World.P[n];if(p.page||r.f<1)continue;const c=mk('section','card',0,page),t=r.know.filter(x=>x[0]==='~').map(x=>World.first(x.slice(1)));
+mk('h3',0,p.name,c);mk('p',0,World.stageNames[World.stage(g,n)]+Life.feel(r),c);Life.bar(g,n,c);Life.facts(g,n,c);if(t.length)mk('p',0,'Told me about: '+t.join(', ')+'.',c)}
 if(!page.childNodes.length)mk('p',0,'Dear diary… I haven’t really met anyone yet. Time to go online ♡',page)}}};

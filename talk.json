@@ -45,7 +45,21 @@
     "✧ hi!! ✧",
     "hehe ✧",
     "✧ noted ✧"
-   ]
+   ],
+   "tips": {
+    "tiff": [
+     "shopping",
+     "she’s at the Galleria every thursday when the new stuff lands. the stock girls have her on speed dial"
+    ],
+    "nori": [
+     "pixels",
+     "she redrew one single star for six hours once. i respect it so much"
+    ],
+    "cruz": [
+     "nightlife",
+     "his logins are all at 4am. that boy has never seen a breakfast"
+    ]
+   }
   },
   "dex": {
    "hi": [
@@ -279,6 +293,39 @@
      "Look who it is. Do I need an appointment now, or can I just stand here?",
      "Careful. Somebody might see you talking to a guy who fixes amps."
     ]
+   },
+   "told": {
+    "altmusic": "If it’s on the radio before midnight, I don’t want it. Theo plays the good stuff after two.",
+    "guitar": "Guitar’s the one thing I’m not bad at on purpose. …Don’t quote that.",
+    "motorcycles": "’82 CB750. I rebuilt the engine twice. The first time was wrong. Don’t tell anyone there was a first time.",
+    "horror": "Horror movies. The cheaper the better. If I can see the zipper on the monster, it’s a masterpiece.",
+    "parties": "There’s a warehouse on Ninth. No sign, no list. Cruz hates it because he can’t charge a cover."
+   },
+   "tips": {
+    "marshall": [
+     "chess",
+     "he plays chess against himself. he gets mad when he loses"
+    ],
+    "mika": [
+     "drums",
+     "she practices on a bucket when she can’t get to the kit. the bucket’s terrified"
+    ],
+    "ethan": [
+     "football",
+     "he runs plays with salt shakers. at dinner. i’ve seen it"
+    ],
+    "cruz": [
+     "nightlife",
+     "he’s got a key to every back door downtown. nobody gave him any of them"
+    ],
+    "tiff": [
+     "fashion",
+     "she clocked my jacket from across the lot once. year AND brand"
+    ],
+    "theo": [
+     "radio",
+     "he does the overnight show on WKSS. he’s better at it than anyone on in the daytime"
+    ]
    }
   },
   "julian": {
@@ -368,6 +415,32 @@
     ],
     "star": [
      "Fame suits you. It ruins most people by the second act, so, you know. Pace yourself."
+    ]
+   },
+   "told": {
+    "film": "I want to make the kind of movie people argue about in the parking lot. Not the kind they forget in it.",
+    "classics": "Black and white, forty years old, nobody smiles. I own eleven of them. Borrowing privileges are earned."
+   },
+   "tips": {
+    "nori": [
+     "comics",
+     "She’s drawing a comic about a girl who delivers mail between planets. Ask her. Be ready to sit down."
+    ],
+    "tiff": [
+     "fashion",
+     "She corrected the costumes in a film I love. She was right. I was furious."
+    ],
+    "theo": [
+     "mixtapes",
+     "He makes mixtapes for people and then doesn’t give them to anyone. It’s the saddest shelf I’ve ever seen."
+    ],
+    "cruz": [
+     "fashion",
+     "He returned a movie once just to tell me the lead’s lapels were wrong."
+    ],
+    "marshall": [
+     "literature",
+     "He rents every Russian adaptation I carry and returns them with corrections."
     ]
    }
   },
@@ -468,7 +541,33 @@
    "cheers": [
     "Cruz reads the napkin, laughs, and puts it in his shirt pocket. “Nobody buys ME one,” he tells the bartender. “Write that down. Nobody buys me one.”",
     "Cruz lifts it at you through the beads. He doesn’t drink it right away. He just holds it, like a person who got a present."
-   ]
+   ],
+   "told": {
+    "nightlife": "Nights. I know every bouncer, every bartender and every back door in this city. It’s the only place I’m never the new guy.",
+    "fashion": "Clothes. Rule one: the shirt should cost more than the dinner. Rule two: there is no rule two."
+   },
+   "tips": {
+    "tiff": [
+     "shopping",
+     "she once made me carry nine bags through the Galleria. i’ve never been prouder"
+    ],
+    "dex": [
+     "parties",
+     "he runs the warehouse thing on ninth. no cover. NO COVER. it’s like he hates money"
+    ],
+    "mika": [
+     "bikes",
+     "she bikes everywhere. she beat my cab across town once and waved"
+    ],
+    "theo": [
+     "radio",
+     "his show’s the only thing on when i drive home. he sounds like he means it"
+    ],
+    "ethan": [
+     "traditions",
+     "he leaves every party by midnight on saturdays bc of some family dinner sunday. who has that"
+    ]
+   }
   },
   "tiff": {
    "hi": [
@@ -618,7 +717,37 @@
    "cheers": [
     "Tiff smells it, tastes it, and sends back one word on the napkin: “acceptable.” She finishes the whole thing.",
     "Tiff doesn’t look at you. She does move her bag off the seat next to her. An inch."
-   ]
+   ],
+   "told": {
+    "fashion": "Fashion is armor. You walk in and they decide who you are in two seconds. So I decide first.",
+    "shopping": "The Galleria, Thursdays, when the new stuff lands. I know the stock girls by name. It’s called strategy."
+   },
+   "tips": {
+    "cruz": [
+     "fashion",
+     "he irons. himself. he’d die if u knew. u know now"
+    ],
+    "theo": [
+     "mixtapes",
+     "he makes tapes for people. the good kind, w/ the handwriting"
+    ],
+    "julian": [
+     "classics",
+     "he owns like eleven black & white movies & he’ll tell u about each one until u need water"
+    ],
+    "mika": [
+     "music",
+     "she told a whole party the song was ‘furniture’. and then she fixed the playlist. it was better"
+    ],
+    "nori": [
+     "pixels",
+     "those tiny pictures she makes? i have one saved. she doesn’t know that"
+    ],
+    "ethan": [
+     "fitness",
+     "he’s at the gym at FIVE a.m. i saw him once bc i hadn’t gone to bed"
+    ]
+   }
   },
   "nori": {
    "hi": [
@@ -749,6 +878,28 @@
     "star": [
      "Everybody knows you now! I drew you before that. I’m just saying. I have the dates."
     ]
+   },
+   "told": {
+    "comics": "My comic! It’s about a girl who delivers letters between planets. It has fourteen readers. I know all their names.",
+    "pixels": "Pixel art. Everything’s easier when it’s thirty-two pixels wide. Feelings, mostly."
+   },
+   "tips": {
+    "mika": [
+     "drums",
+     "she taps on everything. tables, lockers, me once. it’s always in perfect time"
+    ],
+    "julian": [
+     "anime",
+     "he says he ‘studies serialized animation’. it’s anime. he watches anime. he cried at episode nineteen"
+    ],
+    "tiff": [
+     "fashion",
+     "she noticed i’d changed my buttons. my BUTTONS. nobody notices buttons"
+    ],
+    "dex": [
+     "horror",
+     "he borrows the really bad monster movies. he told me he roots for the monster"
+    ]
    }
   },
   "mika": {
@@ -867,6 +1018,33 @@
     "star": [
      "You’re popular. Don’t get weird about it and we’re fine."
     ]
+   },
+   "told": {
+    "drums": "Hitting things in time is the only meditation that works for me. Also it’s loud. I like loud.",
+    "bikes": "Bikes. Forty miles a day, no gears. You see who’s actually going somewhere.",
+    "music": "If it doesn’t make you want to move or cry, it’s furniture."
+   },
+   "tips": {
+    "dex": [
+     "guitar",
+     "he sleeps with the guitar next to the bed. don’t tell him i told you. actually do"
+    ],
+    "cruz": [
+     "fashion",
+     "that shirt he wears cost more than my bike. i know bc he told me. twice"
+    ],
+    "tiff": [
+     "shopping",
+     "saw her tip the stock girls at the mall when she thought nobody was looking"
+    ],
+    "nori": [
+     "comics",
+     "her comic’s about a girl who delivers letters in space. it’s SO good. page nine got me"
+    ],
+    "theo": [
+     "radio",
+     "he’s on the air at 3am every night. he plays our demo & never makes a thing of it"
+    ]
    }
   },
   "theo": {
@@ -923,7 +1101,33 @@
    "confront0": "hey. you’ve sounded a little sharp with me lately. is everything alright?",
    "confront1": "thank you. it’s forgotten.",
    "confront2": "alright. i hear you.",
-   "confront3": "i understand. the line’s open if the day gets heavy again."
+   "confront3": "i understand. the line’s open if the day gets heavy again.",
+   "told": {
+    "radio": "At three in the morning nobody’s performing. People call and say the true thing. I just keep the lights on for it.",
+    "mixtapes": "A mixtape is a letter you’re too scared to write. I’ve made about a hundred. Sent maybe six."
+   },
+   "tips": {
+    "tiff": [
+     "shopping",
+     "thursdays, the Galleria. she used to take me. i held the bags. i didn’t mind."
+    ],
+    "dex": [
+     "altmusic",
+     "he calls in requests at 2am. nothing anybody’s heard of. he’s always right."
+    ],
+    "cruz": [
+     "nightlife",
+     "whoever calls at 5am always has a party behind him. and he always sounds alone in it."
+    ],
+    "julian": [
+     "film",
+     "he’s making a movie. he’ll act like he isn’t. ask about parking lots."
+    ],
+    "mika": [
+     "bikes",
+     "i hear her bike go by the station at six every morning. no lights. i worry."
+    ]
+   }
   },
   "ethan": {
    "hi": [
@@ -1183,6 +1387,36 @@
      "Hey, you’re kind of a big deal now! No, I mean it. I’m happy for you. Just… be careful who’s clapping.",
      "People ask me about you. I say nice things. They’re all true, so it’s easy."
     ]
+   },
+   "told": {
+    "football": "Honestly? Football. I love it. I also don’t know who I am without it, which is the part I don’t say out loud.",
+    "fitness": "Five a.m. lifts. It’s the one hour nobody needs anything from me.",
+    "roadtrips": "Road trips. No map, bad snacks, windows down. We swore we’d drive to the coast, remember?",
+    "comedies": "Dumb comedies. The dumber the better. Julian banned me from the staff picks shelf.",
+    "games": "Board games. I will lose one and think about it for a week. You know this. You’ve seen it.",
+    "traditions": "Sunday dinner. Every week, no excuses. Mom still sets a place for you sometimes. I never told you that."
+   },
+   "tips": {
+    "dex": [
+     "motorcycles",
+     "he rebuilt that bike himself. i held the flashlight once, back when we were friends"
+    ],
+    "marshall": [
+     "psychology",
+     "he’ll figure you out in about four minutes and then apologize for it"
+    ],
+    "cruz": [
+     "nightlife",
+     "every doorman in town knows him by his first name. i’ve seen it. it’s like walking in with the mayor"
+    ],
+    "tiff": [
+     "fashion",
+     "she can tell you who made your shirt from across a field. i’ve tested it"
+    ],
+    "mika": [
+     "music",
+     "she made me a list of songs that ‘aren’t furniture’. it’s a good list"
+    ]
    }
   },
   "marshall": {
@@ -1416,6 +1650,41 @@
     "star": [
      "I read your comment section. All of it. It took a while; you’re a genre now.",
      "You’re popular. I’m trying to decide if you’re still you. Early data says yes."
+    ]
+   },
+   "told": {
+    "philosophy": "Questions that survive their answers. Most don’t. The ones that do are worth a life.",
+    "psychology": "People. They’re the only puzzle that changes when you look at it. Infuriating. I can’t stop.",
+    "literature": "Dostoevsky, mostly. He understood that brothers can love and ruin each other in the same sentence.",
+    "history": "History. It’s gossip with footnotes. I mean that as the highest praise.",
+    "technology": "I’m teaching myself to program. A machine that does exactly what you say is humbling.",
+    "chess": "Chess. I learned in order to beat my father. I stayed because a mistake there is only a mistake.",
+    "classical": "Rachmaninoff. He wrote the second concerto after three years of believing he was a failure. I think about that often."
+   },
+   "tips": {
+    "dex": [
+     "guitar",
+     "He taught himself guitar in one summer, by ear, through my bedroom wall. I know every song. I’ve never said so."
+    ],
+    "ethan": [
+     "games",
+     "He lost to me at checkers once and asked for the notation."
+    ],
+    "julian": [
+     "film",
+     "He is making a film. He has been making it for a year. Be kind."
+    ],
+    "nori": [
+     "comics",
+     "Her comic has fourteen readers. I am two of them. I bought a second copy."
+    ],
+    "tiff": [
+     "fashion",
+     "She once identified my tailor. I don’t have a tailor. She was being generous."
+    ],
+    "theo": [
+     "mixtapes",
+     "He gave me a tape once, labelled ‘for thinking’. I use it exactly as directed."
     ]
    }
   },

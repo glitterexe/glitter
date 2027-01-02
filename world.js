@@ -25,6 +25,8 @@ if(!W.rivals){W.rivals=1;const B=(a,b,v)=>{const o=this.bond(a,b);o.rom=v;o.base
 W.seen??=Object.keys(W.done).reduce((o,k)=>{const[,i,x]=/^scene:(.+)@(.+)$/.exec(k)||[];if(i)(o[i]??={})[x]=W.done[k];return o},{});
 // girls who met Westbrook before the opening was written (3.9) carry on where they are
 for(const x of girls)if(W.done['welcome@'+x]!=null&&W.flags['old_start@'+x]==null&&W.flags['gloss_on@'+x]==null){for(const k of['old_start','gloss_on','gloss_in'])W.flags[k+'@'+x]=W.t;if(!W.me[x].ch)for(const k of['cruz','gloss','pizza','crowd'])W.me[x].goals[k]=W.t}
+// before 4.0 the first trend was announced twice: this week's post says this week's trend
+const ad=[...W.feed].reverse().find(p=>p.by==='gloss'&&/trend/.test(p.text)&&p.text.includes('post ur look'));if(ad&&this.weekOf(ad.t)===this.week)ad.text=this.trend.text;
 W.at??={};W.queue??=[];W.kept??={};
 // a memory whose scene she already lived through in an older version goes in her scrapbook now
 for(const x of girls){W.kept[x]??={};for(const i in this.mems){const t=W.done['scene:'+this.mems[i].saw+'@'+x];if(t!=null)W.kept[x][i]??=t}}if(!W.live){W.live=1;this.now(g)}if(!W.out){W.out=1;this.wake();this.roam()}this.crowd();
@@ -99,7 +101,7 @@ place(g){const G=this.W.me[g].goals,f=k=>this.W.flags[k+'@'+g]!=null,n=(...L)=>L
 return f('ball_over')?6:this.W.kept?.[g]?.whispers!=null?5:f('lake_over')?f('tiff_settled')?4:3:n('pals','been','irl','shared')<3?0:n('knows','did','top','close','mems','gift','battle')<3?1:2},
 // The one thing that moves the story on, as a step for her to take: a scene to walk into, a plan to wait for, a message to answer, or a page to open.
 step(g){const W=this.W,q=this.musts(g).find(q=>W.me[g].goals[q.id]==null);if(!q)return null;const a={t:q.text,s:q.hint,gem:this.gems.goal,go:q.go.map(x=>x==='$me'?g:x)};
-if(q.dress)return{...a,dress:1};
+if(q.dress)return{...a,dress:1};if(q.id==='knows')return{...a,...this.lesson(g)};
 if(q.scenes){const l=q.scenes.map(i=>this.way_to(g,i)).find(Boolean);return l?l.place==='home'?{...a,play:l.id,at:l.slot+(l.next?4:0)}:{...a,lead:l}:{...a,wait:1}}
 if(q.plan){const e=W.cal.find(e=>e.g===g&&e.scene===q.plan);return!e?{...a,wait:1}:e.state!=='yes'?{...a,s:'Answer '+this.first(e.who)+'’s invitation'}:e.t===W.t?{...a,s:'It’s time!',plan:e,hot:1}:{...a,s:this.date(e.t).text+' · '+this.date(e.t).slot+' · '+this.until(e.t),skip:e}}
 if(q.chat)return W.chats[g][q.chat].conv?{...a,s:this.first(q.chat)+' is waiting for your answer',who:q.chat,go:['chat','chat',q.chat]}:{...a,who:q.chat,wait:1};return a},
@@ -136,7 +138,9 @@ name(x){return DOLLS[x]?.name||this.P[x]?.name||x},first(x){return this.P[x]?.ni
 fill(s,x={}){return s.replace(/\{(\w+)\}/g,(m,k)=>k==='me'?this.first(x.g):k==='g'?x.g:k==='who'?this.first(x.who):k in x?x[k]:m)},
 get day(){return this.W.t/4|0},get slot(){return this.W.t%4},
 date(t=this.W.t){const[y,m,d]=this.calendar.start,D=new Date(Date.UTC(y,m-1,d+(t/4|0)));return{y:D.getUTCFullYear(),wd:D.getUTCDay(),m:D.getUTCMonth()+1,d:D.getUTCDate(),text:D.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}),slot:this.calendar.slots[t%4],mark:this.calendar.marks[t%4]}},
-get trend(){return this.trends[(this.day/7|0)%this.trends.length]},
+// The trend changes on Monday mornings, when GLOSS announces it. Her first weekend (week 0) is the GLOSS challenge.
+get week(){return this.weekOf(this.W.t)},weekOf(t){return((t>>2)+5)/7|0},
+get trend(){return this.trends[this.week%this.trends.length]},
 get secrets(){return this.eggs.length+this.ids.filter(n=>this.lines[n]?.egg).length},
 get hidden(){return[...this.eggs,...this.ids.filter(n=>this.lines[n]?.egg).map(n=>({id:'@'+n,by:n,...this.lines[n].egg}))]},
 stage(g,n){const f=this.W.rel[g][n].f;return this.stages.filter(s=>f>=s).length},
@@ -161,7 +165,7 @@ k==='wear'?A(v).includes(this.top(S.fits[x.g])):k==='has'?A(v).every(c=>c==='Mak
 k==='mood'?W.npc[w(v[0])].mood===v[1]:k==='saw'?A(v).every(s=>W.done['scene:'+s+'@'+x.g]!=null):k==='nosaw'?A(v).every(s=>W.done['scene:'+s+'@'+x.g]==null):
 k==='dressed'?A(v).some(o=>this.right(S.fits[x.g],o)):k==='kept'?A(v).every(i=>W.kept[x.g]?.[i]!=null):
 k==='stars'?!!x.g&&In(this.level(S.fits[x.g],{event:v[0]}),v[1],v[2]):k==='rep'?!!me&&In(v[0]==='buzz'?this.fame(x.g):me.rep[v[0]]||0,v[1],v[2]):k==='known'?!!me&&A(v).includes(this.trait(x.g)):k==='count'?!!me&&In(this.count(x.g,v[0]),v[1],v[2]):k==='chapter'?!!me&&In(this.chapter(x.g),v[0],v[1]):k==='top'?!!me&&me.top.includes(w(v)):
-k==='know'?!!x.g&&W.rel[x.g][w(v[0])].know.includes(v[1]):k==='with'?me?.love===w(v):k==='me'?A(v).includes(x.g):k==='notme'?!A(v).includes(x.g):k==='without'?me?.love!==w(v):k==='at'?W.at[w(v[0])]===v[1]:k==='ahead'?!!me&&this.fans(x.g)>this.fans(w(v)):k==='single'?!me?.love:k==='taken'?!!me?.love:false)},
+k==='into'?!!x.g&&!!this.unsaid(x.g,x.who):k==='know'?!!x.g&&W.rel[x.g][w(v[0])].know.includes(v[1]):k==='with'?me?.love===w(v):k==='me'?A(v).includes(x.g):k==='notme'?!A(v).includes(x.g):k==='without'?me?.love!==w(v):k==='at'?W.at[w(v[0])]===v[1]:k==='ahead'?!!me&&this.fans(x.g)>this.fans(w(v)):k==='single'?!me?.love:k==='taken'?!!me?.love:false)},
 run(ops,x={}){if(x.re)return;const W=this.W,p=x.g?this.pal(x.g):n=>n,w=n=>n==='$who'?x.who:p(n),T=s=>this.fill(s,x),g=x.g;
 for(const o of ops||[]){if(o.if&&!this.test(o.if,x))continue;for(const[k,v]of Object.entries(o)){
 if(k==='post')x.post=this.post(w(v[0]),T(v[1]),v[2]);
@@ -176,7 +180,7 @@ else if(k==='mood')W.npc[w(v[0])].mood=v[1];
 else if(!g)continue;   // the rest is about the girl who is playing
 else if(k==='rel')this.bump(W.rel[g][w(v[0])],v[1]);
 else if(k==='mem')W.rel[g][w(v[0])].mem[v[1]]=W.t;else if(k==='rep')for(const q in v)q==='buzz'?(W.me[g].buzz+=v[q],this.grow(g,v[q]*this.pop.buzz)):W.me[g].rep[q]=(W.me[g].rep[q]||0)+v[q];else if(k==='fans')this.grow(g,v);
-else if(k==='know'){const K=W.rel[g][w(v[0])].know;if(!K.includes(v[1]))K.push(v[1])}
+else if(k==='know')this.learn(g,w(v[0]),v[1],W.scene?'@'+W.scene.place:w(v[0]));
 else if(k==='meet'||k==='plan')this.ask(g,w(v[0]),k==='plan',v[1]);
 else if(k==='later')W.queue.push({t:W.t+v[0],g,who:x.who,do:v[1]});else if(k==='keep')for(const x of this.scenes[W.scene?.id]?.shared?this.girls:[g])this.hold(x,v);else if(k==='gems')this.earn(v);
 else if(k==='dm')this.begin(g,w(v[0]),v[1]);
@@ -193,8 +197,12 @@ pass(g){this.W.t++;this.now(g)},
 // They wear what she last dressed them in (dressed), comment on what she posts, and come over (scenes of kind bestie, at home).
 pal(g){const o=this.girls.filter(x=>x!==g);return n=>n==='$a'?o[0]:n==='$b'?o[1]:n},
 outfit(n,s){return this.dressed(n,this.scenes[this.W.scene?.id]?.dress,this.spots[s]?.wear)},
-// What she has on, unless it is wrong for the occasion: then a look she saved for it, or (for a scene with a dress code) one that suits it, or the one she owns for it (looks in world.json).
-dressed(n,must,o=must){const now=S.fits[n],B=S.books[n]||[],ok=f=>this.level(f,{event:o})>0;if(!o||ok(now))return now;return B.find(f=>f.for===o)||must&&(B.find(ok)||this.looks[must]&&{...this.looks[must][n],...now.Hair&&{Hair:now.Hair}})||now},
+// What she has on, unless it is wrong for the occasion: then a look saved for it, or (for a scene with a dress code) one that suits it, or one of her presets (looks in world.json), with the hair and makeup she has.
+// Everyday places take whatever she is wearing. Before her first outfit (the GLOSS challenge) only a dress code changes her.
+dressed(n,must,o=must){const now=S.fits[n],B=S.books[n]||[],ok=f=>this.level(f,{event:o})>0;if(!o||ok(now))return now;const own=B.find(f=>f.for===o)||must&&B.find(ok);if(own)return own;
+if(!must&&(this.W.flags['gloss_in@'+n]==null||['cozy','class'].includes(o)&&(now.Dresses||now.Tops&&(now.Skirts||now.Shorts||now.Jeans))))return now;return{...this.preset(n,o)||now,...now.Hair&&{Hair:now.Hair},...now.Makeup&&{Makeup:now.Makeup}}},
+// Her presets for an occasion take turns, one a day.
+preset(n,o){const L=(this.looks[n]||[]).filter(f=>f.for===o);return L[this.day%L.length]},
 cheer(g){for(const p of this.W.feed.slice(-12))if(p.by===g&&!p.pals){p.pals=1;for(const n of this.girls)if(n!==g&&this.rnd()<.7)this.comment(p,n,this.pick(this.lines[n][p.fit?'fitcheer':'cheer']))}},
 // Switching girls: whatever scene the last one was in is kept with her, and this one picks up where she left off.
 turn(g){const W=this.W;if(W.scene?.re)this.finish();const from=W.lead??=g,o=W.scene;
@@ -256,23 +264,23 @@ const to=this.way(how==='toofast'&&o.cold||o.go,x);if(to){c.conv.at=to;this.ente
 way(to,x){if(Array.isArray(to)){to=to.find(q=>typeof q==='string'||this.test(q.if,x));to=to?.to||to}return to},
 // What she can bring up with this person: [topic, label, choices to pick from].
 topics(g,n){const L=this.lines[n]||{},T=[];if(L.hi)T.push(['hi','Say hi',0]);
-const ask=this.shown(g,n).filter(i=>L.ask?.[i.id]).map(i=>[i.id,this.interests[i.id]]);if(ask.length)T.push(['ask','Ask about…',ask]);
+const R=this.W.rel[g][n],ask=this.shown(g,n).filter(i=>L.ask?.[i.id]).map(i=>[i.id,(R.know.includes(i.id)?'✓ ':'')+this.interests[i.id]]).sort((a,b)=>(a[1][0]==='✓')-(b[1][0]==='✓'));if(ask.length)T.push(['ask','Ask about…',ask]);
 if(L.compliment)T.push(['compliment','Compliment',0]);if(L.flirt)T.push(['flirt','Flirt',0]);
-const gos=Object.keys(L.gossip||{}).map(i=>[i,this.first(i)]);if(gos.length)T.push(['gossip','Gossip about…',gos]);if(L.hang0)T.push(['invite','Hang out online…',Object.entries(this.online).map(([k,o])=>[k,o.label])]);
+const gos=Object.keys(L.gossip||{}).map(i=>[i,(this.slip(g,n,i)?'✎ ':'')+this.first(i)]);if(gos.length)T.push(['gossip','Gossip about…',gos]);if(L.hang0)T.push(['invite','Hang out online…',Object.entries(this.online).map(([k,o])=>[k,o.label])]);
 const go=L.meet0?Object.keys(this.P[n].at||{}).filter(s=>!this.closed(g,s)&&this.spots[s].with&&!this.P[n].secret?.includes(s)).map(s=>[s,this.spots[s].with.label]):[];if(go.length)T.push(['meet','Meet up…',go]);if(L.random)T.push(['random','Ask something random',0]);
 const bag=Object.entries(this.W.me[g].bag).filter(([k,c])=>c>0&&this.gifts[k]).map(([k,c])=>[k,this.gifts[k].icon+' '+this.gifts[k].label+(c>1?' ×'+c:'')]);if(bag.length)T.push(['gift','Give a gift…',bag]);
-return T.map(t=>[...t,this.W.rel[g][n].said[t[0]]===this.day])},
-speak(g,n,k,a){const W=this.W;this.did(g,'hi');if(k==='invite')this.did(g,'online');if(k==='ask'&&!W.rel[g][n].know.includes(a))this.did(g,'learn');if(k==='gift'){if(!(W.me[g].bag[a]>0))return;W.me[g].bag[a]--}W.rel[g][n].said[k]=this.day;this.tell(g,n,this.fill(this.pick(this.say[k]),{arg:k==='ask'?this.interests[a]:k==='invite'?this.online[a].label.toLowerCase():k==='meet'?this.spots[a].with.label.toLowerCase():k==='gift'?this.gifts[a].label.toLowerCase():a&&this.first(a)}),g);
+return T.map(t=>[...t,t[0]==='ask'?this.asked(g,n):this.W.rel[g][n].said[t[0]]===this.day])},
+speak(g,n,k,a){const W=this.W;this.did(g,'hi');if(k==='invite')this.did(g,'online');if(k==='gift'){if(!(W.me[g].bag[a]>0))return;W.me[g].bag[a]--}W.rel[g][n].said[k]=k==='ask'?W.t:this.day;this.tell(g,n,this.fill(this.pick(this.say[k]),{arg:k==='ask'?this.interests[a]:k==='invite'?this.online[a].label.toLowerCase():k==='meet'?this.spots[a].with.label.toLowerCase():k==='gift'?this.gifts[a].label.toLowerCase():a&&this.first(a)}),g);
 if(W.on.includes(n))return this.reply(g,n,k,a);W.chats[g][n].wait.push([k,a]);this.tell(g,n,this.away(n),n,1)},
-reply(g,n,k,a){const W=this.W,L=this.lines[n],r=W.rel[g][n],st=this.stage(g,n);let t,more,act;this.met(g,n);
+reply(g,n,k,a){const W=this.W,L=this.lines[n],r=W.rel[g][n],st=this.stage(g,n);let t,more,act,tip,got;this.met(g,n);
 if(k==='hi'){const m=Object.keys(L.mem||{}).find(q=>r.mem[q]!=null&&!r.said['m'+q]);if(m){r.said['m'+m]=1;t=L.mem[m]}else t=L.hi[st];this.bump(r,{f:2,w:1})}
-else if(k==='ask'){t=L.ask[a];if(!r.know.includes(a)){r.know.push(a);this.bump(r,{f:3,t:3})}if(W.me[g].interests.includes(a)&&L.same){t+=' '+L.same;this.bump(r,{w:3})}
+else if(k==='ask'){t=L.ask[a];if(this.learn(g,n,a,n)){got=[n,a];this.bump(r,{f:3,t:3});if(W.me[g].interests.includes(a)&&L.same){t+=' '+L.same;this.bump(r,{w:3})}}
 more='ask_'+n+'_'+a;if(!this.convs[more]||r.mem[more]!=null)more=0;else r.mem[more]=W.t}
 else if(k==='compliment')t=L.compliment[this.react(g,n,'sweet')==='bad'||!st?0:1];
 else if(k==='flirt')t=L.flirt[this.react(g,n,'flirty')==='toofast'?0:r.a<45?1:2];
-else if(k==='gossip'){if(r.t<20)t=L.nogossip;else{t=L.gossip[a];if(!r.know.includes('~'+a))r.know.push('~'+a);this.bump(r,{f:1})}}
+else if(k==='gossip'){if(r.t<20)t=L.nogossip;else{t=L.gossip[a];if(!r.know.includes('~'+a))r.know.push('~'+a);this.bump(r,{f:1});tip=this.slip(g,n,a);if(tip&&this.learn(g,a,tip[0],n))got=[a,tip[0]]}}
 else if(k==='gift')t=this.give(g,n,a);
 else if(k==='random'){t=this.pick(L.random);this.bump(r,{f:2,w:1})}
 else if(k==='invite'){const yes=r.w+r.a+r.f/2>=45&&this.like(g,n)>0&&!(this.W.t-r.mem.hung<12);t=L.invite[+yes];if(yes){more='hang';act=this.online[a]?.text}}
 else if(k==='meet'){const yes=r.f>=18&&r.t>=6&&this.like(g,n)>=0&&!W.cal.some(e=>e.g===g&&e.who===n&&e.scene);t=L.meetask[+yes];if(yes)this.ask(g,n,true,undefined,a)}
-this.tell(g,n,this.fill(t,{g,who:n}));if(act)this.tell(g,n,'✧ '+this.fill(act,{g,who:n}),g);if(more)this.begin(g,n,more,true)}};
+this.tell(g,n,this.fill(t,{g,who:n}));if(tip)this.tell(g,n,tip[1]);if(got)W.chats[g][n].log.push({by:'',text:this.news(...got),t:W.t,note:1});if(act)this.tell(g,n,'✧ '+this.fill(act,{g,who:n}),g);if(more)this.begin(g,n,more,true)}};

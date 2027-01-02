@@ -252,14 +252,6 @@
    ]
   },
   {
-   "id": "trend0",
-   "do": [
-    {
-     "trend": 1
-    }
-   ]
-  },
-  {
    "id": "fitcheck0",
    "if": {
     "day": [
