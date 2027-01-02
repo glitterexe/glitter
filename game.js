@@ -138,8 +138,8 @@ if(cat==='Jewelry'&&fit.Bracelet==='bangles'&&worn.some(id=>ITEM[id]?.sleeves===
 const w=who,t=cat;drawn.then(()=>{if(w===who&&t===cat)for(const a of new Set(CATS[t].map(i=>SPR[w+'-'+i]?.atlas)))if(a)sheet(a)})}
 function render(){const life=Life.on&&!Beauty.on;stageWas=where?backdrop():null;if(!life)for(const id of news(cat))if(!S.peek.includes(tag(id)))S.peek.push(tag(id));Save.write(S);const from=slide&&spots();slide=false;
 const fit=S.fits[who],worn=Object.values(fit),side=$('kinds').scrollLeft,at=$('items').scrollTop,pg=$('page').scrollTop;
-for(const i of['dolls','modes','acts','wears','cats','kinds','items','page'])$(i).replaceChildren();$('cast')?.remove();$('film')?.remove();if(!life){$('stage').classList.remove('pair','crowd');document.body.classList.remove('cine','read')}$('page').hidden=true;$('items').hidden=false;document.body.classList.toggle('life',life);
-for(const n in DOLLS)el('dolls',DOLLS[n].name,()=>{turn(n);render()},n===who);
+for(const i of['dolls','modes','acts','wears','cats','kinds','items','page'])$(i).replaceChildren();$('film')?.remove();if(!life){$('cast')?.remove();$('stage').classList.remove('pair','crowd');document.body.classList.remove('cine','read')}$('page').hidden=true;$('items').hidden=false;document.body.classList.toggle('life',life);
+for(const n in DOLLS)el('dolls',DOLLS[n].name,()=>{const first=n!==who&&!S.shared;turn(n);if(first){S.shared=1;App.banner('Same story, now as '+DOLLS[n].name+' ✧ It carries on right where you are.')}render()},n===who);
 // The three parts of the game, always in the same spot. Tapping Home while at home goes back to her place.
 for(const[t,pic,on,f]of[['Home',World.tabs.room[1],life,()=>life?Life.open():Life.back()],['Closet',ICONS.closet,!life&&!Beauty.on,()=>Beauty.on?Beauty.leave():Life.on?Life.leave():render()],['Beauty',ICONS.lipstick,Beauty.on,()=>{if(Beauty.on)return;Life.on=false;S.at='closet';Beauty.open()}]]){const b=el('modes',t,f,on);b.prepend(icon(pic));b.setAttribute('aria-pressed',on)}
 decorate();const drawn=layers(who,fit);$('stage').style.background=BG[room().bg];

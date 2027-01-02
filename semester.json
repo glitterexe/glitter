@@ -1,5 +1,5 @@
 {
- "about": "Her semester: the story's spine. chapters: in order; the next one starts when every goal of this one marked `must` is done. opens = what stays shut until that chapter begins: scenes, stories (story.json) and places, by id. goals: ch = chapter, text = what the to-do list says, hint = how, if = when it counts as done (conditions as in story.json, plus count [what, at least]: pals, been, irl, shared, mems, wall, top, did, close, knows, ranked, signed, eggs, gave). Goals without `must` are extras. What a goal's button does: go = a tab, then its view ($me = her); scenes = walks her to the first of these she has not seen yet; plan = the calendar plan for that scene; chat = who will message her about it. entries: what she writes in her diary, once each, the first time `if` is true. traits: what she gets known as when she talks one way `known` times (title), and her yearbook superlative (best). sign: what people write in her yearbook, by where the two of them ended up (love, crush, close, friend, cold); any = everyone without their own. daily: little things to do; three are picked each day and world.js marks them done as she does them (did). dress = a goal she gets dressed for (gloss in world.json). tip = [face, words]: what Pixie says about it on Today. quiet = nothing else is offered on Today until it is done.",
+ "about": "Her semester: the story's spine. chapters: in order; the next one starts when every goal of this one marked `must` is done. opens = what stays shut until that chapter begins: scenes, stories (story.json) and places, by id. goals: ch = chapter, text = what the to-do list says, hint = how, if = when it counts as done (conditions as in story.json, plus count [what, at least]: pals, been, irl, shared, mems, wall, top, did, close, knows, ranked, signed, eggs, gave). Goals without `must` are extras. What a goal's button does: go = a tab, then its view ($me = her); scenes = walks her to the first of these she has not seen yet; plan = the calendar plan for that scene; chat = who will message her about it. entries: what she writes in her diary, once each, the first time `if` is true. traits: what she gets known as when she talks one way `known` times (title), and her yearbook superlative (best). sign: what people write in her yearbook, by where the two of them ended up (love, crush, close, friend, cold); any = everyone without their own. daily: little things to do; three are picked each day and world.js marks them done as she does them (did). dress = a goal she gets dressed for (gloss in world.json). tip = [face, words]: what Pixie says about it on Today. quiet = nothing else is offered on Today until it is done. The three girls share one story (World.baton): own = the flags that stay with the girl they happened to, like who she went to the dance with.",
  "known": 10,
  "chapters": [
   {
@@ -1524,5 +1524,49 @@
     "chat"
    ]
   }
+ ],
+ "own": [
+  "bully",
+  "bully_was",
+  "mean_nori",
+  "featured",
+  "beat_tiff",
+  "passed_cruz",
+  "passed_tiff",
+  "queen",
+  "pals_crush",
+  "pals_official",
+  "duet",
+  "ex",
+  "than",
+  "ball_with",
+  "ball_dex",
+  "ball_ethan",
+  "ball_marsh",
+  "ball_crew",
+  "ball_sore",
+  "seat_dex",
+  "seat_ethan",
+  "seat_marsh",
+  "lake_dex",
+  "lake_ethan",
+  "lake_marsh",
+  "lake_song",
+  "lake_left",
+  "lake_spoke",
+  "lake_quiet",
+  "lake_stood",
+  "booth_post",
+  "cruz_wedge",
+  "blake_fallout",
+  "dex_pushed",
+  "dex_secret",
+  "dex_will",
+  "told",
+  "ethan_apart",
+  "ethan_own",
+  "ethan_pushed",
+  "ethan_said",
+  "tie_seen"
  ]
 }

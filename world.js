@@ -21,11 +21,15 @@ for(const x of girls){W.me[x]={bag:{},gave:0,rep:{},buzz:0,top:[],wall:[],diary:
 // gems arrived later than some saves: what she had already done counts
 W.gems??=this.gems.start+girls.reduce((n,x)=>n+Object.keys(W.me[x].goals).length*this.gems.goal/2+Object.keys(W.kept?.[x]||{}).length*this.gems.memory/2,0);
 if(!W.rivals){W.rivals=1;const B=(a,b,v)=>{const o=this.bond(a,b);o.rom=v;o.base.rom=v};B('nori','mika',0);B('julian','nori',Math.max(35,this.bond('julian','nori').rom));B('dex','mika',Math.max(25,this.bond('dex','mika').rom))}
+// seen = which scenes each girl has lived through, for the replays
+W.seen??=Object.keys(W.done).reduce((o,k)=>{const[,i,x]=/^scene:(.+)@(.+)$/.exec(k)||[];if(i)(o[i]??={})[x]=W.done[k];return o},{});
 // girls who met Westbrook before the opening was written (3.9) carry on where they are
 for(const x of girls)if(W.done['welcome@'+x]!=null&&W.flags['old_start@'+x]==null&&W.flags['gloss_on@'+x]==null){for(const k of['old_start','gloss_on','gloss_in'])W.flags[k+'@'+x]=W.t;if(!W.me[x].ch)for(const k of['cruz','gloss','pizza','crowd'])W.me[x].goals[k]=W.t}
 W.at??={};W.queue??=[];W.kept??={};
 // a memory whose scene she already lived through in an older version goes in her scrapbook now
-for(const x of girls){W.kept[x]??={};for(const i in this.mems){const t=W.done['scene:'+this.mems[i].saw+'@'+x];if(t!=null)W.kept[x][i]??=t}}if(!W.live){W.live=1;this.now(g)}if(!W.out){W.out=1;this.wake();this.roam()}this.crowd()},
+for(const x of girls){W.kept[x]??={};for(const i in this.mems){const t=W.done['scene:'+this.mems[i].saw+'@'+x];if(t!=null)W.kept[x][i]??=t}}if(!W.live){W.live=1;this.now(g)}if(!W.out){W.out=1;this.wake();this.roam()}this.crowd();
+// saves from when each girl had her own story: the one who got furthest leads it
+if(!W.lead){const far=x=>W.me[x].ch*100+Object.keys(W.me[x].goals).length+(x===g?.5:0);W.lead=[...girls].sort((a,b)=>far(b)-far(a))[0]}},
 // ---- small helpers. The dice are saved with the world, so a save always continues the same way.
 rnd(){const W=this.W;let x=W.rng=W.rng+0x6D2B79F5|0;x=Math.imul(x^x>>>15,x|1);x^=x+Math.imul(x^x>>>7,x|61);return((x^x>>>14)>>>0)/4294967296},
 pick(l){return l[this.rnd()*l.length|0]},
@@ -47,7 +51,7 @@ dailies(g){const me=this.W.me[g],D=this.sem.daily;if(me.today?.day!==this.day){c
 did(g,id,n=1){const T=this.dailies(g);if(!T.pick.includes(id)||T.done[id]===true)return;T.done[id]=(T.done[id]||0)+1;if(T.done[id]<n)return;T.done[id]=true;const all=T.pick.every(k=>T.done[k]===true);this.earn(this.gems.daily+(all?this.gems.alldaily:0))},
 // Scenes waiting to happen: id, who, where, and the part of today they can happen in. What depends on who is around right now is left out of the check.
 leads(g){const d=this.date().wd,out=[];for(const id in this.scenes){const q=this.scenes[id],last=this.W.done['scene:'+id+'@'+g],n=q.cast[0],p=this.spots[q.place];
-if(!p||!['talk','chance'].includes(q.kind)||last!=null&&!(q.every&&this.W.t-last>=q.every)||this.early(g,id)||this.closed(g,q.place))continue;const{slot,wd,at,online,mood,...rest}=q.if||{};if(wd&&!wd.includes(d)||!this.test(rest,{g,who:n}))continue;
+if(!p||!['talk','chance'].includes(q.kind)||this.old(g,id)||last!=null&&!(q.every&&this.W.t-last>=q.every)||this.early(g,id)||this.closed(g,q.place))continue;const{slot,wd,at,online,mood,...rest}=q.if||{};if(wd&&!wd.includes(d)||!this.test(rest,{g,who:n}))continue;
 for(let s=this.slot;s<4;s++){if(slot&&!slot.includes(s)||p.open&&!p.open[s])continue;const here=q.any||q.cast.every(c=>s===this.slot?this.W.at[c]===q.place:(this.P[c].at?.[q.place]?.[s]||0)>0);if(here){out.push({id,who:n,place:q.place,slot:s});break}}}
 return out.sort((a,b)=>a.slot-b.slot)},
 // Her next steps, most pressing first. Each one: t what, s why or where, and how the button gets her there (go = a tab and view, or lead / plan).
@@ -186,14 +190,28 @@ else if(k==='love'){W.me[g].love=w(v);W.me[g].status='Taken ♡ '+this.first(w(v
 // ---- time. Nothing moves until she passes time or sleeps; then everyone who is online lives a little.
 pass(g){this.W.t++;this.now(g)},
 // ---- her best friends: the two girls she is not playing. Scripts call them $a and $b and give them lines by name (@key = their own words in talk.json), so one script serves all three.
-// They wear one of their own saved looks for the place (for = the occasion she saved it for), comment on what she posts, and come over (scenes of kind bestie, at home).
+// They wear what she last dressed them in (dressed), comment on what she posts, and come over (scenes of kind bestie, at home).
 pal(g){const o=this.girls.filter(x=>x!==g);return n=>n==='$a'?o[0]:n==='$b'?o[1]:n},
-outfit(n,s){const d=this.scenes[this.W.scene?.id]?.dress,o=this.spots[s]?.wear,B=S.books[n]||[];if(d&&this.looks[d]?.[n])return{...this.looks[d][n],...S.fits[n].Hair&&{Hair:S.fits[n].Hair}};return B.find(f=>f.for===o)||B.find(f=>o&&this.right(f,o))||S.fits[n]},
+outfit(n,s){return this.dressed(n,this.scenes[this.W.scene?.id]?.dress,this.spots[s]?.wear)},
+// What she has on, unless it is wrong for the occasion: then a look she saved for it, or (for a scene with a dress code) one that suits it, or the one she owns for it (looks in world.json).
+dressed(n,must,o=must){const now=S.fits[n],B=S.books[n]||[],ok=f=>this.level(f,{event:o})>0;if(!o||ok(now))return now;return B.find(f=>f.for===o)||must&&(B.find(ok)||this.looks[must]&&{...this.looks[must][n],...now.Hair&&{Hair:now.Hair}})||now},
 cheer(g){for(const p of this.W.feed.slice(-12))if(p.by===g&&!p.pals){p.pals=1;for(const n of this.girls)if(n!==g&&this.rnd()<.7)this.comment(p,n,this.pick(this.lines[n][p.fit?'fitcheer':'cheer']))}},
 // Switching girls: whatever scene the last one was in is kept with her, and this one picks up where she left off.
-turn(g){const W=this.W;if(W.scene?.re)this.finish();const o=W.scene;if(o&&o.g!==g){W.me[o.g].scene=o;W.scene=null}if(W.me[g].scene){W.scene=W.me[g].scene;delete W.me[g].scene}
-// her very first day: Pixie is under the desk
-else if(W.done['welcome@'+g]==null&&W.done['scene:pixie_hi@'+g]==null)this.play(g,'pixie_hi')},
+turn(g){const W=this.W;if(W.scene?.re)this.finish();const from=W.lead??=g,o=W.scene;
+if(o&&o.g!==g){if(this.personal(o.id))W.me[o.g].scene=o;else Object.assign(o,{g,cast:o.cast.map(n=>n===g?o.g:n)});if(W.scene.g!==g)W.scene=null}
+if(from!==g)this.baton(from,g);W.lead=g;if(!W.scene&&W.me[g].scene){W.scene=W.me[g].scene;delete W.me[g].scene}
+// the very first day: Pixie is under the desk
+if(!W.scene&&W.done['welcome@'+g]==null&&W.done['scene:pixie_hi@'+g]==null)this.play(g,'pixie_hi')},
+// ---- one story for the three of them. Whoever is played next picks it up where the last one left it: the chapter, its goals, what has happened and been decided, and whatever was about to (plans, a message waiting for an answer).
+// What is hers stays hers: how people feel about her, her page and followers, her clothes, her time with the boys (personal) and the flags in `own` (semester.json).
+personal(i){const q=this.scenes[i];return['talk','date','invite'].includes(q.kind)&&!!this.P[q.cast[0]]?.romance&&!this.sem.goals.some(x=>x.plan===i||x.scenes?.includes(i))},
+baton(a,b){const W=this.W,A=W.me[a],B=W.me[b],copyKeys=(o,mine)=>{for(const k of Object.keys(o))if(k.endsWith('@'+b)&&!mine(k.slice(0,-b.length-1)))delete o[k];for(const k of Object.keys(o))if(k.endsWith('@'+a)&&!mine(k.slice(0,-a.length-1)))o[k.slice(0,-a.length)+b]=o[k]};
+copyKeys(W.flags,k=>this.sem.own.includes(k));copyKeys(W.done,k=>k.startsWith('scene:')&&this.scenes[k.slice(6)]&&this.personal(k.slice(6)));
+B.ch=A.ch;B.goals={...A.goals};if(A.turned){B.turned=A.turned;delete A.turned}W.kept[b]={...W.kept[a],...W.kept[b]};for(const n of A.friends)if(n!==b&&!B.friends.includes(n))B.friends.push(n);
+for(const n of this.ids)if(!this.P[n].romance||this.P[n].hears)W.rel[b][n].f=Math.max(W.rel[b][n].f,W.rel[a][n].f);
+const M=this.musts(b);for(const e of W.cal)if(e.g===a&&M.some(q=>q.plan===e.scene&&e.scene))e.g=b;for(const q of W.queue)if(q.g===a&&q.do.some(o=>o.flag||o.unflag))q.g=b;
+for(const n in W.chats[a]){const c=W.chats[a][n],id=c.conv?.id;if(id&&!W.chats[b][n].conv&&(id==='lake_gate'||M.some(q=>q.chat===n&&B.goals[q.id]==null))){c.conv=null;this.begin(b,n,id)}}
+for(const e of this.sem.entries)if(!B.diary.some(x=>x[1]===e.id)&&this.test(e.if,{g:b}))B.diary.push([W.t,e.id])},
 sleep(g){do this.pass(g);while(this.slot)},
 now(g){const W=this.W,we=[0,6].includes(this.date().wd);W.on=this.ids.filter(n=>this.rnd()<(this.P[n].online[this.slot]??0)*(we?1.15:1));this.crowd();if(!this.slot)this.wake();this.roam();
 for(const n of W.on){if(this.rnd()<(this.P[n].chatty??.4))this.update(n);this.browse(n)}this.mingle();

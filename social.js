@@ -16,11 +16,11 @@ unread(g,chat){return this.W.notes.filter(n=>n.new&&n.g===g&&(n.go?.[0]==='chat'
 // What she does there.
 share(g,text,fit){const me=this.W.me[g];if(!fit)return this.post(g,text);this.did(g,'look');me.shared=(me.shared|0)+1;const stars=this.level(fit,{vibe:this.top(fit)});
 if(me.posted!==this.day){me.posted=this.day;this.grow(g,this.pop.stars[stars]+(this.top(fit)===this.trend.vibe?this.pop.trend:0))}const p=this.post(g,text,{fit:copy(fit),bg:room(g).bg,stars});if(me.envied!==this.day&&this.W.flags['gloss_in@'+g]!=null&&this.top(fit)===this.trend.vibe){me.envied=this.day;this.envy(p,this.posts.gloss.trend)}return p},
-// ---- the GLOSS challenge (gloss in world.json), her first: once Cruz has told her about it (gloss_on) she enters an outfit that earns at least a star. The other two post theirs, a rival has something to say about every one of them,
+// ---- the GLOSS challenge (gloss in world.json), her first: once Cruz has told her about it (gloss_on) she enters an outfit that earns at least a star. The other two enter with her, in what they have on if it will do, a rival has something to say about every one of them,
 // and GLOSS gives its verdict the next morning. After that, a rival also notices whatever she posts that is on the week's trend.
 entry(g){const F=this.W.flags;return F['gloss_on@'+g]!=null&&F['gloss_in@'+g]==null},
 compete(g){const W=this.W,G=this.gloss,n=this.level(S.fits[g],{event:G.dress}),X=this.posts.gloss,F=W.flags;if(!n||!this.entry(g))return;
-for(const x of this.girls)if(x!==g&&F['gloss_in@'+x]==null&&F['gloss_by@'+x]==null){F['gloss_by@'+x]=W.t;this.envy(this.post(x,G.says[x],{fit:copy(this.looks[G.dress][x]),bg:room(x).bg,stars:3}),X.pals[x])}
+for(const x of this.girls)if(x!==g&&F['gloss_in@'+x]==null){const fit=this.dressed(x,G.dress);F['gloss_on@'+x]=F['gloss_in@'+x]=W.t;this.befriend(x,'cruz');this.envy(this.post(x,G.says[x],{fit:copy(fit),bg:room(x).bg,stars:this.level(fit,{event:G.dress})}),X.pals[x])}
 const p=this.share(g,G.says[g],S.fits[g]);p.stars=n;F['gloss_in@'+g]=W.t;this.envy(p,X.tiff[n]);if(n>1)p.com.push({by:'ethan',text:this.pick(X.ethan),t:W.t},{by:'tiff',to:'ethan',text:this.pick(X.hey),t:W.t});
 const[text,fans,gems]=G.result[n];W.queue.push({t:(this.day+1)*4,g,do:[{post:['gloss',text]},{comment:['tiff',this.pick(X.tiff[n])]},{fans},{gems},{note:['GLOSS has judged your outfit ✧',['web']]}]});return p},
 envy(p,L){const n=this.ids.find(x=>this.P[x].rival),r=this.W.rel[p.by][n];this.comment(p,n,this.pick(r.w>=45&&r.w>r.r?this.posts.comment[n].love:L));this.bump(r,{r:1,f:1})},

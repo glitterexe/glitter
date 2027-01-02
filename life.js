@@ -19,7 +19,7 @@ mk('p','hint',World.first(n)+' '+World.likeNames.find(q=>l<=q[0])[1]+' ('+(l>0?'
 // ---- pictures. A girl's photo is drawn from her outfit by the game's own renderer, one at a time, and kept small.
 // People without a character model yet get a placeholder; give them "doll" in people.json and they are drawn the same way.
 snap(c,n,fit,view){const k=n+JSON.stringify(fit)+view[0]+c.width,put=s=>{c.height=s.height;c.getContext('2d').drawImage(s,0,0)},hit=this.shots.get(k);if(hit)return put(hit);
-this.line=this.line.then(async()=>{if(!c.isConnected)return;const h=this.shots.get(k);if(h)return put(h);await photo(c,n,fit,view);
+return this.line=this.line.then(async()=>{if(!c.isConnected)return;const h=this.shots.get(k);if(h)return put(h);await photo(c,n,fit,view);
 const s=document.createElement('canvas');s.width=c.width;s.height=c.height;s.getContext('2d').drawImage(c,0,0);this.shots.set(k,s);if(this.shots.size>40)this.shots.delete(this.shots.keys().next().value)}).catch(()=>{})},
 face(id,px=40){const s=document.createElement('span'),p=World.P[id],look=World.W.npc[id]?.look||p?.look,doll=DOLLS[id]?id:DOLLS[p?.doll]&&p.doll;s.className='ava'+(id===who||World.W.on.includes(id)?' here':'');s.style.width=s.style.height=px+'px';
 if(doll){const c=document.createElement('canvas');c.width=px*2;s.append(c);this.snap(c,doll,World.W.me[id]?.pic||p?.look||{},this.FACE)}
@@ -30,10 +30,10 @@ else{s.style.background='linear-gradient(135deg,'+p.color+')';s.style.fontSize=p
 lay(id){const c=document.createElement('canvas'),s=SPR['thumb-'+id],f=s?.frame;if(!s)return c;c.width=f.width;c.height=f.height;sheet(s.atlas).then(i=>c.getContext('2d').drawImage(i,f.x,f.y,f.width,f.height,0,0,f.width,f.height),()=>0);return c},
 // ---- the screen
 render(pg){if(World.alt&&!(World.alt.scene&&this.tab==='out'))World.alt=null;const W=World.W,g=who;if(!W.scene&&World.closed(g,W.me[g].at))W.me[g].at=null;if(!W.scene){World.journal(g);if(W.me[g].turned)this.turnPage(g)}   // the party is over: she is home
-const d=World.date(),st=$('stage'),page=$('page'),sc=W.scene,at=sc&&this.tab==='out'?sc.place:World.room(g),sp=World.spots[at];document.body.classList.remove('vanity');st.classList.remove('mirror','pair','crowd');$('doll').style.transform='';
+const d=World.date(),st=$('stage'),page=$('page'),sc=W.scene,at=sc&&this.tab==='out'?sc.place:World.room(g),sp=World.spots[at];document.body.classList.remove('vanity');st.classList.remove('mirror');if(!sc||this.tab!=='out'){st.classList.remove('pair','crowd');$('cast')?.remove()}$('doll').style.transform='';
 st.dataset.when=(sp?sp.name+' · ':'')+d.mark+' '+d.text+' · '+d.slot;if(sp)st.style.background=this.scenery(at);
 // A scene that matters takes the whole screen (film). Reading tabs on a phone get the room instead of her picture (read in style.css).
-if(W.gained||W.grew){const t=[W.gained&&'+'+W.gained+' 💎',W.grew&&(W.grew>0?'+':'')+W.grew+' followers'].filter(Boolean).join(' · ');delete W.gained;delete W.grew;const e=this.mk('div','gain',t,document.body);setTimeout(()=>e.remove(),2200)}
+this.gain();
 const cine=!!sc&&this.tab==='out'&&World.scenes[sc.id].kind!=='generic';document.body.classList.toggle('cine',cine);document.body.classList.toggle('read',!cine&&['web','chat','cal'].includes(this.tab));
 if(cine){this.cast(sc);this.film(sc);return'life-film'}
 if(W.newmem){const m=World.mems[W.newmem];delete W.newmem;if(m)App.banner('✧ Memory kept: '+m.title,['Scrapbook',()=>this.open('room',['scrapbook'])])}
@@ -80,8 +80,8 @@ ended(w){World.alt=null;const g=who,mk=this.mk,o=mk('div',0,0,document.body),c=m
 mk('p',0,'Your story can go on from right here: '+day.text+', '+day.slot.toLowerCase()+'. Whatever came after it happens again, your way, for all three girls. Your outfits, looks and shop clothes stay.',c);
 mk('button','on','Continue from here ▸',c,shut(()=>{const old=S.world;Save.keep('undo',{world:old});S.undo=this.when(old.t);World.rejoin(w,g);this.open()})).focus();mk('button',0,'Back to where I was',c,shut(()=>this.open('room',this.from||['scrapbook','replay'])))},
 // On with the scene: her answer, or the next line. Leaving one waits for her, except a replay, which just ends.
-next(o){const sc=World.W.scene,w=World.alt;o?World.choice(o):World.tap();if(w&&!w.scene)return this.ended(w);sc.re&&World.W.scene!==sc?this.open('room',this.from||['scrapbook','replay']):!World.W.scene&&sc.place==='home'?this.open():render()},
-quit(){if(World.alt){World.alt=null;return this.open('room',this.from||['scrapbook','replay'])}if(World.W.scene.re){World.finish();return this.open('room',this.from||['scrapbook','replay'])}this.open()},
+next(o){const sc=World.W.scene,w=World.alt;o?World.choice(o):World.tap();if(w&&!w.scene)return this.ended(w);sc.re&&World.W.scene!==sc?this.open('room',this.from||['scrapbook','replay']):!World.W.scene&&sc.place==='home'?this.open():this.nextLine()},
+quit(){this.shot='';if(World.alt){World.alt=null;return this.open('room',this.from||['scrapbook','replay'])}if(World.W.scene.re){World.finish();return this.open('room',this.from||['scrapbook','replay'])}this.open()},
 // A place's picture (or its painted stand-in until there is art), dimmed in the evening if it was painted in daylight.
 scenery(s){const p=World.spots[s],d=p.dark?.[World.slot]||0,c=`rgb(38 22 78/${d})`;return(d?`linear-gradient(${c},${c}),`:'')+(p.art?`url(places/${p.art===true?s:p.art}.webp) ${p.pos||'50%'}/cover,`:'')+p.bg},
 // ---- going out: the map, then a place (who is there, what to do), then a scene
@@ -125,13 +125,32 @@ const give=n=>{this.drink=null;this.told=World.order(g,d,n);render()},r=mk('div'
 if(d){mk('p',0,d.icon+' '+d.label+'. Who’s it for?',r);mk('button','on','Me',r,()=>give());for(const n of World.there(s))mk('button',0,'Send it to '+World.first(n),r,()=>give(n));return void mk('button',0,'Something else',r,()=>{this.drink=null;render()})}
 for(const d of R.menu)mk('button',W.gems<d.price?'dear':'',d.icon+' '+d.label+' · '+(d.price?d.price+' 💎':'free')+(d.zero?' · zero proof':''),r,()=>{W.gems<d.price?App.banner('You need '+(d.price-W.gems)+' more 💎 for that.'):this.drink=d.id;render()})},
 // The people in the scene stand beside her; whoever is speaking is lit and in front. Someone without a full-body picture (body in people.json) shows as a round portrait.
-cast(sc){const c=this.mk('div',0,0,$('stage')),by=sc.lines[sc.i]?.[0],B=n=>World.body(n,sc.place),tall=sc.cast.filter(n=>B(n)||DOLLS[n]),fresh=this.met!==sc.id+sc.cast;this.met=sc.id+sc.cast;c.id='cast';$('stage').classList.toggle('pair',tall.length>0);$('stage').classList.toggle('crowd',tall.length>1);
-for(const n of sc.cast){const f=this.mk('figure',(n===by?'on':by?'off':'')+(B(n)?' tall':'')+(fresh?' in':''),0,c);if(B(n)){const im=this.mk('img',0,0,f);im.src='people/'+n+'/'+B(n)+'.webp';im.alt=World.first(n)}else if(DOLLS[n]){const cv=this.mk('canvas',0,0,f);cv.width=420;f.style.aspectRatio=this.FULL[2]+'/'+this.FULL[3];this.snap(cv,n,World.outfit(n,sc.place),this.FULL)}else f.append(this.face(n,84));if(tall.includes(n)){f.classList.add('tall');f.style.setProperty('--k',World.P[n]?.tall||(DOLLS[n]?.92:1));f.style.setProperty('--i',tall.indexOf(n));f.style.setProperty('--of',tall.length)}this.mk('figcaption',0,World.first(n),f)}},
+// They stay on the stage from line to line: only who comes, goes or moves over is touched. Nobody walks in before their picture is ready.
+cast(sc){const st=$('stage'),old=$('cast'),c=old||this.mk('div',0,0,st),by=sc.lines[sc.i]?.[0],B=n=>World.body(n,sc.place),tall=sc.cast.filter(n=>B(n)||DOLLS[n]),had=new Map([...c.children].filter(f=>f.dataset.n).map(f=>[f.dataset.n,f])),
+size=e=>{const r=e.getBoundingClientRect();return{x:r.left+r.width/2,y:r.bottom,h:e.id==='doll'?Math.min(r.height,r.width*1606/1024):r.height}},from=old&&!calm()?[$('doll'),...had.values()].map(e=>[e,size(e)]):[];
+c.id='cast';st.classList.toggle('pair',tall.length>0);st.classList.toggle('crowd',tall.length>1);
+for(const n of sc.cast){const fit=!B(n)&&DOLLS[n]&&World.outfit(n,sc.place),pic=B(n)||JSON.stringify(fit||'');let f=had.get(n);if(f?.dataset.pic!==pic)f=null;else had.delete(n);
+if(!f){let ready;f=this.mk('figure','soon',0,c);f.dataset.n=n;f.dataset.pic=pic;if(B(n)){const im=this.mk('img',0,0,f);im.src='people/'+n+'/'+pic+'.webp';im.alt=World.first(n);ready=im.decode()}
+else if(fit){const cv=this.mk('canvas',0,0,f);cv.width=420;f.style.aspectRatio=this.FULL[2]+'/'+this.FULL[3];ready=this.snap(cv,n,fit,this.FULL)}else f.append(this.face(n,84));
+this.mk('figcaption',0,World.first(n),f);const show=()=>f.classList.replace('soon','in');Promise.resolve(ready).then(show,show)}
+f.classList.toggle('on',n===by);f.classList.toggle('off',!!by&&n!==by);if(tall.includes(n)){f.classList.add('tall');f.style.setProperty('--k',World.P[n]?.tall||.92);f.style.setProperty('--i',tall.indexOf(n));f.style.setProperty('--of',tall.length)}}
+for(const f of had.values()){delete f.dataset.n;if(calm())f.remove();else f.animate({opacity:0},{duration:240,easing:'ease-out',fill:'forwards'}).onfinish=()=>f.remove()}
+for(const[e,a]of from){if(e.id!=='doll'&&!e.dataset.n)continue;this.going.get(e)?.cancel();const z=size(e),dx=a.x-z.x,dy=a.y-z.y,k=a.h/z.h;if(Math.abs(dx)+Math.abs(dy)>4)this.going.set(e,e.animate([{transform:`translate(${dx}px,${dy}px) scale(${k})`},{transform:'none'}],{duration:480,easing:'cubic-bezier(.22,.8,.3,1)',composite:'add'}))}},
+going:new WeakMap,
+// Everyone who turns up later in a scene is fetched when it starts.
+warm(sc){const q=World.scenes[sc.id],put=(n,s)=>{if(!World.P[n])return;const b=World.body(n,s);for(const u of[b,World.P[n].faces&&'faces'])if(u)Object.assign(new Image,{src:'people/'+n+'/'+u+'.webp'})};let s=sc.place;for(const n of q.cast)put(n,s);for(const d of Object.values(q.nodes)){s=d.place||s;for(const n of d.cast||[])put(n,s)}},
+// The next line of a scene that fills the screen: only the scene is drawn again, not the whole game behind it.
+nextLine(){const sc=World.W.scene;if(!sc||!$('film')||!document.body.classList.contains('cine'))return render();Save.write(S);this.gain();$('film').remove();$('stage').style.background=this.scenery(sc.place);this.cast(sc);this.film(sc)},
+// Through the rest of a scene another girl already played: the first answer each time.
+skim(){for(let k=0;World.W.scene&&k<400;k++){const o=World.options();o.length?World.choice(o[0]):World.tap()}this.shot='';render()},
+// What just came in, on a pill that floats up.
+gain(){const W=World.W;if(!W.gained&&!W.grew)return;const t=[W.gained&&'+'+W.gained+' 💎',W.grew&&(W.grew>0?'+':'')+W.grew+' followers'].filter(Boolean).join(' · ');delete W.gained;delete W.grew;document.querySelector('.gain')?.remove();const e=this.mk('div','gain',t,document.body);setTimeout(()=>e.remove(),2200)},
 // ---- a scene that matters, full screen: the place, the people, one line at a time in a box, then her choices. ✕ leaves it for later; it waits under Go out.
 film(sc){const mk=this.mk,q=World.scenes[sc.id],O=World.options(),f=mk('div',0,0,$('stage')),l=sc.lines[sc.i],key=sc.id+sc.place;f.id='film';
-if(this.shot!==key){this.shot=key;mk('div','veil',0,f)}
+if(this.shot!==key){if(sc.at===q.start&&!sc.i)this.warm(sc);this.shot=key;mk('div','veil',0,f)}
 if(sc.at===q.start&&!sc.i&&q.title){const p=mk('div','plate',0,f);mk('b',0,(sc.re||World.alt?'↺ ':'')+q.title,p);mk('small',0,World.spots[sc.place]?.name||'',p)}
 mk('button','later','✕',f,e=>{e.stopPropagation();this.quit()}).setAttribute('aria-label',sc.re||World.alt?'Stop the replay':'Leave for now. The scene waits for you.');
+if(!sc.re&&!World.alt&&sc.echo)mk('button','later skip','Skip ▸▸',f,e=>{e.stopPropagation();this.skim()}).title='Another girl has already played this one';
 const t=mk('div','talk',0,f);
 const face=l&&l[0]&&this.mug(l[0],l[3]);if(face){face.classList.add('bust');if(this.by!==l[0])face.classList.add('pop');t.append(face)}this.by=l&&l[0];t.classList.toggle('asking',O.length>0);const box=mk('div','box',0,t);const w=mk('div','w',0,box);if(sc.said&&!sc.i)mk('p','old','You: '+sc.said,w);
 if(l){if(l[0]){const h=mk('p','by',0,w);mk('b',0,World.first(l[0]),h);if(l[2])mk('i',0,' '+l[2],h)}mk('p',l[0]?'now':'now tell',l[1],w)}

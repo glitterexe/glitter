@@ -99,17 +99,17 @@ button.on{background:var(--on);color:var(--on-ink);box-shadow:var(--on-shade)}
 .say.me{align-self:flex-end;border-color:var(--line);border-radius:14px 14px 4px 14px;background:var(--on);color:var(--on-ink)}.say.auto{font-style:italic;opacity:.7}.day{align-self:center;font-size:11px;opacity:.7}
 /* going out: the people in a scene. --h is how tall they stand, from the size of the stage; she steps left to make room */
 #cast{--h:min(96cqh,138cqw);position:absolute;inset:0;display:flex;justify-content:flex-end;gap:6px;padding:8px;pointer-events:none}
-#cast figure{margin:0;text-align:center;transition:filter .25s,transform .25s}#cast .off{filter:brightness(.62)}#cast .on{transform:scale(1.03);transform-origin:50% 100%;z-index:1}
+#cast figure{margin:0;will-change:transform,opacity;text-align:center;transition:filter .25s,transform .25s}#cast .off{filter:brightness(.62)}#cast .on{transform:scale(1.03);transform-origin:50% 100%;z-index:1}
 #cast .tall{position:absolute;bottom:4px;left:calc(74% + (var(--i) - (var(--of) - 1)/2)*33cqw);height:calc(var(--h)*var(--k,1));translate:-50% 0}#cast .tall img{display:block;height:100%;width:auto;max-width:none;filter:drop-shadow(0 3px 5px #0005)}#cast .tall figcaption{position:absolute;left:50%;bottom:4px;translate:-50% 0}
-#cast .in{animation:enter .45s ease-out}@keyframes enter{from{opacity:0;translate:-20% 0}}
-#stage.pair #doll{--h:min(96cqh,138cqw);inset:auto 0 0;height:calc(var(--h)*.95);transform:translateX(-22cqw)!important}#stage.pair::after{top:8px;bottom:auto}@media(max-width:699px){#stage.pair::after{display:none}}.pair #cast figure:not(.tall){position:absolute;left:51%;top:8px;translate:-50% 0;zoom:.7}
-#stage.crowd #doll,.crowd #cast{--h:min(92cqh,112cqw)}#stage.crowd #doll{transform:translateX(-33cqw)!important}.crowd #cast .tall{left:calc(64% + (var(--i) - (var(--of) - 1)/2)*min(33cqw,72cqw/var(--of)))}
+#cast .soon{opacity:0}#cast .in{animation:enter .5s cubic-bezier(.22,.8,.3,1)}@keyframes enter{from{opacity:0;transform:translateX(10%)}}
+#stage.pair #doll{--h:min(96cqh,138cqw);inset:auto 0 0;height:calc(var(--h)*.95);transform:translateX(-22cqw)}#stage.pair::after{top:8px;bottom:auto}@media(max-width:699px){#stage.pair::after{display:none}}.pair #cast figure:not(.tall){position:absolute;left:51%;top:8px;translate:-50% 0;zoom:.7}
+#stage.crowd #doll,.crowd #cast{--h:min(92cqh,112cqw)}#stage.crowd #doll{transform:translateX(-33cqw)}.crowd #cast .tall{left:calc(64% + (var(--i) - (var(--of) - 1)/2)*min(33cqw,72cqw/var(--of)))}
 #cast figcaption{display:inline-block;margin-top:3px;padding:1px 9px;border:2px solid var(--line);border-radius:10px;background:var(--btn);font:var(--font);font-size:11px;box-shadow:var(--shade)}
 .vn{min-height:96px;cursor:pointer}.vn .old{font-size:12px;opacity:.6}.vn .by{margin-bottom:2px}.vn .by i{font-size:12px;opacity:.8}.vn .now{font-size:16px;line-height:1.4}.tell{font-style:italic}
 .answers{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}#page .answers button{width:100%;text-align:left;border-radius:14px}
 /* ---- a scene that matters (film in life.js): everything else steps aside, and the story is read in a box over the place */
 .cine #top,.cine #banner,.cine #closet{display:none}body.cine{display:flex;max-width:none;padding:0}.cine #stage{flex:1;margin:0;border:0;border-radius:0}.cine #stage::after{display:none}
-.cine #cast,.cine #stage.pair #doll{--h:min(80cqh,138cqw)}.cine #stage.crowd #doll,.cine .crowd #cast{--h:min(78cqh,112cqw)}.cine #cast .tall{bottom:96px}.cine #stage.pair #doll{inset:auto 0 92px}.cine #cast .tall figcaption{display:none}
+.cine #cast,.cine #stage #doll{--h:min(80cqh,138cqw)}.cine #stage.crowd #doll,.cine .crowd #cast{--h:min(78cqh,112cqw)}.cine #cast .tall{bottom:calc(var(--floor,92px) + 4px)}.cine #stage #doll{inset:auto 0 var(--floor,92px);height:calc(var(--h)*.95);transform-origin:50% 100%;transition:none}.cine #cast .tall figcaption{display:none}
 #film{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer}
 #film .veil{position:absolute;inset:0;background:#1a0f1f;pointer-events:none;animation:veil .7s ease-out forwards}@keyframes veil{to{opacity:0}}
 .plate{position:absolute;left:50%;top:16%;translate:-50% 0;width:max-content;max-width:86%;padding:10px 24px;border:2px solid var(--line);border-radius:18px;background:var(--bar);color:var(--bar-ink);box-shadow:0 4px 18px #0005;pointer-events:none;animation:plate 2.8s ease-in forwards}.plate b{display:block;font:italic 800 22px Georgia,serif}.plate small{font-size:12px}@keyframes plate{0%{opacity:0}12%,72%{opacity:1}100%{opacity:0}}
@@ -215,3 +215,6 @@ body{max-width:none;display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,
 .pix .mug,details .mug{width:104px}.said .now{flex:1;min-width:0}
 /* replays: one tile a person */
 .folks{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}#page .folks button{display:grid;justify-items:center;gap:3px;padding:10px 4px;border-radius:16px;height:auto}.folks span{display:flex;height:58px;align-items:center}.folks span .ava+.ava{margin-left:-14px}.folks small{opacity:.7;font-weight:400}
+/* on an iPad the words take more room, so everyone stands higher and keeps her shoes */
+@media(min-width:700px){.cine #stage{--floor:min(15cqh,172px)}}
+#film .skip{width:auto;right:56px;padding:0 14px}

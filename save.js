@@ -17,7 +17,7 @@ try{t=localStorage.getItem(k);if(t)return this.fresh(dolls,this.read(t))}catch(e
 write(s){try{localStorage.setItem(this.key,JSON.stringify(s));return true}catch(e){if(!this.warned){this.warned=1;App.banner('This browser is not letting me save. Copy a save code from 💌 before you close.')}return false}},
 // The checkpoint: her world as it was when the chapter she is in began. One per game.
 mark(s,g){try{localStorage.setItem(this.key+'-mark',JSON.stringify({g,ch:s.world.me[g].ch,world:s.world}))}catch(e){}},
-marked(g,ch){try{const m=JSON.parse(localStorage.getItem(this.key+'-mark'));return m&&m.g===g&&m.ch===ch?m:null}catch(e){return null}},
+marked(g,ch){try{const m=JSON.parse(localStorage.getItem(this.key+'-mark'));return m&&m.ch===ch?m:null}catch(e){return null}},
 // ---- moments: the world as it was just before each scene, so she can go back and play one again for real (World.replay). Too big for localStorage, so they have a small database of their own; without one, replays still play.
 // have = the ones this game has; 'undo' is the story she left the last time she went back.
 have:new Set,get db(){return this._db??=new Promise((ok,no)=>{const r=indexedDB.open(this.KEY,1);r.onupgradeneeded=()=>r.result.createObjectStore('moments');r.onsuccess=()=>ok(r.result);r.onerror=no})},
