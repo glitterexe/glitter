@@ -196,10 +196,10 @@ pass(g){this.W.t++;this.now(g);this.tidy()},
 // ---- her best friends: the two girls she is not playing. Scripts call them $a and $b and give them lines by name (@key = their own words in talk.json), so one script serves all three.
 // They wear what she last dressed them in (dressed), comment on what she posts, and come over (scenes of kind bestie, at home).
 pal(g){const o=this.girls.filter(x=>x!==g);return n=>n==='$a'?o[0]:n==='$b'?o[1]:n},
-outfit(n,s){return this.dressed(n,this.scenes[this.W.scene?.id]?.dress,this.spots[s]?.wear)},
+outfit(n,s){const d=this.scenes[this.W.scene?.id]?.dress;return this.dressed(n,d,d||this.spots[s]?.wear)},
 // What she has on, unless it is wrong for the occasion: then a look saved for it, or (for a scene with a dress code) one that suits it, or one of her presets (looks in world.json), with the hair and makeup she has.
 // Everyday places take whatever she is wearing. Before her first outfit (the GLOSS challenge) only a dress code changes her.
-dressed(n,must,o=must){const now=S.fits[n],B=(S.books[n]||[]).map(paid),ok=f=>this.level(f,{event:o})>0;if(!o||ok(now))return now;const own=B.find(f=>f.for===o)||must&&B.find(ok);if(own)return own;
+dressed(n,must,o=must){const now=S.fits[n],B=(S.books[n]||[]).map(paid),ok=f=>this.level(f,{event:o})>(must?1:0);if(!o||ok(now))return now;const own=B.find(f=>f.for===o)||must&&B.find(ok);if(own)return own;
 if(!must&&(this.W.flags['gloss_in@'+n]==null||['cozy','class'].includes(o)&&(now.Dresses||now.Tops&&(now.Skirts||now.Shorts||now.Jeans))))return now;return{...this.preset(n,o)||now,...now.Hair&&{Hair:now.Hair},...now.Makeup&&{Makeup:now.Makeup}}},
 // Her presets for an occasion take turns, one a day.
 preset(n,o){const L=(this.looks[n]||[]).filter(f=>f.for===o);return L[this.day%L.length]},

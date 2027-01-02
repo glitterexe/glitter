@@ -1513,10 +1513,11 @@
     "name": "Girly glam",
     "for": "girly",
     "Hair": "LH_13",
-    "Dresses": "N2_D02",
     "Shoes": "D_SHOE_03",
     "Earrings": "EAR_03",
-    "Choker": "D_CHOKER_01"
+    "Choker": "D_CHOKER_01",
+    "Tops": "N2_T06",
+    "Skirts": "BTM_106"
    },
    {
     "name": "Cocoa & cream",

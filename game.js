@@ -149,7 +149,7 @@ if(kind&&!ids.some(i=>of(i)===kind))note(soon[kind]);
 if(cat==='Jewelry'&&fit.Bracelet==='bangles'&&worn.some(id=>ITEM[id]?.sleeves==='long'))note('Bangles are under her long sleeves');
 const w=who,t=cat;drawn.then(()=>{if(w===who&&t===cat)for(const a of new Set(CATS[t].map(i=>SPR[w+'-'+i]?.atlas)))if(a)sheet(a)})}
 function render(){const life=Life.on&&!Beauty.on;stageWas=where?backdrop():null;if(!life)for(const id of news(cat))if(!S.peek.includes(tag(id)))S.peek.push(tag(id));Save.write(S);const from=slide&&spots();slide=false;
-if(Fitting.fit&&!Fitting.on)Fitting.leave();const fit=Fitting.worn,worn=Object.values(fit),side=$('kinds').scrollLeft,at=$('items').scrollTop,pg=$('page').scrollTop;
+if(Fitting.fit&&!Fitting.on)Fitting.leave();const sc=World.W?.scene,fit=sc?.g===who&&World.scenes[sc.id]?.dress?World.outfit(who,sc.place):Fitting.worn,worn=Object.values(fit),side=$('kinds').scrollLeft,at=$('items').scrollTop,pg=$('page').scrollTop;
 for(const i of['dolls','modes','acts','wears','cats','kinds','items','page'])$(i).replaceChildren();$('film')?.remove();if(!life){$('cast')?.remove();$('stage').classList.remove('pair','crowd');document.body.classList.remove('cine','read')}$('page').hidden=true;$('items').hidden=false;document.body.classList.toggle('life',life);
 for(const n in DOLLS)el('dolls',DOLLS[n].name,()=>{const first=n!==who&&!S.shared;turn(n);if(first){S.shared=1;App.banner('Same story, now as '+DOLLS[n].name+' ✧ It carries on right where you are.')}render()},n===who);
 // The three parts of the game, always in the same spot. Tapping Home while at home goes back to her place.
