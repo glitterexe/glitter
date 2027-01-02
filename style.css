@@ -218,3 +218,5 @@ body{max-width:none;display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,
 /* on an iPad the words take more room, so everyone stands higher and keeps her shoes */
 @media(min-width:700px){.cine #stage{--floor:min(15cqh,172px)}}
 #film .skip{width:auto;right:56px;padding:0 14px}
+/* in a scene the pill stays in the corner, off everyone's face */
+.cine .gain{left:12px;top:calc(12px + env(safe-area-inset-top,0px));translate:none;font-size:15px;padding:6px 14px}
