@@ -119,10 +119,10 @@ button.on{background:var(--on);color:var(--on-ink);box-shadow:var(--on-shade)}
 .box{display:flex;gap:10px;align-items:flex-start;min-height:96px;box-sizing:border-box;padding:12px 14px;border:3px solid var(--line);border-radius:20px;background:var(--note);color:var(--note-ink);text-align:left;box-shadow:0 4px 18px #0006}
 .box .w{flex:1;min-width:0}.box p{margin:0 0 4px}.box .old{font-size:12px;opacity:.6}.box .by b{font:italic 800 17px Georgia,serif}.box .by i{font-size:12px;opacity:.8}.box .now{font-size:16px;line-height:1.4}
 /* portraits are cut-outs with a sticker edge; .bust = standing on top of the words */
-.mug{flex:none;width:120px;aspect-ratio:5/4;filter:drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff)}
-.bust{--w:min(62cqw,250px);width:var(--w);align-self:flex-end;margin:0 6px calc(-8px - 3px);transform-origin:70% 100%;pointer-events:none}.asking .bust{--w:min(46cqw,210px)}.bust.pop{animation:pop .28s cubic-bezier(.3,1.5,.6,1)}@keyframes pop{from{transform:translateY(14px) scale(.9);opacity:0}}
+.mug{flex:none;width:140px;aspect-ratio:5/4;filter:drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff) drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff)}
+.bust{--w:min(70cqw,285px);align-self:flex-end;margin:0 6px calc(-8px - 3px);transform-origin:70% 100%;pointer-events:none}.asking .bust{--w:min(52cqw,235px)}#film .bust{width:var(--w)}.bust.pop{animation:pop .28s cubic-bezier(.3,1.5,.6,1)}@keyframes pop{from{transform:translateY(14px) scale(.9);opacity:0}}
 .said{display:flex;gap:12px;align-items:center}.said p{flex:1}.box .go{align-self:flex-end;animation:nudge .9s ease-in-out infinite alternate}@keyframes nudge{to{translate:4px 0}}
-@media(min-width:700px){.box{min-height:120px;padding:16px 20px}.box .now{font-size:19px}.opts button{font-size:16px;padding:12px 18px}.mug{width:150px}.bust{--w:330px;margin-right:18px}.asking .bust{--w:270px}}
+@media(min-width:700px){.box{min-height:120px;padding:16px 20px}.box .now{font-size:19px}.opts button{font-size:16px;padding:12px 18px}.mug{width:190px}#film .bust{--w:min(350px,42cqh);margin-right:18px}#film .asking .bust{--w:min(300px,36cqh)}}
 /* ---- reading on a phone (PixiePage, chat, calendar): her picture makes way for a slim bar with the time and the doors */
 @media(max-width:699px){.read #stage{flex:none;height:50px;display:flex;align-items:center;gap:6px;padding:0 6px;border-width:2px;border-radius:16px;container-type:normal}.read #doll{display:none}
 .read .side{position:static;flex-flow:row;gap:5px}.read .side button{flex:none;height:36px}
