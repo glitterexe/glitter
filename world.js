@@ -80,8 +80,8 @@ follow(g,l){const W=this.W;if(W.scene)return;if(l.next)this.sleep(g);while(this.
 // ---- gems (gems, gifts in world.json): one purse for all three girls. W.owned = special pieces she has bought. The screen shows what just came in (W.gained).
 earn(n){const W=this.W;if(!n)return;W.gems+=n;W.gained=(W.gained||0)+n},
 spend(n){if(this.W.gems<n)return false;this.W.gems-=n;return true},
-locked(id){return!!ITEM[id].gems&&!this.W.owned.includes(id)},
-own(id){if(this.locked(id)&&this.spend(ITEM[id].gems))this.W.owned.push(id);return!this.locked(id)},
+locked(id){return!!ITEM[id].gems&&!this.W.owned.includes(base(id))},
+own(id){if(this.locked(id)&&this.spend(ITEM[id].gems))this.W.owned.push(base(id));return!this.locked(id)},
 buy(g,k){const B=this.W.me[g].bag;if(!this.spend(this.gifts[k].price))return false;B[k]=(B[k]||0)+1;return true},
 // How a present goes down: what they love, what falls flat, otherwise whether it suits an interest. The same thing twice is worth half. One a day counts.
 give(g,n,k){const me=this.W.me[g],r=this.W.rel[g][n],p=this.P[n],G=this.gifts[k],L=this.lines[n]?.gift,had=(r.gifts??=[]).includes(k),h=p.gifts?.love.includes(k)?2:p.gifts?.no.includes(k)?0:p.interests.some(i=>G.fits.includes(i.id))?2:1,x=(had||r.said.given===this.day)?.4:1;

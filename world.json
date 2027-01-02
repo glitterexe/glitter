@@ -1093,7 +1093,7 @@
     250,
     1200
    ],
-   "text": "Our first four gowns are here!! Floor-length, one of a kind, and the Snow Ball will notice.",
+   "text": "Gowns, the snow cape and the jewels that go with them. One of a kind, and the Snow Ball will notice.",
    "perk": {
     "star": 1,
     "fans": 20,
@@ -1124,13 +1124,19 @@
    "for": [
     "party",
     "club",
-    "garage"
+    "garage",
+    "date"
    ],
    "gems": [
-    40,
-    80
+    60,
+    140
    ],
-   "text": "What GLOSS will be writing about next week."
+   "text": "What GLOSS will be writing about next week. Corsets, halters, capris and jelly wedges.",
+   "perk": {
+    "fans": 10,
+    "win": 4,
+    "warm": 1
+   }
   },
   "pajamas": {
    "name": "Pajamas",
@@ -1317,9 +1323,9 @@
    {
     "name": "Front row",
     "for": "class",
-    "Hair": "BH_08",
+    "Hair": "BH_15",
     "Tops": "TOP_103",
-    "Jackets": "JKT_102",
+    "Jackets": "JACKET_05",
     "Skirts": "BTM_112",
     "Legwear": "LEG_106",
     "Shoes": "maryjane",
@@ -1330,7 +1336,7 @@
     "for": "date",
     "Hair": "BH_09",
     "Dresses": "DRS_103",
-    "Legwear": "D_LEG_01",
+    "Legwear": "N2_L02",
     "Shoes": "D_SHOE_03",
     "Earrings": "EAR_03",
     "Bags": "D_BAG_01"
@@ -1338,7 +1344,7 @@
    {
     "name": "Bleacher babe",
     "for": "game",
-    "Hair": "BH_07",
+    "Hair": "BH_17",
     "Tops": "TOP_110",
     "Skirts": "BOTTOM_08",
     "Legwear": "white_knee_socks",
@@ -1395,7 +1401,7 @@
    {
     "name": "Girly glam",
     "for": "girly",
-    "Hair": "BH_10",
+    "Hair": "BH_05",
     "Tops": "D_TOP_02",
     "Skirts": "D_SKIRT_01",
     "Shoes": "D_SHOE_02",
@@ -1536,8 +1542,8 @@
    {
     "name": "Dean’s list",
     "for": "class",
-    "Hair": "AH_05",
-    "Tops": "TOP_111",
+    "Hair": "AH_08",
+    "Tops": "TOP_03",
     "Jackets": "JACKET_06",
     "Skirts": "BTM_109",
     "Legwear": "white_knee_socks",
@@ -1595,7 +1601,7 @@
    {
     "name": "Blue satin",
     "for": "formal",
-    "Hair": "AH_04",
+    "Hair": "AH_03",
     "Tops": "TOP_01",
     "Skirts": "BOTTOM_01",
     "Shoes": "nudeheels",

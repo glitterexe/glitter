@@ -1,7 +1,7 @@
 // GLITTER.exe: outfits, drawing and the screen. Data lives in game.json, wardrobe.json and atlas.json.
 // Everything wearable comes from wardrobe.json: add an entry there and it shows up in its rack, no code change.
 // Its pictures live in shared atlases: atlas.json maps <doll>-<id> (plus -back, -tuck, -boot, -mask) to a frame and its exact spot on the 1024x1536 canvas.
-// layering.priority sets the drawing order, layering.replaces lists the racks it takes off.
+// `over` = may go on top of a gown (`wide`), as a cape does. layering.priority sets the drawing order, layering.replaces lists the racks it takes off.
 // Dolls, racks and backdrops come from game.json, themes from themes.json. Makeup is beauty.js; her place, PixiePage and time are world.js (rules) and life.js (screen).
 let DOLLS={},RACK={},BG=[],THEMES=[],ITEM={},CATS={};
 // Hairstyles belong to one doll (only). S.front (long hair over her shoulders) and S.ears (hair behind her ears) hold for every style once chosen; until then each style has its own way.
@@ -21,11 +21,14 @@ function step(a,b){const i=a.map(x=>x[0]).lastIndexOf(who);if(i<0)return;const[x
 // The girl you pick is remembered, and a scene she is in the middle of waits for her.
 function turn(g){look=-1;Vibe.aim();Life.prep=null;World.alt=null;who=S.who=g;World.turn(g);if(World.W.scene?.id==='pixie_hi')Object.assign(Life,{on:true,tab:'out',view:null})}
 // Where an item goes in an outfit: its rack, or its own place there (leg warmers go with socks, a necklace with earrings).
+// One piece in several colours: the others name the first one in `colorOf`, and each has its `swatch`. They share a tile, and buying one brings them all.
+const base=id=>ITEM[id].colorOf||id,colors=id=>Object.keys(ITEM).filter(i=>base(i)===base(id)),shade=(id,on)=>colors(id).find(i=>on.includes(i))||id;
+function dots(id,b,pick){const L=colors(id);if(L.length<2)return;const r=App.make('span','',b);r.className='dots';for(const i of L){const d=App.make('span','',r);d.style.backgroundColor=ITEM[i].swatch;d.className=i===id?'on':'';d.setAttribute('role','button');d.setAttribute('aria-label',ITEM[i].label);d.onclick=e=>{e.stopPropagation();pick(i)}}}
 const place=(c,id)=>{const s=ITEM[id].layering.slot;return RACK[c]?.places?.includes(s)?s:c};
 const wear=(c,id)=>change(put(S.fits[who],c,id));
 // The outfit with one piece put on, or taken off if it was on already.
 function put(fit,c,id){const f=copy(fit),k=place(c,id);if(ITEM[id].original){delete f.Hair;return f}
-if(f[k]===id)delete f[k];else{f[k]=id;if(ITEM[id].wide)delete f.Jackets;for(const r of ITEM[id].layering.replaces)delete f[r];for(const o in f)if(ITEM[f[o]]?.layering.replaces.includes(c))delete f[o]}return f}
+if(f[k]===id)delete f[k];else{f[k]=id;if(ITEM[id].wide&&!ITEM[f.Jackets]?.over)delete f.Jackets;for(const r of ITEM[id].layering.replaces)delete f[r];for(const o in f)if(ITEM[f[o]]?.layering.replaces.includes(c))delete f[o]}return f}
 function random(){if(Beauty.on)return Beauty.random();const f={},r=Math.random,pick=c=>{const l=CATS[c].filter(i=>mine(i)&&!ITEM[i].original&&!World.locked(i)),id=l[r()*l.length|0];if(id)f[place(c,id)]=id};
 if(r()<.35)pick('Dresses');else{pick('Tops');pick(['Skirts','Skirts','Shorts','Jeans'][r()*4|0])}
 if(r()<.7)pick('Hair');if(r()<.9)pick('Shoes');if(r()<.35)pick('Tights');else if(r()<.6)pick('Legwear');if(r()<.3)pick('Jackets');if(r()<.5)pick('Bags');if(r()<.2)pick('Hats');
@@ -93,9 +96,9 @@ function thumb(id){if(thumbs[id])return thumbs[id];const s=SPR['thumb-'+id],c=do
 sheet(s.atlas).then(i=>c.getContext('2d').drawImage(i,f.x,f.y,f.width,f.height,0,0,f.width,f.height),()=>delete thumbs[id]);return thumbs[id]=c}
 // New pieces: anything this player has not tapped yet. S.met = tapped, S.peek = seen in an opened rack (its tab dot goes, the piece keeps its own).
 // Nothing to flag when adding clothes. For redrawn art, raise the item's "look" number and it counts as new again.
-const tag=id=>ITEM[id].look?id+'~'+ITEM[id].look:id,isNew=id=>!S.met.includes(tag(id)),news=c=>(CATS[c]||[]).filter(id=>mine(id)&&isNew(id)&&!World.locked(id));
+const tag=id=>ITEM[id].look?id+'~'+ITEM[id].look:id,isNew=id=>!S.met.includes(tag(id)),news=c=>(CATS[c]||[]).filter(id=>mine(id)&&!ITEM[id].colorOf&&isNew(id)&&!World.locked(id));
 // Rack order: new pieces, her original, then kind by kind. Saves keep ids, so order never matters to them.
-const shelf=c=>{const K=Object.keys(RACK[c].kinds||{}),at=id=>isNew(id)?-2:ITEM[id].original?-1:K.indexOf(ITEM[id].catalogGroup);return CATS[c].filter(id=>mine(id)&&!World.locked(id)).sort((a,b)=>at(a)-at(b))};
+const shelf=c=>{const K=Object.keys(RACK[c].kinds||{}),at=id=>isNew(id)?-2:ITEM[id].original?-1:K.indexOf(ITEM[id].catalogGroup);return CATS[c].filter(id=>mine(id)&&!ITEM[id].colorOf&&!World.locked(id)).sort((a,b)=>at(a)-at(b))};
 // The screen. kind = the filter chosen in this rack (each tab opens on All); where = what the grid shows now, so it only jumps to the top for something new.
 // Close-up: zooms to what the open rack dresses. A rack's focus in game.json = [zoom, how far down her picture, 0 to 1].
 let fold=false,close=false;function aim(){const[z,at]=close&&!Beauty.on&&RACK[cat].focus||[1,.5],m=(z-1)/2,b=$('stage'),h=Math.min(1,b.clientWidth*1606/1024/(b.clientHeight||1)),y=1-h+h*at;$('doll').style.transform=close&&!Beauty.on?`translateY(${Math.max(-m,Math.min(m,z*(.5-y)))*100}%) scale(${z})`:''}
@@ -139,9 +142,9 @@ note(!B.length?'Tap ♡ beside her to keep a look, or start from one of her Pres
 function rack(fit,worn,drawn){const{kinds:K={},soon={}}=RACK[cat],hair=cat==='Hair',ids=shelf(cat),of=id=>ITEM[id].catalogGroup,G=Object.keys(K).filter(g=>soon[g]||ids.some(i=>of(i)===g));if(!G.includes(kind))kind='';
 if(!hair)Vibe.buttons();if(G.length>1&&ids.length>4)kinds(K,['',...G]);   // a rack that fits on one line needs no kinds
 Vibe.bar($('items'),fit,['Shop 💎',()=>Life.open('room',['shop'])]);if(!hair){if(Vibe.sifting)Vibe.tray($('items'));Vibe.card(fit,$('items'))}
-const left=ids.filter(id=>(!kind||of(id)===kind)&&Vibe.fits(id));for(const id of left){const b=el('items','',()=>tap(cat,id),ITEM[id].original?!fit.Hair:worn.includes(id)),fresh=isNew(id);b.dataset.id=id;b.title=ITEM[id].label;b.setAttribute('aria-label',b.title+Vibe.label(id)+(fresh?', new':''));if(fresh)b.classList.add('new');b.append(thumb(id));Vibe.cues(id,b)}
+const left=ids.filter(id=>(!kind||of(id)===kind)&&Vibe.fits(id));for(const one of left){const id=shade(one,worn),b=el('items','',()=>tap(cat,id),ITEM[id].original?!fit.Hair:worn.includes(id)),fresh=isNew(one);b.dataset.id=one;b.title=ITEM[id].label;b.setAttribute('aria-label',b.title+Vibe.label(id)+(fresh?', new':''));if(fresh)b.classList.add('new');b.append(thumb(id));Vibe.cues(id,b);dots(id,b,i=>{if(!worn.includes(i))tap(cat,i)})}
 if(!left.length&&!hair&&Vibe.on.length)note('Nothing here is '+Vibe.on.map(t=>Vibe.says(t)).join(' + ')+(kind?' in '+K[kind]:'')+'. Try another rack, or take a filter off.');
-const more=CATS[cat].filter(i=>mine(i)&&World.locked(i)).length;if(more)el('items','🛍 '+more+' more in the shop',()=>Life.open('room',['shop',hair?'hair':'clothes'])).classList.add('go');
+const more=CATS[cat].filter(i=>mine(i)&&!ITEM[i].colorOf&&World.locked(i)).length;if(more)el('items','🛍 '+more+' more in the shop',()=>Life.open('room',['shop',hair?'hair':'clothes'])).classList.add('go');
 if(kind&&!ids.some(i=>of(i)===kind))note(soon[kind]);
 if(cat==='Jewelry'&&fit.Bracelet==='bangles'&&worn.some(id=>ITEM[id]?.sleeves==='long'))note('Bangles are under her long sleeves');
 const w=who,t=cat;drawn.then(()=>{if(w===who&&t===cat)for(const a of new Set(CATS[t].map(i=>SPR[w+'-'+i]?.atlas)))if(a)sheet(a)})}
